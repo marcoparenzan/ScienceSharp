@@ -182,6 +182,49 @@ foreach (var (file, prefix) in projects)
     sheet.Add((file, icon, wordLight, wordDark, width));
 }
 
+// GitHub social preview images, 1280x640 (Settings > Social preview accepts only an upload; the API cannot set it): dark background, the dark logo, one tagline.
+var taglines = new Dictionary<string, string>
+{
+    ["sciencesharp"] = "Scientific computing in C# and .NET 11",
+    ["mathemasharp"] = "Generic Math, time series, linear algebra and quantum on .NET 11",
+    ["ndsharp"] = "NumPy-style n-dimensional arrays for .NET",
+    ["plotsharp"] = "SVG charts for .NET with no dependencies",
+    ["matsharp"] = "A MATLAB/Octave interpreter in C#",
+    ["pysharp"] = "A Python interpreter in C#",
+    ["jupytersharp"] = "Jupyter notebooks for .NET 11",
+};
+Directory.CreateDirectory(Path.Combine(outDir, "social"));
+foreach (var (file, prefix) in projects)
+{
+    using var bitmap = new SKBitmap(1280, 640);
+    using var canvas = new SKCanvas(bitmap);
+    canvas.Clear(SKColor.Parse("#0E1726"));
+    var (word, width) = Lockup(prefix, true);
+    float f = (float)Math.Min(3.2, 1040 / width); // as large as fits in 1040 px, at most 3.2x
+    float top = (float)((640 - 128 * f) / 2 - 50);
+    canvas.Save(); canvas.Translate((float)((1280 - width * f) / 2), top); canvas.Scale(f);
+    foreach (var s in Icon(file, true).Concat(word))
+        foreach (var (style, color, w) in new[] { (SKPaintStyle.Fill, s.Fill, 0.0), (SKPaintStyle.Stroke, s.Stroke, s.Sw) })
+        {
+            if (color is null) continue;
+            using var paint = new SKPaint { IsAntialias = true, Style = style, Color = SKColor.Parse(color), StrokeWidth = (float)w, StrokeCap = SKStrokeCap.Round, StrokeJoin = SKStrokeJoin.Round };
+            switch (s.Kind)
+            {
+                case "path": using (var p = SKPath.ParseSvgPathData(s.D)) canvas.DrawPath(p, paint); break;
+                case "circle": canvas.DrawCircle((float)s.X, (float)s.Y, (float)s.R, paint); break;
+                case "rect": canvas.DrawRoundRect(new SKRect((float)s.X, (float)s.Y, (float)(s.X + s.W), (float)(s.Y + s.H)), (float)s.R, (float)s.R, paint); break;
+            }
+        }
+    canvas.Restore();
+    using var tagFont = new SKFont(typeface, 40) { Edging = SKFontEdging.SubpixelAntialias, Subpixel = true };
+    while (tagFont.MeasureText(taglines[file]) > 1100) tagFont.Size -= 1;
+    using var tagPaint = new SKPaint { IsAntialias = true, Color = SKColor.Parse("#9FB3CC") };
+    var text = taglines[file];
+    canvas.DrawText(text, (float)(1280 - tagFont.MeasureText(text)) / 2, top + 128 * f + 100, SKTextAlign.Left, tagFont, tagPaint);
+    using var image = SKImage.FromBitmap(bitmap);
+    File.WriteAllBytes(Path.Combine(outDir, "social", $"{file}-social.png"), image.Encode(SKEncodedImageFormat.Png, 100).ToArray());
+}
+
 // a contact sheet: every logo on a light and on a dark background, for checking the family at a glance
 double rowH = 168, sheetW = 1700, sheetH = rowH * sheet.Count + 24;
 {
