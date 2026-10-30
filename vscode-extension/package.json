@@ -2,7 +2,7 @@
   "name": "sciencesharp",
   "displayName": "ScienceSharp",
   "description": "The Science suite in one place: see which suite tools and VS Code extensions are installed or out of date, install or update them, start from templates, and run the ecosystem gate.",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "publisher": "marcoparenzan",
   "license": "MIT",
   "engines": {

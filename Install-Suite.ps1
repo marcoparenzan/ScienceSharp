@@ -28,7 +28,7 @@ param(
         (Join-Path $PSScriptRoot '..\JupyterSharp\vscode-extension\jupytersharp-notebook-win32-x64-0.2.3.vsix'),
         (Join-Path $PSScriptRoot '..\PySharp\vscode-extension\pysharp-0.1.0.vsix'),
         (Join-Path $PSScriptRoot '..\MatSharp\vscode-extension\matsharp-0.1.0.vsix'),
-        (Join-Path $PSScriptRoot 'vscode-extension\sciencesharp-0.3.0.vsix')),
+        (Join-Path $PSScriptRoot 'vscode-extension\sciencesharp-0.3.1.vsix')),
     [switch]$Download,
     [switch]$Tools,
     [switch]$VsCode,

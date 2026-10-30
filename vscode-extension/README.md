@@ -69,6 +69,6 @@ Every template was run before it was shipped: the four notebooks through the Jup
 cd D:\Dev\Science\ScienceSharp\vscode-extension
 npm install
 npm test                       # compiles and runs the unit tests
-npx --yes @vscode/vsce package # sciencesharp-0.3.0.vsix
-code --install-extension sciencesharp-0.3.0.vsix
+npx --yes @vscode/vsce package # sciencesharp-0.3.1.vsix
+code --install-extension sciencesharp-0.3.1.vsix
 ```

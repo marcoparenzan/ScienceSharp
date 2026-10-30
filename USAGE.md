@@ -55,7 +55,7 @@ jupytersharp run "D:\Dev\Science\Articoli\2026.10 NavierStokes\notebooks\NavierS
 | `marcoparenzan.jupytersharp-notebook` | Built and installed (0.2.3, win32-x64, 43 MB; bundles host `preview.4`, so it runs `#r "nuget:"` notebooks). libtorch and OpenCV are **not** bundled: see "Native libraries" below. Notebook editor and kernels. |
 | `marcoparenzan.pysharp` (run file, run selection, REPL, install package, status bar) | Built and installed (0.1.0). No debugger, IntelliSense or editor diagnostics yet. |
 | `marcoparenzan.matsharp` (run file, run and show figures, run selection, REPL, status bar) | Built and installed (0.1.0). No debugger, IntelliSense or editor diagnostics yet. |
-| `marcoparenzan.sciencesharp` (suite status view, install / update, templates, native libraries, run the gate) | Built and installed (0.3.0), also an extension pack for the three above. `dotnet new` project templates are not built. |
+| `marcoparenzan.sciencesharp` (suite status view, install / update, templates, native libraries, run the gate) | Built and installed (0.3.1), also an extension pack for the three above. `dotnet new` project templates are not built. |
 
 The JupyterSharp extension is a per-platform package (`win32-x64`, `linux-x64`, `darwin-arm64`). Build them with
 `JupyterSharp/build/package-extension.ps1 -Runtime <rid>`.
