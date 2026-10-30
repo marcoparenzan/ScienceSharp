@@ -19,6 +19,8 @@ file holds the cross-cutting ones and links to the rest. Status: **open**, **dec
 | G10 | `MathemaSharp/src/tools/Ecosystem.Validation` tests still target `net10.0` (their test run says `Ecosystem.Validation.Tests.dll (net10.0)`), against the net11-only rule (D-F1). | open |
 | G11 | `Articoli/2026.10 DecimalInDotNet11` has only README, USAGE and PROMPTS (in Italian); the standard five documents (ARCHITECTURE, ROADMAP, OPENPOINTS) are missing. It was committed as it was. | open |
 | G12 | Remotes exist for all 9 repos (PySharp and JupyterSharp public as before; the other 7 **private**). There is no CI. Deciding when each repo becomes public is open (see COMMITS.md section 8 for the command and the licensing items to close first). | open |
+| G13 | **Everything in English.** Requested 2026-10-30: all content, the Italian articles included. Measured by a heuristic over tracked text files: 106 files (about 3.4 MB, much of it notebook outputs) are mostly Italian: MathemaSharp 79 (49 `.md`, 13 `.ipynb`, 17 `.cs`), NavierStokes 13, PlotSharp 5, ScienceSharp 5 (the consolidation documents), DecimalInDotNet11 3, PySharp 1; JupyterSharp, NDSharp and MatSharp have none. Scope is open: documents only, plus notebook text, plus user-facing strings in code (NavierStokes, MathemaSharp). Replaces G7. | open — scope to decide |
+| G14 | **Logos:** a consistent set (7 projects, light and dark, SVG and PNG, generated from one program) is in `branding/` and in every project repo; it replaces the MàthemaSharp logo that still read MàthemaNet. Not done yet: use the icons as the VS Code extensions' `icon` (needs repackaging the four extensions), a GitHub social preview image, and a favicon for any web page. | partly done |
 
 ## S — Suite extension and packaging
 

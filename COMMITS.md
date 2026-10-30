@@ -200,3 +200,17 @@ After the commits you asked to merge the work branches and to create remotes for
   Before doing so for NDSharp and MathemaSharp, close or accept the licensing items in OPENPOINTS L1 to L8.
 - **Git credentials:** plain `git` got a 403 on the private repos, so these repos have a local (not global) `credential.helper = '!gh auth git-credential'`.
 - Tags `suite-2026-10-30` were moved to the final commit of each repo and pushed.
+
+## 9. After publishing (2026-10-30)
+
+Work that followed the first publication, found by running the gate again from the committed state:
+
+- **A test failed on a Windows checkout.** `PickleTests.Round_trips_scalars_and_containers` expects `\n` but a CRLF source file made its raw string literal `\r\n`.
+  Git, with `core.autocrlf=true`, had rewritten 83 of PySharp's 298 C# files to CRLF while merging, so the gate had been testing a mixed working tree and **a fresh
+  Windows clone would have failed**. Fix: `.gitattributes` in every repo is now `* text=auto eol=lf` (committed), and every repo's files were re-checked-out as LF.
+- **Notebooks written by JupyterSharp had CRLF line breaks** (the JSON writer used the OS newline), so git showed 37 notebooks modified after every gate run with no
+  content change. `NotebookDocument` now writes LF only (JupyterSharp `preview.5`, with a test) and the packaged pilot's CLI is kept at the pinned version
+  (it had stayed at `preview.2`). After the final gate run, **all repos showed 0 changed files**.
+- **Logos:** the set in `branding/` (README there) and a copy plus README header in each project repo; the MàthemaSharp logo that read "MàthemaNet" was removed.
+- **MatSharp question (a standard test suite):** answered in MatSharp OPENPOINTS M-12; no code yet.
+- **Requested, not started:** translating all content to English (OPENPOINTS G13).
