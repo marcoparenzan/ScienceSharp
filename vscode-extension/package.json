@@ -1,0 +1,170 @@
+{
+  "name": "sciencesharp",
+  "displayName": "ScienceSharp",
+  "description": "The Science suite in one place: see which suite tools and VS Code extensions are installed or out of date, install or update them, start from templates, and run the ecosystem gate.",
+  "version": "0.3.0",
+  "publisher": "marcoparenzan",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionPack": [
+    "marcoparenzan.jupytersharp-notebook",
+    "marcoparenzan.pysharp",
+    "marcoparenzan.matsharp"
+  ],
+  "activationEvents": [
+    "onView:sciencesharp.status",
+    "onCommand:sciencesharp.install",
+    "onCommand:sciencesharp.runGate",
+    "onCommand:sciencesharp.newFromTemplate",
+    "onCommand:sciencesharp.installNatives"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "sciencesharp",
+          "title": "ScienceSharp",
+          "icon": "media/sciencesharp.svg"
+        }
+      ]
+    },
+    "views": {
+      "sciencesharp": [
+        {
+          "id": "sciencesharp.status",
+          "name": "Suite status"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "sciencesharp.status",
+        "contents": "Checking the suite...\n[Refresh](command:sciencesharp.refresh)"
+      }
+    ],
+    "taskDefinitions": [
+      {
+        "type": "sciencesharp",
+        "properties": {}
+      }
+    ],
+    "commands": [
+      {
+        "command": "sciencesharp.refresh",
+        "title": "Refresh Status",
+        "category": "ScienceSharp",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "sciencesharp.install",
+        "title": "Install / Update Suite...",
+        "category": "ScienceSharp",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "sciencesharp.newFromTemplate",
+        "title": "New File from Template...",
+        "category": "ScienceSharp",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "sciencesharp.installPreview",
+        "title": "Preview Install / Update (no changes)",
+        "category": "ScienceSharp"
+      },
+      {
+        "command": "sciencesharp.installNatives",
+        "title": "Install Native Libraries (PySharp torch and OpenCV)...",
+        "category": "ScienceSharp",
+        "icon": "$(package)"
+      },
+      {
+        "command": "sciencesharp.runGate",
+        "title": "Run Ecosystem Gate",
+        "category": "ScienceSharp",
+        "icon": "$(beaker)"
+      },
+      {
+        "command": "sciencesharp.openGateReport",
+        "title": "Open Latest Gate Report",
+        "category": "ScienceSharp",
+        "icon": "$(output)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "sciencesharp.newFromTemplate",
+          "when": "view == sciencesharp.status",
+          "group": "navigation@0"
+        },
+        {
+          "command": "sciencesharp.refresh",
+          "when": "view == sciencesharp.status",
+          "group": "navigation@1"
+        },
+        {
+          "command": "sciencesharp.install",
+          "when": "view == sciencesharp.status",
+          "group": "navigation@2"
+        },
+        {
+          "command": "sciencesharp.installNatives",
+          "when": "view == sciencesharp.status",
+          "group": "navigation@2"
+        },
+        {
+          "command": "sciencesharp.runGate",
+          "when": "view == sciencesharp.status",
+          "group": "navigation@3"
+        },
+        {
+          "command": "sciencesharp.openGateReport",
+          "when": "view == sciencesharp.status",
+          "group": "navigation@4"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "ScienceSharp",
+      "properties": {
+        "sciencesharp.scienceFolder": {
+          "type": "string",
+          "default": "D:\\Dev\\Science",
+          "description": "The folder that holds the suite repositories (MathemaSharp, NDSharp, PySharp, ScienceSharp, ...)."
+        },
+        "sciencesharp.feedFolder": {
+          "type": "string",
+          "default": "D:\\Dev\\NuGetLocalFeed",
+          "description": "The local NuGet feed folder that the suite packages and tools come from."
+        },
+        "sciencesharp.reportsFolder": {
+          "type": "string",
+          "default": "D:\\Dev\\BuildArtifacts\\ecosystem-validation",
+          "description": "Where the ecosystem gate writes its timestamped report folders."
+        },
+        "sciencesharp.powershell": {
+          "type": "string",
+          "default": "pwsh",
+          "description": "PowerShell 7 command used to run Install-Suite.ps1."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./tsconfig.json",
+    "watch": "tsc -w -p ./tsconfig.json",
+    "test": "npm run compile && node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.5.0"
+  }
+}
