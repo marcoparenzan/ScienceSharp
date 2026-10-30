@@ -1,82 +1,82 @@
-# Perimetro minimo di NDSharp.Plot (R03) — proposta da approvare
+# Minimum perimeter of NDSharp.Plot (R03) — proposal to approve
 
-Stato: **opzione A adottata il 2026-10-29** (su indicazione dell'autore "procedi" dopo la proposta; Quiver e 3D restano "locali" in attesa di R14). Nessun codice modificato per R03. Dati rilevati il 2026-10-29 sui sorgenti attivi (vedi `MATRICE-SORGENTE-DESTINAZIONE.md`).
+Status: **option A adopted on 2026-10-29** (on the author's "proceed" after the proposal; Quiver and 3D remain "local" pending R14). No code changed for R03. Data taken on 2026-10-29 on the active sources (see `MATRICE-SORGENTE-DESTINAZIONE.md`).
 
-## 1. Il problema
+## 1. The problem
 
-Le estrazioni fatte finora (contour lineari, sampler, bande) sono riuscite, ma senza un confine dichiarato si può continuare a estrarre helper senza un punto di arrivo. Serve una regola che dica cosa va in PlotSharp, cosa resta in NDSharp.Plot e quando ci si ferma.
+The extractions made so far (linear contours, sampler, bands) succeeded, but without a declared boundary one can keep extracting helpers without an end point. A rule is needed that says what goes into PlotSharp, what stays in NDSharp.Plot and when to stop.
 
-## 2. Cosa dicono i dati
+## 2. What the data says
 
-NDSharp.Plot espone 40 tipi pubblici. Usi misurati nei consumatori (occorrenze lessicali, non chiamate a runtime):
+NDSharp.Plot exposes 40 public types. Uses measured in the consumers (lexical occurrences, not runtime calls):
 
-| Gruppo | Tipi | PySharp.Matplotlib | MatSharp.Plot | Test/notebook ND |
+| Group | Types | PySharp.Matplotlib | MatSharp.Plot | ND tests/notebooks |
 |---|---|---|---|---|
-| Modello Figure/Axes | `Figure`, `Axes`, `GridCell`, `Legend`, `Colorbar`, `SubplotParams` | 25 / 31 / 15 / 7 / 9 / 1 | 6 / 9 / 3 / 7 / 2 / 0 | usati |
-| Artists | `Line2D`, `Scatter`, `Patch` e derivati, `TextArtist`, `ImageArtist`, `FancyArrow`, `CoordSpace` | 13–42 ciascuno | 1–7 | `Line2D`, `ImageArtist` |
-| Colore | `Colormap`, `Colors` | 24 / 16 | 7 / 6 | usati |
+| Figure/Axes model | `Figure`, `Axes`, `GridCell`, `Legend`, `Colorbar`, `SubplotParams` | 25 / 31 / 15 / 7 / 9 / 1 | 6 / 9 / 3 / 7 / 2 / 0 | used |
+| Artists | `Line2D`, `Scatter`, `Patch` and derivatives, `TextArtist`, `ImageArtist`, `FancyArrow`, `CoordSpace` | 13–42 each | 1–7 | `Line2D`, `ImageArtist` |
+| Colour | `Colormap`, `Colors` | 24 / 16 | 7 / 6 | used |
 | Contour | `ContourArtist` | 5 | 5 | 6 |
 | Quiver | `Quiver` | 0 | 3 | 3 |
-| 3D | `Line3D`, `Scatter3D`, `Poly3D`, `Text3D`, `Artist3D` | 1 ciascuno | 0 | 0 |
-| Testo/tick | `Fonts`, `TextMetrics`, `MathText`, `Ticks`, `Labels` | 0–2 | 0 | 1 |
+| 3D | `Line3D`, `Scatter3D`, `Poly3D`, `Text3D`, `Artist3D` | 1 each | 0 | 0 |
+| Text/ticks | `Fonts`, `TextMetrics`, `MathText`, `Ticks`, `Labels` | 0–2 | 0 | 1 |
 
-Conseguenze:
+Consequences:
 
-1. **Il modello Figure/Axes/Artists è il contratto di NDSharp.Plot**, non un dettaglio: PySharp.Matplotlib (5 file, 2162 righe) e MatSharp.Plot (3 file, 929 righe) sono costruiti sopra. Spostarlo cambierebbe due librerie a valle.
-2. **PlotSharp non può ospitarlo senza cambiare natura.** Oggi è solo BCL, indipendente da host e da Skia, con output SVG/HTML. Il modello di NDSharp renderizza su Skia (SkiaSharp 3.119.0 più asset nativi).
-3. Il 3D è usato solo da PySharp, una volta per tipo. `Ticks.AutoLevels` ha forma matplotlib e il contratto vieta di sostituirla con `NiceTicks`.
+1. **The Figure/Axes/Artists model is NDSharp.Plot's contract**, not a detail: PySharp.Matplotlib (5 files, 2162 lines) and MatSharp.Plot (3 files, 929 lines) are built on top of it. Moving it would change two downstream libraries.
+2. **PlotSharp cannot host it without changing nature.** Today it is BCL only, independent of host and Skia, with SVG/HTML output. NDSharp's model renders on Skia (SkiaSharp 3.119.0 plus native assets).
+3. 3D is used only by PySharp, once per type. `Ticks.AutoLevels` has the matplotlib form and the contract forbids replacing it with `NiceTicks`.
 
-## 3. Regola proposta
+## 3. Proposed rule
 
-Un componente va in PlotSharp **solo se soddisfa tutte e tre** le condizioni:
+A component goes into PlotSharp **only if it satisfies all three** conditions:
 
-1. È una funzione pura da dati numerici a primitive geometriche o a byte: nessun `SKColor`, nessun oggetto di modello, nessuna dipendenza da Skia o dall'host.
-2. Ha **almeno due consumatori reali oggi** (non ipotetici).
-3. Ha test di compatibilità fissati **prima** dello spostamento, con la stessa aritmetica del legacy.
+1. It is a pure function from numerical data to geometric primitives or bytes: no `SKColor`, no model object, no dependency on Skia or the host.
+2. It has **at least two real consumers today** (not hypothetical).
+3. It has compatibility tests fixed **before** the move, with the same arithmetic as the legacy.
 
-Tutto il resto resta nel repository consumatore. Una nuova estrazione richiede un obiettivo scritto che dimostri le tre condizioni.
+Everything else stays in the consumer repository. A new extraction requires a written objective that demonstrates the three conditions.
 
-## 4. Applicazione ai componenti
+## 4. Application to the components
 
-| Componente | Esito | Motivo |
+| Component | Outcome | Reason |
 |---|---|---|
-| Contour lineari, sampler fisico, selezione bande | **Già condiviso** | Soddisfano la regola (NavierStokes e NDSharp). |
-| `Ticks` / `AutoLevels` | Locale | Un solo consumatore (`Contour`); algoritmo matplotlib distinto da `NiceTicks` per contratto. |
-| `Colormap`, `Colors` | Locale | Registry nominale in stile matplotlib, 24 usi in PySharp; `ColorPalette` ha solo preset a 4/8/9 stop. Semantiche diverse, non sovrapponibili. |
-| `Figure`, `Axes`, `GridCell`, `Legend`, `Colorbar`, `SubplotParams` | Locale | Contratto dei due adattatori a valle; richiede Skia. |
-| `Artist` e derivati (`Line2D`, `Scatter`, `Patch*`, `TextArtist`, `ImageArtist`, `FancyArrow`) | Locale | Come sopra. |
-| `Text`, `Fonts`, `TextMetrics`, `MathText` | Locale | Metriche su Skia e font DejaVu con licenza distinta. |
-| `Quiver` | Locale, rivalutabile in R14 | Un solo consumatore effettivo (MatSharp); unità punti/DPI diverse da quelle in pixel di PlotSharp. |
-| `Plot3D` e tipi 3D | Locale; **escluso da PlotSharp** | Solo PySharp, un uso per tipo; PlotSharp non ha 3D. |
-| Backend Skia / PNG con alpha | Locale | PlotSharp condivide solo l'encoder RGB8. |
+| Linear contours, physical sampler, band selection | **Already shared** | They satisfy the rule (NavierStokes and NDSharp). |
+| `Ticks` / `AutoLevels` | Local | A single consumer (`Contour`); matplotlib algorithm distinct from `NiceTicks` by contract. |
+| `Colormap`, `Colors` | Local | Named matplotlib-style registry, 24 uses in PySharp; `ColorPalette` has only 4/8/9-stop presets. Different semantics, not overlappable. |
+| `Figure`, `Axes`, `GridCell`, `Legend`, `Colorbar`, `SubplotParams` | Local | Contract of the two downstream adapters; requires Skia. |
+| `Artist` and derivatives (`Line2D`, `Scatter`, `Patch*`, `TextArtist`, `ImageArtist`, `FancyArrow`) | Local | As above. |
+| `Text`, `Fonts`, `TextMetrics`, `MathText` | Local | Metrics on Skia and DejaVu fonts with a separate licence. |
+| `Quiver` | Local, reassessable in R14 | A single effective consumer (MatSharp); points/DPI units different from PlotSharp's pixel ones. |
+| `Plot3D` and 3D types | Local; **excluded from PlotSharp** | Only PySharp, one use per type; PlotSharp has no 3D. |
+| Skia backend / PNG with alpha | Local | PlotSharp shares only the RGB8 encoder. |
 
-## 5. Deliverable finiti per chiudere NDSharp
+## 5. Finite deliverables to close NDSharp
 
-Quando sono tutti completati, la famiglia NDSharp è chiusa nel perimetro; i residui di §4 sono intenzionali.
+When all are completed, the NDSharp family is closed within the perimeter; the leftovers of §4 are intentional.
 
-| ID | Deliverable | Voce roadmap |
+| ID | Deliverable | Roadmap item |
 |---|---|---|
-| N1 | Contour lineari e riempiti: livelli automatici, ripetuti, estremi, non finiti, coordinate non uniformi coperti da test; palette/alpha/raster locali documentati | R07 |
-| N2 | Esecuzione e verifica di `NDSharp.Notebooks` `11-line-plot` e `12-heatmap` più il notebook contour in `MathemaSharp/notebooks/NDSharp/pysharp/`, con report | R08 |
-| N3 | Contratto pubblico dei kernel condivisi usati da NDSharp (assi, livelli, non finiti, ordinamento) documentato e testato | R05 |
-| N4 | Il pacchetto NDSharp.Plot dichiara PlotSharp come dipendenza; restore e uso in un consumer isolato | R12 |
-| N5 | Notice per Skia e font DejaVu; provenienza del codice estratto | R04 |
-| N6 | Il confine di §3–§4 scritto in `PlotSharp/ARCHITECTURE.md` e nel README di NDSharp | questa voce |
+| N1 | Linear and filled contours: automatic, repeated, extreme, non-finite levels, non-uniform coordinates covered by tests; local palette/alpha/raster documented | R07 |
+| N2 | Execution and verification of `NDSharp.Notebooks` `11-line-plot` and `12-heatmap` plus the contour notebook in `MathemaSharp/notebooks/NDSharp/pysharp/`, with report | R08 |
+| N3 | Public contract of the shared kernels used by NDSharp (axes, levels, non-finite, ordering) documented and tested | R05 |
+| N4 | The NDSharp.Plot package declares PlotSharp as a dependency; restore and use in an isolated consumer | R12 |
+| N5 | Notices for Skia and DejaVu font; provenance of the extracted code | R04 |
+| N6 | The boundary of §3–§4 written in `PlotSharp/ARCHITECTURE.md` and in NDSharp's README | this item |
 
-Nessun altro helper viene estratto finché N1–N6 non sono chiusi.
+No other helper is extracted until N1–N6 are closed.
 
-Avanzamento 2026-10-29: **N1 parziale** (test estesi 5 → 16, livelli automatici allineati a matplotlib; restano documentazione palette/alpha/raster e la scelta sui livelli non crescenti), **N2 parziale** (celle di 11/12 eseguite in JupyterNet contro la build corrente; manca l'esecuzione nell'host dichiarato), **N3 parziale** (livelli/non finiti/coordinate coperti; ordinamento assi e arrotondamenti no), N4–N6 non iniziati (N5 inventariato in `LICENZE-ATTRIBUZIONI.md`).
+Progress 2026-10-29: **N1 partial** (extended tests 5 → 16, automatic levels aligned with matplotlib; remaining: palette/alpha/raster documentation and the choice on non-increasing levels), **N2 partial** (cells of 11/12 run in JupyterNet against the current build; execution in the declared host is missing), **N3 partial** (levels/non-finite/coordinates covered; axis order and roundings not), N4–N6 not started (N5 inventoried in `LICENZE-ATTRIBUZIONI.md`).
 
-## 6. Decisione richiesta
+## 6. Decision requested
 
-- **A. Confine come proposto (consigliata).** NDSharp.Plot mantiene modello e backend Skia; PlotSharp resta il nucleo di geometria e SVG. Costo basso, nessun cambio per PySharp.Matplotlib e MatSharp.Plot.
-- **B. Portare Figure/Axes/Artists in PlotSharp.** Richiede un nuovo backend SVG per l'intero modello o l'ingresso di Skia nel core. Costo alto e cambia due librerie a valle; rompe l'indipendenza da Skia dichiarata.
-- **C. Come A, più un futuro pacchetto separato** `PlotSharp.Skia` per il backend raster. Rimandato: si valuta in R15 con dati su piattaforme e font.
+- **A. Boundary as proposed (recommended).** NDSharp.Plot keeps the model and the Skia backend; PlotSharp remains the geometry and SVG core. Low cost, no change for PySharp.Matplotlib and MatSharp.Plot.
+- **B. Bring Figure/Axes/Artists into PlotSharp.** Requires a new SVG backend for the whole model or Skia entering the core. High cost and changes two downstream libraries; breaks the declared independence from Skia.
+- **C. As A, plus a future separate package** `PlotSharp.Skia` for the raster backend. Postponed: to be assessed in R15 with data on platforms and fonts.
 
-Cosa resta da decidere a prescindere: se `Quiver` e 3D vanno dichiarati "esclusi" o solo "locali" (R14).
+What remains to be decided regardless: whether `Quiver` and 3D are to be declared "excluded" or only "local" (R14).
 
-## 7. Limiti
+## 7. Limits
 
-- Gli usi sono conteggi lessicali dei nomi di tipo; due tipi con lo stesso nome in altri contesti potrebbero gonfiare i numeri.
-- Non ho misurato quante classi di PySharp.Matplotlib passano dalla superficie pubblica alla reflection.
-- La condizione 3 della regola presuppone di poter congelare i test prima di uno spostamento; per `Quiver` va verificato in R14.
+- The uses are lexical counts of type names; two types with the same name in other contexts could inflate the numbers.
+- I did not measure how many PySharp.Matplotlib classes pass from the public surface to reflection.
+- Condition 3 of the rule presupposes being able to freeze the tests before a move; for `Quiver` this is to be verified in R14.

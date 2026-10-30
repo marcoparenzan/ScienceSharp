@@ -1,137 +1,137 @@
-# Science — lavori rimanenti e piano di completamento
+# Science — remaining work and completion plan
 
 > **Superseded as the suite plan by [ScienceSharp/ROADMAP.md](../../ROADMAP.md)** (2026-10-30). This file is the detailed record of the consolidation items R01–R16; global open points are in [OPENPOINTS.md](../../OPENPOINTS.md). **Moved on 2026-10-30** from `D:DevScience` into this folder; paths to project files inside it are written relative to `D:DevScience`, not to this folder.
 
-## Scopo e attendibilità
+## Purpose and reliability
 
-Questo documento raccoglie il lavoro residuo trasversale dell’ecosistema Science, con particolare attenzione al consolidamento grafico in PlotSharp. Non sostituisce le roadmap dei singoli repository e non è una dichiarazione di completamento dell’intero ecosistema scientifico.
+This document gathers the cross-cutting remaining work of the Science ecosystem, with particular attention to the graphics consolidation in PlotSharp. It does not replace the roadmaps of the individual repositories and is not a declaration of completion of the whole scientific ecosystem.
 
-Baseline **rieseguita il 2026-10-29**: gate `--no-images`, **31/31 passi con exit code 0** più `skip-report`, report `D:\Dev\BuildArtifacts\ecosystem-validation\20261028-230541` (la baseline precedente, `20261028-215324`, è storica). `PlotSharp.Tests` riverificato a parte: 227/227. PySharp: 1507 passati, 0 falliti, **13 sospesi** (12 richiedono PostgreSQL, 1 il download di pesi pretrained): non contati come passati.
+Baseline **rerun on 2026-10-29**: `--no-images` gate, **31/31 steps with exit code 0** plus `skip-report`, report `D:\BuildArtifacts\ecosystem-validation\20261028-230541` (the previous baseline, `20261028-215324`, is historical). `PlotSharp.Tests` reverified separately: 227/227. PySharp: 1507 passed, 0 failed, **13 suspended** (12 require PostgreSQL, 1 the download of pretrained weights): not counted as passed.
 
-Il gate dura oltre 10 minuti. Il gate certifica lo stato della working tree a quel momento; non chiude nessuna voce R01–R16.
+The gate takes over 10 minutes. The gate certifies the state of the working tree at that moment; it closes none of the items R01–R16.
 
-Controllo di versione: dal 2026-10-29 anche MathemaSharp, MatSharp, NDSharp e PlotSharp sono repository git, con un commit di baseline ciascuno (JupyterSharp e PySharp lo erano già). Target framework confermato: .NET 11 RC3, senza retargeting; restano `net10.0` solo `Ecosystem.Validation` e `Ecosystem.Validation.Tests` (vedi R06).
+Version control: since 2026-10-29 MathemaSharp, MatSharp, NDSharp and PlotSharp are also git repositories, with one baseline commit each (JupyterSharp and PySharp already were). Target framework confirmed: .NET 11 RC3, without retargeting; only `Ecosystem.Validation` and `Ecosystem.Validation.Tests` remain `net10.0` (see R06).
 
-## 1. Punto di partenza
+## 1. Starting point
 
-| Area | Risultato documentato | Cosa non è ancora completato |
+| Area | Documented result | What is not yet completed |
 |---|---|---|
-| MathemaSharp | Otto notebook applicativi, 43 SVG e due dashboard migrati; helper di presentazione separati | Inventario e copertura completa dei consumatori, asset, compatibilità e precisione |
-| NavierStokes | Line/scatter e FieldPlot delegati a PlotSharp; componenti campo condivisi; CLI/Web e selftest verificati | Certificazione di tutta la famiglia, notebook dell’articolo, copertura UI/accessibilità e distribuzione |
-| NDSharp.Plot | Contour lineari, sampler bilineare fisico e selezione bande condivisi | Figure/Axes, palette/alpha, rendering Skia, altre categorie e distribuzione |
-| PySharp/kernel | Notebook contour reale verificato; source-build opt-in separata dai pacchetti | Pacchetti aggiornati, portabilità e integrazione nativa JupyterSharp |
-| JupyterSharp | Piloti e percorsi notebook esistenti verificati | Adozione completa del display e distribuzione runtime di tutte le nuove dipendenze |
-| PlotSharp | Nucleo SVG e componenti campo/raster condivisi, con test di compatibilità | Contratto pubblico definitivo, inventario, licenze e release |
+| MathemaSharp | Eight application notebooks, 43 SVGs and two dashboards migrated; presentation helpers separated | Inventory and complete coverage of the consumers, assets, compatibility and precision |
+| NavierStokes | Line/scatter and FieldPlot delegated to PlotSharp; shared field components; CLI/Web and selftest verified | Certification of the whole family, the article's notebook, UI/accessibility coverage and distribution |
+| NDSharp.Plot | Linear contours, physical bilinear sampler and band selection shared | Figure/Axes, palette/alpha, Skia rendering, other categories and distribution |
+| PySharp/kernel | Real contour notebook verified; opt-in source-build separate from the packages | Updated packages, portability and native JupyterSharp integration |
+| JupyterSharp | Existing pilots and notebook paths verified | Complete adoption of the display and runtime distribution of all the new dependencies |
+| PlotSharp | SVG core and shared field/raster components, with compatibility tests | Final public contract, inventory, licences and release |
 
-**Nessuna famiglia va dichiarata interamente migrata solo perché un suo renderer o notebook funziona. Nessun nuovo pacchetto è stato pubblicato nelle tranche documentate.**
+**No family is to be declared entirely migrated just because one of its renderers or notebooks works. No new package was published in the documented tranches.**
 
-## 2. Priorità e lavori da fare
+## 2. Priorities and work to do
 
-Priorità: **P0** = chiarire prima di estendere il lavoro o distribuire; **P1** = chiusura dell’integrazione attuale; **P2** = estensioni successive, solo con perimetro approvato.
+Priorities: **P0** = clarify before extending the work or distributing; **P1** = closure of the current integration; **P2** = later extensions, only with an approved perimeter.
 
-### P0 — perimetro, contratti e blocchi
+### P0 — perimeter, contracts and blockers
 
-- [ ] **R01 — Allineare le roadmap locali.** Correggere le tabelle ancora storiche: campi NavierStokes indicati come locali, NDSharp descritto prima delle ultime estrazioni, integrazioni indicate come non iniziate e conteggi obsoleti.
-  - Completato quando: ogni roadmap distingue chiaramente baseline corrente, storia e residui, senza affermazioni contraddittorie.
-  - **Stato 2026-10-29: eseguito per PlotSharp, MathemaSharp e MatSharp.** PlotSharp: blocco di stato corrente, D02/D03/D04, P05, dipendenze e conteggi test (70/94 → 227, verificato). MathemaSharp: baseline riconfermata e eccezione `net10.0` dichiarata. MatSharp: destinazione del contour corretta (PlotSharp, non NDSharp.Plot). Restano sezioni storiche esplicitamente etichettate (non modificate) in MathemaSharp. **Non riesaminati:** MathemaSharp dalla riga 368, PySharp/ROADMAP.md (solo ricerche mirate, nessuna voce stantia trovata), README dei progetti (es. NDSharp/README.md usa `net10.0` in un esempio). NDSharp non ha una ROADMAP propria. Spunta la casella dopo la tua revisione.
-- [ ] **R02 — Chiudere la matrice sorgente → destinazione.** Inventariare API, renderer, asset, notebook e dipendenze effettive nei repository attivi; gli snapshot importati non bastano.
-  - Completato quando: ogni elemento del perimetro è classificato come condiviso, adattato, mantenuto locale o escluso con motivazione.
-  - **Stato 2026-10-29: matrice prodotta** in `MATRICE-SORGENTE-DESTINAZIONE.md`, a granularità file/componente su tutti i repository attivi. Non è ancora per singola API pubblica (es. `Artists.cs`, 691 righe, non scomposto) e le voci "Da decidere" attendono R03/R14. Anomalie trovate, assegnate a R09–R12: runtime VS Code con NDSharp.Plot 2.5.0 e senza PlotSharp (A1), notebook Navier con SVG salvati non rieseguiti dal gate (A2), caricamento morto del renderer legacy in 5 notebook (A3).
-- [ ] **R03 — Definire il perimetro minimo di NDSharp.** Stabilire quali geometrie appartengono al core e quali capacità Figure/Axes/Skia devono restare nel backend consumatore.
-  - Completato quando: esiste una lista finita di deliverable e residui intenzionali; non si continua a estrarre helper senza un obiettivo di chiusura.
-  - **Stato 2026-10-29: opzione A adottata** (vedi `PERIMETRO-NDSHARP.md`); Quiver/3D da decidere in R14. Casella da spuntare dopo la tua conferma. Proposta originale: Regola in tre condizioni (funzione pura senza Skia, almeno due consumatori reali, test fissati prima), deliverable finiti N1–N6 e residui locali motivati. Raccomandata l'opzione A: il modello Figure/Axes/Artists resta in NDSharp.Plot, perché è il contratto di PySharp.Matplotlib e MatSharp.Plot e PlotSharp è solo BCL/SVG.
-- [ ] **R04 — Verificare licenze e attribuzioni.** Codice estratto, font, Skia e componenti native; identificare autorizzazioni mancanti e notice necessari.
-  - Completato quando: provenienza e diritto di distribuzione sono documentati per tutti gli elementi del pacchetto previsto. Autorizzare lo sviluppo non risolve automaticamente i diritti di terzi.
-  - **Stato 2026-10-29: inventario prodotto in `LICENZE-ATTRIBUZIONI.md`, R04 NON chiuso.** Blocchi: PlotSharp senza licenza (L1), NavierStokes/MathemaSharp senza LICENSE (L2), MatSharp senza file LICENSE (L3), notice matplotlib/ColorBrewer/Yorick/Wistia assenti in NDSharp.Plot (L4–L5). DejaVu conforme. Servono tre decisioni dell'autore (D-L1–D-L3) e la verifica a monte delle licenze viridis/turbo.
-- [ ] **R05 — Stabilizzare i contratti pubblici.** Coordinate a nodi/celle/fisiche, non finiti, maschere, limiti dimensionali/numerici, ordinamento assi e livelli, arrotondamenti e compatibilità dei default.
-  - Completato quando: contratti documentati e coperti da test; restrizioni nuove e differenze accettate esplicite.
-  - **Stato 2026-10-29: documentato e testato per il perimetro contour; R05 NON chiuso.** Contratti in `PlotSharp/CONTRATTI.md` (coordinate, non finiti/maschere, limiti, ordine assi/livelli, aritmetica, default, differenze da matplotlib verificate sull'oracolo). Nuovi `ContourContractTests` (12 casi; NDSharp.Plot.Tests 42/42) fissano le differenze righe/riempito. **Una correzione di codice:** `ContourArtist` righe con Z tutta non finita lanciava `InvalidOperationException` accidentale, ora non disegna nulla (come il riempito). Incoerenze trovate e **non modificate**: livelli non crescenti, assi decrescenti rifiutati solo dal riempito (matplotlib li accetta), livello `+Inf` ignorato nelle righe ma rifiutato nel riempito. Servono la tua decisione (a/b/c in §7) e, per chiudere, i contratti di Quiver/3D (R14) e la verifica della geometria/colori contro l'oracolo.
-- [ ] **R06 — Chiarire target framework e precisione.** I documenti locali indicano .NET 11 RC3: verificare i target effettivi e deliberare la piattaforma supportata, senza retargeting implicito. Distinguere precisione numerica conservata da conversione double per visualizzazione.
-  - Completato quando: matrice framework/host/pacchetti e policy di conversione sono pubblicate e verificate con consumer isolati.
-  - **Stato 2026-10-29: matrice e politica scritte in `PlotSharp/PIATTAFORME-PRECISIONE.md`; R06 NON chiuso.** Target confermati: tutto `net11.0` (SDK RC3) tranne `Ecosystem.Validation(+Tests)` `net10.0`; nessun retargeting. Consumer isolato (feed e cache temporanei, nessun artefatto preesistente): `net11.0` su Windows x64 OK con PlotSharp risolto in transitiva; `net10.0` rifiutato (NU1202); nativi Skia presenti nel grafo per win/osx/linux ma **non eseguiti** fuori da win-x64. Politica di conversione fissata da 4 test (`PrecisionPolicyTests`: interi esatti fino a 2^53, arrotondati oltre; float32 esatto). **Scoperta:** il pacchetto `NDSharp.Plot 2.6.3-net11-preview.2` del feed locale non dipende da PlotSharp, quindi MatSharp.Plot e PySharp.Matplotlib non usano ancora il kernel condiviso (N4/R12). `PlotSharp 0.1.1` nel feed ha autore "PlotSharp" e nessuna licenza (R04/L1). **Decisioni dell'autore:** D-F1 solo `net11.0`; D-F2 provare tutte le piattaforme in futuro (R15); D-F3 (ripubblicare NDSharp.Plot con PlotSharp) rinviata. **Generic Math** applicato ai kernel di PlotSharp (`RectilinearContours<T>`, `RectilinearFieldSampler<T>`, `ContourBands<T>`, vincolo `INumber<T>`), API `double` invariate; PlotSharp.Tests 234/234 (da 227), NDSharp.Plot.Tests 46/46, NavierStokes selftest OK; `ContourArtist` e disegno restano `double`/`float` (motivi in `PIATTAFORME-PRECISIONE.md` §8). Per chiudere R06 resta l'esecuzione su Linux/macOS (futura, D-F2).
+- [ ] **R01 — Align the local roadmaps.** Correct the still-historical tables: NavierStokes fields indicated as local, NDSharp described before the latest extractions, integrations indicated as not started and obsolete counts.
+  - Completed when: each roadmap clearly distinguishes current baseline, history and leftovers, without contradictory statements.
+  - **State 2026-10-29: done for PlotSharp, MathemaSharp and MatSharp.** PlotSharp: current-state block, D02/D03/D04, P05, dependencies and test counts (70/94 → 227, verified). MathemaSharp: baseline reconfirmed and the `net10.0` exception declared. MatSharp: contour destination corrected (PlotSharp, not NDSharp.Plot). Historical sections explicitly labelled (not modified) remain in MathemaSharp. **Not re-examined:** MathemaSharp from line 368, PySharp/ROADMAP.md (only targeted searches, no stale item found), the projects' READMEs (e.g. NDSharp/README.md uses `net10.0` in an example). NDSharp has no ROADMAP of its own. Tick the box after your review.
+- [ ] **R02 — Close the source → destination matrix.** Inventory APIs, renderers, assets, notebooks and effective dependencies in the active repositories; the imported snapshots are not enough.
+  - Completed when: every element of the perimeter is classified as shared, adapted, kept local or excluded with a reason.
+  - **State 2026-10-29: matrix produced** in `MATRICE-SORGENTE-DESTINAZIONE.md`, at file/component granularity on all the active repositories. It is not yet per single public API (e.g. `Artists.cs`, 691 lines, not decomposed) and the "To decide" items await R03/R14. Anomalies found, assigned to R09–R12: VS Code runtime with NDSharp.Plot 2.5.0 and without PlotSharp (A1), Navier notebook with saved SVGs not rerun by the gate (A2), dead loading of the legacy renderer in 5 notebooks (A3).
+- [ ] **R03 — Define the minimum perimeter of NDSharp.** Establish which geometries belong to the core and which Figure/Axes/Skia capabilities must stay in the consumer backend.
+  - Completed when: there is a finite list of deliverables and intentional leftovers; helpers are not extracted further without a closing objective.
+  - **State 2026-10-29: option A adopted** (see `PERIMETRO-NDSHARP.md`); Quiver/3D to decide in R14. Box to tick after your confirmation. Original proposal: a rule of three conditions (pure function without Skia, at least two real consumers, tests fixed beforehand), finite deliverables N1–N6 and motivated local leftovers. Option A recommended: the Figure/Axes/Artists model stays in NDSharp.Plot, because it is the contract of PySharp.Matplotlib and MatSharp.Plot and PlotSharp is BCL/SVG only.
+- [ ] **R04 — Verify licences and attributions.** Extracted code, fonts, Skia and native components; identify missing authorisations and necessary notices.
+  - Completed when: provenance and right of distribution are documented for all the elements of the planned package. Authorising development does not automatically resolve third-party rights.
+  - **State 2026-10-29: inventory produced in `LICENZE-ATTRIBUZIONI.md`, R04 NOT closed.** Blockers: PlotSharp without licence (L1), NavierStokes/MathemaSharp without LICENSE (L2), MatSharp without a LICENSE file (L3), matplotlib/ColorBrewer/Yorick/Wistia notices absent in NDSharp.Plot (L4–L5). DejaVu compliant. Three decisions of the author (D-L1–D-L3) and the upstream verification of the viridis/turbo licences are needed.
+- [ ] **R05 — Stabilise the public contracts.** Node/cell/physical coordinates, non-finite values, masks, dimensional/numerical limits, axis and level ordering, roundings and default compatibility.
+  - Completed when: contracts documented and covered by tests; new restrictions and accepted differences explicit.
+  - **State 2026-10-29: documented and tested for the contour perimeter; R05 NOT closed.** Contracts in `PlotSharp/CONTRATTI.md` (coordinates, non-finite/masks, limits, axis/level order, arithmetic, defaults, differences from matplotlib verified against the oracle). New `ContourContractTests` (12 cases; NDSharp.Plot.Tests 42/42) fix the lines/filled differences. **One code correction:** `ContourArtist` lines with Z entirely non-finite threw an accidental `InvalidOperationException`, now it draws nothing (like filled). Inconsistencies found and **not modified**: non-increasing levels, decreasing axes rejected only by filled (matplotlib accepts them), `+Inf` level ignored in lines but rejected in filled. Your decision (a/b/c in §7) is needed and, to close, the Quiver/3D contracts (R14) and verification of geometry/colours against the oracle.
+- [ ] **R06 — Clarify target framework and precision.** The local documents indicate .NET 11 RC3: verify the effective targets and deliberate the supported platform, without implicit retargeting. Distinguish preserved numerical precision from double conversion for display.
+  - Completed when: framework/host/package matrix and conversion policy are published and verified with isolated consumers.
+  - **State 2026-10-29: matrix and policy written in `PlotSharp/PIATTAFORME-PRECISIONE.md`; R06 NOT closed.** Targets confirmed: everything `net11.0` (SDK RC3) except `Ecosystem.Validation(+Tests)` `net10.0`; no retargeting. Isolated consumer (temporary feed and cache, no pre-existing artifact): `net11.0` on Windows x64 OK with PlotSharp resolved transitively; `net10.0` rejected (NU1202); Skia natives present in the graph for win/osx/linux but **not run** outside win-x64. Conversion policy fixed by 4 tests (`PrecisionPolicyTests`: exact integers up to 2^53, rounded beyond; exact float32). **Discovery:** the `NDSharp.Plot 2.6.3-net11-preview.2` package in the local feed does not depend on PlotSharp, so MatSharp.Plot and PySharp.Matplotlib do not yet use the shared kernel (N4/R12). `PlotSharp 0.1.1` in the feed has author "PlotSharp" and no licence (R04/L1). **Author's decisions:** D-F1 only `net11.0`; D-F2 try all platforms in the future (R15); D-F3 (republish NDSharp.Plot with PlotSharp) postponed. **Generic Math** applied to PlotSharp's kernels (`RectilinearContours<T>`, `RectilinearFieldSampler<T>`, `ContourBands<T>`, constraint `INumber<T>`), `double` APIs unchanged; PlotSharp.Tests 234/234 (from 227), NDSharp.Plot.Tests 46/46, NavierStokes selftest OK; `ContourArtist` and drawing remain `double`/`float` (reasons in `PIATTAFORME-PRECISIONE.md` §8). To close R06, execution on Linux/macOS remains (future, D-F2).
 
-### P1 — completamento delle integrazioni
+### P1 — completion of the integrations
 
-- [ ] **R07 — Chiudere NDSharp contour nel perimetro minimo.** Consolidare l’adattatore dei contour lineari e riempiti, documentando palette/alpha/raster locali e verificando livelli automatici, ripetuti, estremi, non finiti e coordinate non uniformi.
-  - Completato quando: test originali e di compatibilità passano, notebook reale è eseguito, residui locali sono motivati e non duplicano il kernel condiviso.
-  - **Stato 2026-10-29 (N1): test estesi, R07 NON chiuso.** `ContourBaselineTests` passa da 5 a 16 test (NDSharp.Plot.Tests 30/30). Aggiunti: livelli automatici contro l'oracolo matplotlib 3.11.2 (`MaxNLocator(n+1, min_n_ticks=1)`, 7 casi, tutti identici), livelli ripetuti (linee e riempito), alpha del riempimento, campioni non finiti nel riempito. **Differenza di contratto trovata (→ R05):** matplotlib rifiuta livelli non crescenti (`ValueError: Contour levels must be increasing`), NDSharp li accetta; nel riempito una banda a larghezza zero consuma un indice colore. Comportamento fissato da test, non modificato: decisione se rifiutare o documentare spetta a te. Restano: documentazione di palette/alpha/raster locali e la scelta su Levels non crescenti.
-- [ ] **R08 — Verificare NDSharp.Notebooks e gli esempi pertinenti.** Non limitarsi al piccolo notebook contour; identificare ed eseguire gli esempi che consumano le API migrate.
-  - Completato quando: build/test e output funzionali dei notebook selezionati sono verificati con report e dipendenze registrate.
-  - **Stato 2026-10-29 (N2): parziale, R08 NON chiuso.** `NDSharp.Notebooks.Tests` 15/15, ma verifica solo `Validation.SampleN` compilati e che i 14 `.ipynb` abbiano output vuoti: **non esegue i notebook**. I 14 notebook dichiarano `#r "nuget: NDSharp.Plot, 2.5.0"` (versione senza PlotSharp: A1) e il kernel C# di JupyterNet ignora `#r nuget:`, quindi non sono eseguibili lì così come sono. Prova eseguita (non certificazione dell'host dichiarato): celle di `11-line-plot` e `12-heatmap` su copie temporanee con i `#r nuget` sostituiti da riferimenti alla build corrente (NDSharp.Plot, NDSharp, PlotSharp, SkiaSharp 3.119.0 + nativo win-x64), kernel C# JupyterNet: exit 0, nessun errore; i PNG prodotti (640×480, firma valida) sono stati poi eliminati e non ispezionati visivamente. Notebook contour (`02-contours-kernel`) già eseguito dal gate nel kernel PySharp reale. **Manca:** eseguire i notebook nell'host dichiarato (Polyglot Notebooks/VS Code, non pilotabile da qui) con la versione di pacchetto corretta, e decidere se aggiornare i pin 2.5.0 (A1/R12).
-- [x] **R09 — Chiudere la certificazione NavierStokes.** Inventario dei report e notebook dell’articolo, API pubbliche residue, input fuori contratto e percorsi UI non coperti.
-  - Completato quando: tutto il perimetro concordato ha prove di integrazione; smoke UI e selftest numerico restano evidenze distinte. Avvio/stop non certifica convergenza o frequenza di shedding.
+- [ ] **R07 — Close NDSharp contour within the minimum perimeter.** Consolidate the adapter of linear and filled contours, documenting local palette/alpha/raster and verifying automatic, repeated, extreme, non-finite levels and non-uniform coordinates.
+  - Completed when: original and compatibility tests pass, a real notebook is run, local leftovers are motivated and do not duplicate the shared kernel.
+  - **State 2026-10-29 (N1): extended tests, R07 NOT closed.** `ContourBaselineTests` goes from 5 to 16 tests (NDSharp.Plot.Tests 30/30). Added: automatic levels against the matplotlib 3.11.2 oracle (`MaxNLocator(n+1, min_n_ticks=1)`, 7 cases, all identical), repeated levels (lines and filled), fill alpha, non-finite samples in filled. **Contract difference found (→ R05):** matplotlib rejects non-increasing levels (`ValueError: Contour levels must be increasing`), NDSharp accepts them; in filled a zero-width band consumes a colour index. Behaviour fixed by tests, not modified: the decision whether to reject or document is yours. Remaining: documentation of local palette/alpha/raster and the choice on non-increasing Levels.
+- [ ] **R08 — Verify NDSharp.Notebooks and the relevant examples.** Do not limit yourself to the small contour notebook; identify and run the examples that consume the migrated APIs.
+  - Completed when: build/test and functional output of the selected notebooks are verified with reports and recorded dependencies.
+  - **State 2026-10-29 (N2): partial, R08 NOT closed.** `NDSharp.Notebooks.Tests` 15/15, but it verifies only compiled `Validation.SampleN` and that the 14 `.ipynb` have empty outputs: **it does not run the notebooks**. The 14 notebooks declare `#r "nuget: NDSharp.Plot, 2.5.0"` (version without PlotSharp: A1) and JupyterNet's C# kernel ignores `#r nuget:`, so they are not runnable there as they are. Test run (not a certification of the declared host): cells of `11-line-plot` and `12-heatmap` on temporary copies with the `#r nuget` replaced by references to the current build (NDSharp.Plot, NDSharp, PlotSharp, SkiaSharp 3.119.0 + win-x64 native), JupyterNet C# kernel: exit 0, no errors; the PNGs produced (640×480, valid signature) were then deleted and not visually inspected. Contour notebook (`02-contours-kernel`) already run by the gate in the real PySharp kernel. **Missing:** run the notebooks in the declared host (Polyglot Notebooks/VS Code, not drivable from here) with the correct package version, and decide whether to update the 2.5.0 pins (A1/R12).
+- [x] **R09 — Close the NavierStokes certification.** Inventory of the reports and the article's notebook, residual public APIs, out-of-contract inputs and uncovered UI paths.
+  - Completed when: the whole agreed perimeter has integration evidence; UI smoke and numerical selftest remain distinct evidence. Start/stop does not certify convergence or shedding frequency.
   - **Status 2026-10-29 (closed within the agreed perimeter):** `Articoli/2026.10 NavierStokes/CERTIFICATION.md`. Separate evidence: `ns selftest` (cavity RMSE 0.0207 vs Ghia, Strouhal 0.188, 12 new input-rejection checks); live Web smoke (4 Playwright scenarios, exit 0, no screenshots); unmodified notebook executed in JupyterSharp (exit 0, 0 error outputs; needed new `display`/`HTML` helpers in the JupyterSharp C# kernel). Out-of-range input in the Core API and CLI now fails fast (author-approved). No convergence or accuracy claim. Residuals: not run in Polyglot Notebooks (declared host), saved notebook outputs not refreshed (A2 open), no Reynolds upper bound for the cylinder.
-- [ ] **R10 — Completare il perimetro MathemaSharp.** Classificare notebook, helper legacy e asset rimasti; migrare quelli pertinenti o motivarne la conservazione. Lab/Docs non richiedono dipendenze artificiali dove non esiste un renderer locale.
-  - Completato quando: inventario completo, output e tabelle/KPI preservati, renderer duplicati rimossi o delegati nel perimetro.
-- [ ] **R11 — Integrare display/runtime JupyterSharp.** Verificare caricamento assembly, MIME SVG/HTML/PNG, host, kernel, sample e runtime dell’estensione VS Code.
-  - Completato quando: esecuzione nell’host JupyterSharp reale con dipendenze coerenti e output verificati. Il notebook JupyterNet/PySharp source-build non è una prova equivalente.
-- [ ] **R12 — Rendere riproducibile la distribuzione delle dipendenze.** Mantenere separati pacchetti e source-build, evitare DLL vecchie o copie divergenti, verificare restore e consumer isolato.
-  - Completato quando: una build pulita funziona con una sola strategia dichiarata per ogni percorso, senza affidarsi ad artefatti locali preesistenti.
-- [ ] **R13 — Completare la matrice host e accessibilità concordata.** Renderer VS Code, altri browser previsti, tooltip nativi e campioni sovrapposti; contrasto SVG, focus, navigazione tastiera, stati UI e dispositivi touch.
-  - Completato quando: casi supportati e limitazioni sono espliciti e verificati. I controlli a 360×800 e sui testi HTML selezionati non sono un audit completo né una prova su telefoni reali.
+- [ ] **R10 — Complete the MathemaSharp perimeter.** Classify notebooks, legacy helpers and remaining assets; migrate the relevant ones or justify keeping them. Lab/Docs do not require artificial dependencies where no local renderer exists.
+  - Completed when: complete inventory, outputs and tables/KPIs preserved, duplicated renderers removed or delegated within the perimeter.
+- [ ] **R11 — Integrate JupyterSharp display/runtime.** Verify assembly loading, SVG/HTML/PNG MIME, host, kernel, samples and the VS Code extension's runtime.
+  - Completed when: execution in the real JupyterSharp host with consistent dependencies and verified outputs. The JupyterNet/PySharp source-build notebook is not an equivalent proof.
+- [ ] **R12 — Make the distribution of dependencies reproducible.** Keep packages and source-build separate, avoid old DLLs or diverging copies, verify restore and isolated consumer.
+  - Completed when: a clean build works with a single declared strategy for each path, without relying on pre-existing local artifacts.
+- [ ] **R13 — Complete the agreed host and accessibility matrix.** VS Code renderer, other planned browsers, native tooltips and overlapping samples; SVG contrast, focus, keyboard navigation, UI states and touch devices.
+  - Completed when: supported cases and limitations are explicit and verified. The checks at 360×800 and on selected HTML texts are not a full audit nor a test on real phones.
 
-### P2 — estensioni e release
+### P2 — extensions and release
 
-- [ ] **R14 — Decidere sulle altre categorie NDSharp.** Barre raggruppate/stacked, istogrammi, quiver avanzato, layout/tick/font, artist e 3D: conservarli, adattarli o escluderli esplicitamente.
-  - Completato quando: ogni categoria ha una decisione e, se inclusa, test e consumer dimostrati. Non è richiesto migrare tutto solo per uniformità.
-- [ ] **R15 — Verificare il backend raster sulle piattaforme supportate.** Dipendenze native, font, DPI e alpha; distinguere encoder RGB8 già condiviso da un backend Skia/Figure completo.
-  - Completato quando: installazione ed export funzionano sulle piattaforme dichiarate, con confronti pixel e tolleranze motivate.
-- [ ] **R16 — Preparare CI e release.** Versionamento, policy breaking changes, notice, documentazione installazione, audit dipendenze e smoke del pacchetto.
-  - Completato quando: tutti i blocchi del perimetro di release sono chiusi e un consumer pulito usa il pacchetto previsto. Pubblicazione e installazione globale restano attività separate da eseguire su richiesta esplicita.
+- [ ] **R14 — Decide on the other NDSharp categories.** Grouped/stacked bars, histograms, advanced quiver, layout/ticks/fonts, artists and 3D: keep them, adapt them or exclude them explicitly.
+  - Completed when: each category has a decision and, if included, tests and demonstrated consumer. Migrating everything just for uniformity is not required.
+- [ ] **R15 — Verify the raster backend on the supported platforms.** Native dependencies, fonts, DPI and alpha; distinguish the already shared RGB8 encoder from a complete Skia/Figure backend.
+  - Completed when: installation and export work on the declared platforms, with pixel comparisons and motivated tolerances.
+- [ ] **R16 — Prepare CI and release.** Versioning, breaking-changes policy, notices, installation documentation, dependency audit and package smoke.
+  - Completed when: all the blockers of the release perimeter are closed and a clean consumer uses the planned package. Publication and global installation remain separate activities to be carried out on explicit request.
 
-## 3. Ordine operativo consigliato
+## 3. Recommended operating order
 
-1. R01–R03: riallineare lo stato e fissare il perimetro NDSharp.
-2. R04–R06 in parallelo alla documentazione dei contratti, senza distribuire codice con diritti irrisolti.
-3. R07–R08: chiudere la famiglia contour e gli esempi pertinenti.
-4. R09–R10: chiudere il perimetro dei consumatori già migrati.
-5. R11–R13: host, dipendenze e qualità d’uso.
-6. R14–R16: solo le estensioni deliberate, poi preparazione della release.
+1. R01–R03: realign the state and fix the NDSharp perimeter.
+2. R04–R06 in parallel with the documentation of the contracts, without distributing code with unresolved rights.
+3. R07–R08: close the contour family and the relevant examples.
+4. R09–R10: close the perimeter of the consumers already migrated.
+5. R11–R13: host, dependencies and quality of use.
+6. R14–R16: only the deliberate extensions, then release preparation.
 
-Ogni tranche deve indicare quali checkbox chiude. Una nuova API o un nuovo test, da soli, non chiudono una famiglia.
+Each tranche must indicate which checkboxes it closes. A new API or a new test, alone, does not close a family.
 
-## 4. Criterio comune di completamento di un consumatore
+## 4. Common completion criterion of a consumer
 
-- [ ] Repository attivo, baseline e componenti identificati.
-- [ ] API usate e differenze di compatibilità inventariate.
-- [ ] Dipendenza o facade inserita senza dipendenze inverse dal core verso host/numerica.
-- [ ] Build e test del consumatore riusciti.
-- [ ] Esempio reale eseguito nell’host dichiarato.
-- [ ] Output numerici, grafici e di presentazione verificati nel perimetro.
-- [ ] Duplicati rimossi/delegati oppure residui locali deliberati.
-- [ ] Installazione e dipendenze riproducibili.
-- [ ] Roadmap e istruzioni aggiornate con report e limitazioni.
+- [ ] Active repository, baseline and components identified.
+- [ ] APIs used and compatibility differences inventoried.
+- [ ] Dependency or facade inserted without reverse dependencies from the core towards host/numerics.
+- [ ] Consumer build and tests successful.
+- [ ] Real example run in the declared host.
+- [ ] Numerical, graphical and presentation outputs verified within the perimeter.
+- [ ] Duplicates removed/delegated or local leftovers deliberated.
+- [ ] Installation and dependencies reproducible.
+- [ ] Roadmap and instructions updated with reports and limitations.
 
-## 5. Modalità di lavoro e verifiche
+## 5. Working mode and checks
 
-- Una modifica circoscritta per tranche, con build/test mirati dopo ogni correzione.
-- Gate completo ai punti di consolidamento, non dopo ogni piccolo helper.
-- Default operativo **senza nuove immagini di revisione**: verifiche geometriche, pixel e raster in memoria, report JSON e controlli browser.
-- Solo se serve una valutazione visiva: uno o due esempi rappresentativi, non gallery massicce. Gli output funzionali incorporati nei notebook sono distinti dagli screenshot di revisione.
-- Conservare evidenze recenti; non usare output salvati o report obsoleti come prova di una nuova esecuzione.
-- Test sospesi e warning sempre dichiarati: quelli PostgreSQL/download pretrained richiedono un ambiente dedicato, non vanno contati come passati.
+- One circumscribed change per tranche, with targeted build/tests after each fix.
+- Full gate at the consolidation points, not after every small helper.
+- Operational default **without new review images**: geometric checks, pixels and in-memory raster, JSON reports and browser checks.
+- Only if a visual assessment is needed: one or two representative examples, not massive galleries. The functional outputs embedded in the notebooks are distinct from review screenshots.
+- Keep recent evidence; do not use saved outputs or obsolete reports as proof of a new execution.
+- Suspended tests and warnings always declared: the PostgreSQL/pretrained-download ones require a dedicated environment and must not be counted as passed.
 
-Gate documentato, da eseguire nella cartella `MathemaSharp`:
+Documented gate, to be run in the `MathemaSharp` folder:
 
 ```powershell
 dotnet run --file ops/ValidateEcosystem.cs -- --no-images
 ```
 
-## 5-bis. Punti da discutere (rinviati dall'autore, 2026-10-29)
+## 5-bis. Points to discuss (postponed by the author, 2026-10-29)
 
-D-L1, D-L2 e D-L3 sono stati decisi e applicati lo stesso giorno (MIT su tutto, titolare Marco Parenzan, attribuzione matplotlib; vedi `LICENZE-ATTRIBUZIONI.md` §7). Gli altri punti non sono decisi e non è stata fatta alcuna modifica in attesa.
+D-L1, D-L2 and D-L3 were decided and applied the same day (MIT on everything, holder Marco Parenzan, matplotlib attribution; see `LICENZE-ATTRIBUZIONI.md` §7). The other points are not decided and no change has been made pending them.
 
-- ~~**D-L1/D-L2/D-L3**~~ — fatti: LICENSE nei repository mancanti, metadati MIT, `THIRD-PARTY-NOTICES.md` in NDSharp.Plot. Residui: cividis/twilight non verificate, audit di `src/imports/*`, notice OpenCvSharp4.
-- **Livelli e assi non standard** — deciso (c): lasciare com'è e dichiarare le differenze (`PlotSharp/CONTRATTI.md` §7). Nessuna modifica al codice.
-- **D-F3** — deciso: non ora. Nessuna ripubblicazione di NDSharp.Plot; N4/R12 restano aperti.
-- **Pin notebook** — era: lasciare `NDSharp.Plot 2.5.0` finché D-F3 non è sciolta. **Cambiato il 2026-10-30:** nessun pacchetto NDSharp è su nuget.org (verificato), quindi il pin a 2.5.0 non proteggeva nessuna compatibilità pubblica ed era solo una vecchia versione del feed locale. I 14 notebook ora puntano alle versioni correnti del feed (NDSharp 2.8.1, Frame 2.5.1, Plot 2.6.3, Image 2.5.1, Wavelets 2.5.1, tutte `-net11-preview`), impostate in `NDSharp.Notebooks/Program.cs`; tutti e 14 passano, `12-heatmap` incluso. D-F3 (ripubblicare) resta non decisa.
-- **Checkbox R01/R02/R03** — ancora da discutere.
-- **Prossimo passo** — deciso: R09 (certificazione NavierStokes).
+- ~~**D-L1/D-L2/D-L3**~~ — done: LICENSE in the missing repositories, MIT metadata, `THIRD-PARTY-NOTICES.md` in NDSharp.Plot. Residuals: cividis/twilight not verified, audit of `src/imports/*`, OpenCvSharp4 notice.
+- **Non-standard levels and axes** — decided (c): leave as is and declare the differences (`PlotSharp/CONTRATTI.md` §7). No code change.
+- **D-F3** — decided: not now. No republication of NDSharp.Plot; N4/R12 remain open.
+- **Notebook pin** — was: leave `NDSharp.Plot 2.5.0` until D-F3 is resolved. **Changed on 2026-10-30:** no NDSharp package is on nuget.org (verified), so the 2.5.0 pin protected no public compatibility and was only an old version of the local feed. The 14 notebooks now point to the current feed versions (NDSharp 2.8.1, Frame 2.5.1, Plot 2.6.3, Image 2.5.1, Wavelets 2.5.1, all `-net11-preview`), set in `NDSharp.Notebooks/Program.cs`; all 14 pass, `12-heatmap` included. D-F3 (republish) remains undecided.
+- **Checkboxes R01/R02/R03** — still to be discussed.
+- **Next step** — decided: R09 (NavierStokes certification).
 
-## 6. Riferimenti
+## 6. References
 
-- `PlotSharp/ROADMAP.md`: milestone prodotto P01–P09 e famiglie D01–D04; le note di baseline recenti prevalgono sulle tabelle storiche non ancora riallineate.
-- `MathemaSharp/ROADMAP.md`: gate e integrazioni scientifiche.
-- `MathemaSharp/ops/inventory/ndsharp-plot-contract.json`: inventario/contratto NDSharp.
-- `MathemaSharp/ops/validation/ndsharp-contour-notebook/report.json`: verifica del notebook contour nel kernel reale.
-- Roadmap dei singoli progetti: lavoro scientifico e linguistico fuori dal perimetro di questo consolidamento grafico.
+- `PlotSharp/ROADMAP.md`: product milestones P01–P09 and families D01–D04; the recent baseline notes prevail over the historical tables not yet realigned.
+- `MathemaSharp/ROADMAP.md`: gate and scientific integrations.
+- `MathemaSharp/ops/inventory/ndsharp-plot-contract.json`: NDSharp inventory/contract.
+- `MathemaSharp/ops/validation/ndsharp-contour-notebook/report.json`: verification of the contour notebook in the real kernel.
+- Roadmaps of the individual projects: scientific and linguistic work outside the perimeter of this graphics consolidation.
