@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="branding/logo-dark.svg">
+    <img alt="ScienceSharp" src="branding/logo.svg" height="72">
+  </picture>
+</p>
+
 # ScienceSharp
 
 **The Science suite:** a family of native .NET 11 libraries, interpreters and notebook tooling for scientific computing — no
