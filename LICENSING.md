@@ -35,6 +35,7 @@ The code was written with generative AI only; no third-party contributors were r
 | OpenCvSharp4 / OpenCV | Apache-2.0 | NDSharp.Image, PySharp.Cv2 | Notices missing (L4) |
 | TorchSharp / libtorch | MIT / BSD-style | PySharp.Torch | Not collected in a notice file (L6) |
 | Roslyn, FSharp.Compiler.Service, PowerShell SDK, Power Fx | MIT | JupyterSharp | Not collected for the `.vsix` (L6) |
+| Third-party reference images (infographics, one credited to Greg Coquillo) | not the author's; rights not established | MathemaSharp `refs/` and two root files | **Removed on 2026-10-30** from the repository and its history; kept outside any repo. Text derived from them: review (L8) |
 | `src/imports/*` snapshots | unknown | PlotSharp, MathemaSharp | **Not audited (L3)** |
 
 ## Rules going forward

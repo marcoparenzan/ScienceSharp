@@ -1,6 +1,6 @@
 # ScienceSharp — Commit plan
 
-Status: **executed on 2026-10-30. All 9 repos are committed on `consolidation-2026-10`; nothing is pushed.** The state is recorded in [SUITE-STATE.md](SUITE-STATE.md). Written 2026-10-30 from a read-only survey of every repository; the six decisions of section 3 were answered the
+Status: **executed and published on 2026-10-30. All 9 repos are committed and merged into `main` / `master`, and pushed to GitHub (section 8).** The state is recorded in [SUITE-STATE.md](SUITE-STATE.md). Written 2026-10-30 from a read-only survey of every repository; the six decisions of section 3 were answered the
 same day, and the go-ahead was given. Related open point: [OPENPOINTS.md](OPENPOINTS.md) G8.
 
 ## 1. What the survey found
@@ -169,3 +169,34 @@ Things that did not go as planned:
 - **DecimalInDotNet11 had no LICENSE**; the MIT licence of the suite decision was added in its initial commit.
 - The five root files moved into `docs/consolidation/`; the NDSharp roadmap link to them was fixed in its own commit.
 - Extra releases that came out of the work: PlotSharp `0.1.1-net11-preview.2` (in the feed), ScienceSharp extension 0.3.1 (installed).
+
+## 8. Publishing (2026-10-30)
+
+After the commits you asked to merge the work branches and to create remotes for every repo. What was done, and what was decided on the way:
+
+- **Merges:** each `consolidation-2026-10` branch was fast-forwarded into `main` (`master` for JupyterSharp) and deleted. No merge commits, no force.
+- **Licensing statement:** added, at your request, to every README (a "note on licensing") and, in full, to LICENSING.md: a development exercise, not commercial, aiming to
+  show that .NET and C# can do what Python does; licensing reviewed with the help of generative AI, which is not legal advice; owners are invited to open an issue.
+- **Third-party images removed from MathemaSharp, including its history.** `1793027138639.jpg` is credited in LINEAR-ALGEBRA.md to Greg Coquillo, `1793009984138.jpg` shows a
+  portrait, and `refs/` held 37 more images (infographics of unknown provenance and the row crops made from them): 40 files, 4.3 MB. They were copied to
+  `D:\Dev\ReferenceMaterial\MathemaSharp` (outside any repository, with a README) and removed from the repository with `git filter-branch` over every commit and tag,
+  then the old objects were purged. A bundle of the repository as it was before is in `D:\Dev\ReferenceMaterial\MathemaSharp-before-image-removal.bundle` (it still contains the
+  images: keep it outside any repository). 0 images are reachable from any ref now; the author's own logo stays. The documents keep their text; embedded images and links
+  were replaced by a note. This was the only history rewrite, done before MathemaSharp's first push, so no published commit changed.
+- **A test depended on untracked evidence.** Untracking `ops/validation` made `NDSharpContourNotebookHasExecutedLineAndFilledEvidence` fail on a fresh checkout (it read the
+  generated report). The notebook assertions always run now and the report assertions only when the gate has produced it. I committed once before noticing the failure;
+  it was fixed in the next commit.
+- **Remotes** (plain fast-forward pushes, no force):
+
+| Repo | GitHub | Visibility | What happened |
+| --- | --- | --- | --- |
+| JupyterSharp | marcoparenzan/JupyterSharp | public (already) | origin repointed from the old `JupyterNet.git`; master fast-forwarded by 9 commits |
+| PySharp | marcoparenzan/PySharp | public (already) | main fast-forwarded by 8 commits |
+| MathemaSharp | marcoparenzan/MathemaSharp | **private** (was a public empty shell) | made private; the shell's `Initial commit` merged with strategy `ours` (no file changed) and main pushed |
+| NDSharp, PlotSharp, MatSharp, NavierStokes, DecimalInDotNet11 | marcoparenzan/<name> | **private** (new) | created and pushed |
+| ScienceSharp | marcoparenzan/ScienceSharp | **private** (new) | created and pushed last |
+
+- **Why private:** you did not choose a visibility, so the reversible one was taken. To publish a repo: `gh repo edit marcoparenzan/<name> --visibility public --accept-visibility-change-consequences`.
+  Before doing so for NDSharp and MathemaSharp, close or accept the licensing items in OPENPOINTS L1 to L8.
+- **Git credentials:** plain `git` got a 403 on the private repos, so these repos have a local (not global) `credential.helper = '!gh auth git-credential'`.
+- Tags `suite-2026-10-30` were moved to the final commit of each repo and pushed.

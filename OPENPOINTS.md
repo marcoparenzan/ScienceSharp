@@ -14,11 +14,11 @@ file holds the cross-cutting ones and links to the rest. Status: **open**, **dec
 | G5 | Where does the old R01–R16 plan live now? It moved to `docs/consolidation/ROADMAP.md` on 2026-10-30; the suite roadmap maps to it. | open | Either merge into this folder or keep both and link. |
 | G6 | The old `jupyternet` global tool (0.3.0) and the `marcoparenzan.jupyternet-notebook` extension (0.2.0) were removed from this machine on 2026-10-30. The `JupyterNet.*` and `Numbers.*` packages were moved out of the feed to `BuildArtifacts\trash` the same day. | closed | |
 | G7 | Italian text remains in PlotSharp, MathemaSharp and parts of PySharp documents. The author asked for English. | open | New documents are English; old bodies are not translated. |
-| G8 | Commits: done on 2026-10-30 for 9 repos on branch `consolidation-2026-10`, nothing pushed; state and hashes in [SUITE-STATE.md](SUITE-STATE.md), history in [COMMITS.md](COMMITS.md). The gate was run from the committed state (32 steps, all exit 0) and left every repo clean. **Open:** merge or discard the branches, decide the push (PySharp and JupyterSharp have a GitHub `origin`). | done, merge/push pending |
+| G8 | Commits, merges and pushes are done (2026-10-30): every repo is on `main` / `master` and on GitHub; state in [SUITE-STATE.md](SUITE-STATE.md), history and decisions in [COMMITS.md](COMMITS.md). | done |
 | G9 | What the three new CLIs deliberately do not do: no NumPy/MATLAB-style expressions (that is PySharp/MatSharp), no 2-D plots (contour, heatmap, field), no ARIMA/STL/Kalman commands, no Parquet/Excel. Which of these to add next? | open | Candidates: `plotsharp heatmap/contour`, `mathema arima/stl`, `ndsharp` reading NPY. Not requested yet. |
 | G10 | `MathemaSharp/src/tools/Ecosystem.Validation` tests still target `net10.0` (their test run says `Ecosystem.Validation.Tests.dll (net10.0)`), against the net11-only rule (D-F1). | open |
 | G11 | `Articoli/2026.10 DecimalInDotNet11` has only README, USAGE and PROMPTS (in Italian); the standard five documents (ARCHITECTURE, ROADMAP, OPENPOINTS) are missing. It was committed as it was. | open |
-| G12 | The new repos (ScienceSharp, NavierStokes, DecimalInDotNet11) and the six existing ones have no CI and no remote except PySharp and JupyterSharp (`origin`, GitHub). JupyterSharp's remote is still named `JupyterNet.git`. | open |
+| G12 | Remotes exist for all 9 repos (PySharp and JupyterSharp public as before; the other 7 **private**). There is no CI. Deciding when each repo becomes public is open (see COMMITS.md section 8 for the command and the licensing items to close first). | open |
 
 ## S — Suite extension and packaging
 
@@ -45,6 +45,8 @@ Decided: MIT, Copyright (c) 2026 Marco Parenzan, on every project. See [LICENSIN
 | L5 | Old Italian statements that distribution is "blocked for rights" remain in PlotSharp ARCHITECTURE.md and ROADMAP.md. | open |
 | L6 | libtorch, TorchSharp, SkiaSharp, Roslyn, FSharp.Compiler.Service, PowerShell SDK, Power Fx notices for bundled extensions are not collected in one `THIRD-PARTY-NOTICES.md` for the `.vsix`. | open |
 | L7 | AI-generated code: copyright status is uncertain; practical risk is provenance. Attribution of matplotlib-derived parts stays. This is not legal advice. | accepted risk |
+| L8 | **Third-party reference images in MathemaSharp** were removed from the repository and its history on 2026-10-30 (40 files: one credited to Greg Coquillo, the rest of unknown provenance, with their row crops). The text that was written around them stays: `refs/timeseries/**/README.md`, `ATLANTE.md`, `PERSONAGGI.md` and `LINEAR-ALGEBRA.md` describe and transcribe those infographics, so they may be derivative of them. Review those documents before MathemaSharp is made public. | open |
+| L9 | A licensing statement of intent was added to every README and to LICENSING.md (development exercise, non-commercial, reviewed with GenAI, owners welcome to object). It is not legal advice and does not close L1 to L8. | known |
 
 ## V — Verification not done
 
