@@ -3,6 +3,14 @@
 Not legal advice. This is the consolidated state; the detailed inventory is `docs/consolidation/LICENZE-ATTRIBUZIONI.md` (Italian, with the
 English resolution in section 7).
 
+## Statement of intent
+
+This is a development exercise, not a commercial effort and not a way to take anything from anyone. The aim is to show that .NET and C# can do the same kind of
+scientific work as Python, in the hope that someone will try it. The licensing of the code and of the third-party material it adapts or credits was reviewed with
+the help of generative AI, with the aim of the greatest respect for the rights of the owners. That review is **not legal advice**, and it is not finished: the open
+items are listed in OPENPOINTS.md (L1 to L7) and below. The author is available to discuss any licensing question; if you own material used in these projects,
+open an issue on the repository. Anything that should not be here will be fixed or removed.
+
 ## Decision
 
 **MIT, Copyright (c) 2026 Marco Parenzan, on every project** (MathemaSharp, NDSharp, PlotSharp, PySharp, MatSharp,

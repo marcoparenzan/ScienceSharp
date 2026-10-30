@@ -49,3 +49,10 @@ The code was written with the help of generative AI only; see the AI-assistance 
 
 `Clean-Feed.ps1` and `Clean-Workspace.ps1` keep the local feed (`D:\Dev\NuGetLocalFeed`) and the output root (`D:\Dev\BuildArtifacts`) small.
 They show a plan first and move, never delete, into `BuildArtifacts\trash`. See [USAGE.md](USAGE.md#keeping-the-machine-tidy).
+
+## A note on licensing
+
+This is a development exercise, not a commercial effort and not a way to take anything from anyone. It tries to show that .NET and C# can do the same kind of
+scientific work as Python, in the hope that someone will try it. Its licensing, including the third-party material it adapts or credits, was reviewed with the help
+of generative AI, with the aim of the greatest respect for the rights of the owners. That is not legal advice, and some points are still open: they are listed in
+[LICENSING.md](LICENSING.md). If you own material that is used here and have a concern, please open an issue: it will be discussed and, if needed, fixed or removed.
