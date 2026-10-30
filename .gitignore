@@ -1,0 +1,10 @@
+# VS Code extension build output and dependencies
+node_modules/
+out/
+*.vsix
+
+# Downloaded suite packages (Install-Suite.ps1 -Download)
+packages/
+
+# RalfAI tool undo history
+.ralfai/
