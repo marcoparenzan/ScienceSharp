@@ -1,6 +1,6 @@
 # ScienceSharp — Commit plan
 
-Status: **executed on 2026-10-30, except the 37 MathemaSharp notebooks (see section 7).** Written 2026-10-30 from a read-only survey of every repository; the six decisions of section 3 were answered the
+Status: **executed on 2026-10-30. All 9 repos are committed on `consolidation-2026-10`; nothing is pushed.** The state is recorded in [SUITE-STATE.md](SUITE-STATE.md). Written 2026-10-30 from a read-only survey of every repository; the six decisions of section 3 were answered the
 same day, and the go-ahead was given. Related open point: [OPENPOINTS.md](OPENPOINTS.md) G8.
 
 ## 1. What the survey found
@@ -48,7 +48,7 @@ Risk checks:
 | D1 | Author identity | `Marco Parenzan <marco.parenzan@1nn0va.it>`, as already configured globally. |
 | D2 | JupyterSharp base | Branch from `csharp-console-capture-relative-paths` (keeps its unpushed commit). The remote is still `JupyterNet.git`; renaming it on GitHub is decided when you push. |
 | D3 | Scope | **ScienceSharp becomes its own repo.** The 5 loose root files move into `ScienceSharp/docs/consolidation/`. **NavierStokes and DecimalInDotNet11 each get their own repo.** |
-| D4 | Gate output | **Stop tracking the gate evidence; commit the 37 notebooks without outputs.** The gate must then stop rewriting tracked notebooks (details in 4.6). |
+| D4 | Gate output | **Stop tracking the gate evidence; commit the notebooks without outputs.** *Revised the same day with evidence: commit the notebooks WITH outputs and make the outputs reproducible* (section 7). |
 | D5 | Branches | A `consolidation-2026-10` branch per repo; `main`/`master` untouched. |
 | D6 | Co-author trailer | **None.** |
 
@@ -144,9 +144,9 @@ Every repo is on `consolidation-2026-10`; `main`/`master` are untouched; nothing
 | JupyterSharp | 6 (on top of the existing feature-branch commit) | 66 pass |
 | PySharp | 6 | 1507 pass, 13 skipped (12 PostgreSQL, 1 model download); plugin 8 pass, 1 skipped with its reason |
 | NDSharp | 7 | 467 + 6 + 46 + 62 + 9 + 15 pass |
-| PlotSharp | 5 | 234 + 10 pass |
+| PlotSharp | 7 (including deterministic SVG ids) | 242 + 10 pass |
 | MatSharp | 4 | 133 pass |
-| MathemaSharp | 5 (the evidence untracking is one of them) | 66 + 100 + 58 + 146 + 7 + 13 + 16 pass; **37 notebooks left uncommitted** |
+| MathemaSharp | 8 (including the evidence untracking and the 37 notebooks) | 66 + 100 + 58 + 146 + 7 + 13 + 16 pass |
 | ScienceSharp (new repo) | 4 + an initial commit on `main` | extension 15 pass |
 | NavierStokes (new repo) | 3 + initial | `ns selftest`: all checks pass |
 | DecimalInDotNet11 (new repo) | 2 + initial | 31 pass |
@@ -154,11 +154,18 @@ Every repo is on `consolidation-2026-10`; `main`/`master` are untouched; nothing
 
 Things that did not go as planned:
 
-- **D4 was bigger than planned.** Nine scripts run the gate's notebooks in place and read the executed results back from the same files (the evidence steps
-  read them again). Changing all of them is about three times the "3 runners" of section 4.6, so the notebooks were left for a decision (below).
-  The evidence half of D4 (14 files in `ops/validation`) was done: untracked and ignored.
+- **D4 changed twice.** The plan ("commit the notebooks without outputs") would have meant changing nine gate scripts, because they run the notebooks in place and
+  read the results back from the same files. Measuring first showed that the real noise was one source of randomness: PlotSharp named SVG clip paths and
+  gradients with random GUIDs, so 10 of 37 notebooks changed on every run (27 were already identical). With your agreement the decision became: **make the ids
+  deterministic and commit the notebooks with their outputs.** PlotSharp `preview.2` hashes each id from the chart (with an `IdSeed` for charts that share a
+  document; `IndexedCharts.Panels` uses the panel index, because an existing test requires unique clip ids). Two consecutive gate runs then gave identical notebooks,
+  and **after the final gate run every repo was clean**. The two Ecosystem notebooks load the packaged PlotSharp by a hardcoded path and needed that path moved too.
+  The gate evidence (14 files in `ops/validation`) is untracked and ignored.
+- **A flaky PySharp test surfaced.** `Condition_notify_and_wait_work_correctly_across_different_worker_threads` asserted the order of two prints from two threads and
+  failed once under load (12 of 12 passes alone). It now compares the lines without their order.
 - **JupyterSharp:** the old `JupyterNet.slnx` deletion was not staged with the rename and got its own commit. A scratch `git stash` I used while fixing that was
   checked to be identical to the working tree, then dropped; nothing was lost.
 - **The rename and the features are one commit** in JupyterSharp (as warned in 4.1); git tracks the files as renames.
 - **DecimalInDotNet11 had no LICENSE**; the MIT licence of the suite decision was added in its initial commit.
 - The five root files moved into `docs/consolidation/`; the NDSharp roadmap link to them was fixed in its own commit.
+- Extra releases that came out of the work: PlotSharp `0.1.1-net11-preview.2` (in the feed), ScienceSharp extension 0.3.1 (installed).
