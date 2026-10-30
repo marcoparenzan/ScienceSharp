@@ -1,7 +1,7 @@
 # ScienceSharp — Commit plan
 
-Status: **plan decided, nothing committed yet.** Written 2026-10-30 from a read-only survey of every repository; the six decisions of section 3 were answered the
-same day. Execution starts only on your go-ahead. Related open point: [OPENPOINTS.md](OPENPOINTS.md) G8.
+Status: **executed on 2026-10-30, except the 37 MathemaSharp notebooks (see section 7).** Written 2026-10-30 from a read-only survey of every repository; the six decisions of section 3 were answered the
+same day, and the go-ahead was given. Related open point: [OPENPOINTS.md](OPENPOINTS.md) G8.
 
 ## 1. What the survey found
 
@@ -134,3 +134,31 @@ Each numbered item is one commit. File lists are what the survey found; they are
 
 About 30 commits across 7 repos. The commits themselves are quick; most of the time is the checks: a build and the repo's own tests after each repo
 (minutes), and the final gate (about 13 minutes). D4 is the only item that needs a code change (3 runners, 4.6.3b), roughly an hour with its verification; D3 adds three `git init`s and moving five files.
+
+## 7. Execution (2026-10-30)
+
+Every repo is on `consolidation-2026-10`; `main`/`master` are untouched; nothing is pushed. Each repo's own tests were run on the committed state.
+
+| Repo | Commits on the branch | Tests on the committed state |
+| --- | --- | --- |
+| JupyterSharp | 6 (on top of the existing feature-branch commit) | 66 pass |
+| PySharp | 6 | 1507 pass, 13 skipped (12 PostgreSQL, 1 model download); plugin 8 pass, 1 skipped with its reason |
+| NDSharp | 7 | 467 + 6 + 46 + 62 + 9 + 15 pass |
+| PlotSharp | 5 | 234 + 10 pass |
+| MatSharp | 4 | 133 pass |
+| MathemaSharp | 5 (the evidence untracking is one of them) | 66 + 100 + 58 + 146 + 7 + 13 + 16 pass; **37 notebooks left uncommitted** |
+| ScienceSharp (new repo) | 4 + an initial commit on `main` | extension 15 pass |
+| NavierStokes (new repo) | 3 + initial | `ns selftest`: all checks pass |
+| DecimalInDotNet11 (new repo) | 2 + initial | 31 pass |
+| PySharp and MatSharp extensions | (inside their repos) | 8 pass each |
+
+Things that did not go as planned:
+
+- **D4 was bigger than planned.** Nine scripts run the gate's notebooks in place and read the executed results back from the same files (the evidence steps
+  read them again). Changing all of them is about three times the "3 runners" of section 4.6, so the notebooks were left for a decision (below).
+  The evidence half of D4 (14 files in `ops/validation`) was done: untracked and ignored.
+- **JupyterSharp:** the old `JupyterNet.slnx` deletion was not staged with the rename and got its own commit. A scratch `git stash` I used while fixing that was
+  checked to be identical to the working tree, then dropped; nothing was lost.
+- **The rename and the features are one commit** in JupyterSharp (as warned in 4.1); git tracks the files as renames.
+- **DecimalInDotNet11 had no LICENSE**; the MIT licence of the suite decision was added in its initial commit.
+- The five root files moved into `docs/consolidation/`; the NDSharp roadmap link to them was fixed in its own commit.

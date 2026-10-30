@@ -8,14 +8,17 @@ file holds the cross-cutting ones and links to the rest. Status: **open**, **dec
 | # | Point | Status | Notes |
 | --- | --- | --- | --- |
 | G1 | Which projects get a CLI / global tool? | **decided and built** | Every library project has one: `ndsharp` (info, head, describe, convert), `plotsharp` (line, scatter to SVG), `mathema` (stats, acf, diff, forecast). Small real commands on CSV files, each with `selftest`, exit codes 0/1/2 and xUnit tests (9, 10, 13). Packed in the local feed at `0.1.0-net11-preview.1`; installed by `Install-Suite.ps1 -Tools`. |
-| G9 | What the three new CLIs deliberately do not do: no NumPy/MATLAB-style expressions (that is PySharp/MatSharp), no 2-D plots (contour, heatmap, field), no ARIMA/STL/Kalman commands, no Parquet/Excel. Which of these to add next? | open | Candidates: `plotsharp heatmap/contour`, `mathema arima/stl`, `ndsharp` reading NPY. Not requested yet. |
 | G2 | Publish at all? nuget.org, VS Code Marketplace, or private feed only (D-F3). | **open** | Deferred by the author. Blocks the Marketplace size limit work (S1) and the licensing items below. |
 | G3 | Platforms: Windows x64 is tested. Linux x64 and macOS arm64 are built, not run (D-F2). | **decided** | Try all in the future. No Intel Mac, no 32-bit, no musl. |
 | G4 | Versioning and breaking-change policy; CI (R16). | open | Today every change is a new `-preview.n`. |
 | G5 | Where does the old R01–R16 plan live now? It moved to `docs/consolidation/ROADMAP.md` on 2026-10-30; the suite roadmap maps to it. | open | Either merge into this folder or keep both and link. |
 | G6 | The old `jupyternet` global tool (0.3.0) and the `marcoparenzan.jupyternet-notebook` extension (0.2.0) were removed from this machine on 2026-10-30. The `JupyterNet.*` and `Numbers.*` packages were moved out of the feed to `BuildArtifacts\trash` the same day. | closed | |
 | G7 | Italian text remains in PlotSharp, MathemaSharp and parts of PySharp documents. The author asked for English. | open | New documents are English; old bodies are not translated. |
-| G8 | Nothing is committed yet. [COMMITS.md](COMMITS.md) holds the plan and the six decisions, answered 2026-10-30: own repos for ScienceSharp and the two articles; branch `consolidation-2026-10` per repo; no co-author trailer; stop tracking gate evidence and commit notebooks without outputs (needs 3 runners changed first). JupyterSharp has 37 deleted and 15 new files from the rename; PySharp 99 deleted (NDSharp sources moved out). | decided — waiting for the go-ahead to execute |
+| G8 | Commits: done on 2026-10-30 for 9 repos on branch `consolidation-2026-10`, nothing pushed (see [COMMITS.md](COMMITS.md) section 7). **Open:** the 37 MathemaSharp notebooks (decision D4), the final gate from a clean state, `SUITE-STATE.md`, and merging or discarding the branches. | partly done |
+| G9 | What the three new CLIs deliberately do not do: no NumPy/MATLAB-style expressions (that is PySharp/MatSharp), no 2-D plots (contour, heatmap, field), no ARIMA/STL/Kalman commands, no Parquet/Excel. Which of these to add next? | open | Candidates: `plotsharp heatmap/contour`, `mathema arima/stl`, `ndsharp` reading NPY. Not requested yet. |
+| G10 | `MathemaSharp/src/tools/Ecosystem.Validation` tests still target `net10.0` (their test run says `Ecosystem.Validation.Tests.dll (net10.0)`), against the net11-only rule (D-F1). | open |
+| G11 | `Articoli/2026.10 DecimalInDotNet11` has only README, USAGE and PROMPTS (in Italian); the standard five documents (ARCHITECTURE, ROADMAP, OPENPOINTS) are missing. It was committed as it was. | open |
+| G12 | The new repos (ScienceSharp, NavierStokes, DecimalInDotNet11) and the six existing ones have no CI and no remote except PySharp and JupyterSharp (`origin`, GitHub). JupyterSharp's remote is still named `JupyterNet.git`. | open |
 
 ## S — Suite extension and packaging
 
