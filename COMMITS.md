@@ -213,4 +213,4 @@ Work that followed the first publication, found by running the gate again from t
   (it had stayed at `preview.2`). After the final gate run, **all repos showed 0 changed files**.
 - **Logos:** the set in `branding/` (README there) and a copy plus README header in each project repo; the MàthemaSharp logo that read "MàthemaNet" was removed.
 - **MatSharp question (a standard test suite):** answered in MatSharp OPENPOINTS M-12; no code yet.
-- **Requested, not started:** translating all content to English (OPENPOINTS G13).
+- **Translation to English (2026-10-30):** every tracked Markdown document of NavierStokes, DecimalInDotNet11, PlotSharp, MathemaSharp, ScienceSharp and PySharp was translated in place; tag `pre-english-translation` marks the last Italian commit of each. All `PROMPTS.md` files were removed (the RalfAI request logs, kept in history). Notebooks and code strings are still open (OPENPOINTS G13).

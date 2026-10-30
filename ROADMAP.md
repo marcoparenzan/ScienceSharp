@@ -24,7 +24,7 @@ consolidation plan R01–R16 is in [docs/consolidation/ROADMAP.md](docs/consolid
 
 - [x] The same five documents (README, USAGE, ARCHITECTURE, ROADMAP, OPENPOINTS) in every project; USAGE starts with installation.
 - [x] Suite-level documents and LICENSING.md. (Maps to R01.)
-- [ ] Translate the remaining Italian bodies of older documents (PlotSharp, MathemaSharp, parts of PySharp). OPENPOINTS G7.
+- [x] Translate the Italian documents and articles (done 2026-10-30). Open: notebooks and Italian strings in code. OPENPOINTS G13.
 
 ### P2 — Make every project installable the same way
 
