@@ -1,0 +1,82 @@
+# ScienceSharp — Global open points
+
+Everything undecided, unverified or known to be wrong across the suite. Each project's OPENPOINTS.md has its own items; this
+file holds the cross-cutting ones and links to the rest. Status: **open**, **decided** (waiting for work), **closed**.
+
+## G — Global decisions
+
+| # | Point | Status | Notes |
+| --- | --- | --- | --- |
+| G1 | Which projects get a CLI / global tool? | **decided and built** | Every library project has one: `ndsharp` (info, head, describe, convert), `plotsharp` (line, scatter to SVG), `mathema` (stats, acf, diff, forecast). Small real commands on CSV files, each with `selftest`, exit codes 0/1/2 and xUnit tests (9, 10, 13). Packed in the local feed at `0.1.0-net11-preview.1`; installed by `Install-Suite.ps1 -Tools`. |
+| G9 | What the three new CLIs deliberately do not do: no NumPy/MATLAB-style expressions (that is PySharp/MatSharp), no 2-D plots (contour, heatmap, field), no ARIMA/STL/Kalman commands, no Parquet/Excel. Which of these to add next? | open | Candidates: `plotsharp heatmap/contour`, `mathema arima/stl`, `ndsharp` reading NPY. Not requested yet. |
+| G2 | Publish at all? nuget.org, VS Code Marketplace, or private feed only (D-F3). | **open** | Deferred by the author. Blocks the Marketplace size limit work (S1) and the licensing items below. |
+| G3 | Platforms: Windows x64 is tested. Linux x64 and macOS arm64 are built, not run (D-F2). | **decided** | Try all in the future. No Intel Mac, no 32-bit, no musl. |
+| G4 | Versioning and breaking-change policy; CI (R16). | open | Today every change is a new `-preview.n`. |
+| G5 | Where does the old R01–R16 plan live now? It moved to `docs/consolidation/ROADMAP.md` on 2026-10-30; the suite roadmap maps to it. | open | Either merge into this folder or keep both and link. |
+| G6 | The old `jupyternet` global tool (0.3.0) and the `marcoparenzan.jupyternet-notebook` extension (0.2.0) were removed from this machine on 2026-10-30. The `JupyterNet.*` and `Numbers.*` packages were moved out of the feed to `BuildArtifacts\trash` the same day. | closed | |
+| G7 | Italian text remains in PlotSharp, MathemaSharp and parts of PySharp documents. The author asked for English. | open | New documents are English; old bodies are not translated. |
+| G8 | Nothing is committed yet. [COMMITS.md](COMMITS.md) holds the plan and the six decisions, answered 2026-10-30: own repos for ScienceSharp and the two articles; branch `consolidation-2026-10` per repo; no co-author trailer; stop tracking gate evidence and commit notebooks without outputs (needs 3 runners changed first). JupyterSharp has 37 deleted and 15 new files from the rename; PySharp 99 deleted (NDSharp sources moved out). | decided — waiting for the go-ahead to execute |
+
+## S — Suite extension and packaging
+
+| # | Point | Status | Notes |
+| --- | --- | --- | --- |
+| S1 | Native libraries (libtorch 253 MB on Windows, OpenCV about 100 MB): bundle, or fetch from NuGet? | **decided and built** | Not bundled. `ScienceSharp\Install-Natives.ps1` restores them into the NuGet cache; the PySharp plugin finds them there (TorchSharp by itself, OpenCV through `NativeSupport`) and, when they are missing, says what to run instead of a stack trace. The win32-x64 notebook extension went from 153 MB to 43 MB. |
+| S2 | Are the PySharp and MatSharp VS Code extensions separate, or part of the suite extension? | decided | Separate extensions; `marcoparenzan.sciencesharp` is an extension pack that lists them. |
+| S3 | Extension identifiers and publisher. | decided | Publisher `marcoparenzan`; ids `jupytersharp-notebook`, `pysharp`, `matsharp`, `sciencesharp`. Not published to the Marketplace. |
+| S4 | The Ontly and RalfAI kernel plugins (other repos) still reference the old JupyterNet package, so the host cannot load them. | open | Migrate, or leave them out of the suite. |
+| S5 | Extension was installed for win32-x64 but not exercised: no notebook was opened in VS Code with it. | open | Needs one manual check. |
+| S6 | The packaged notebook extension bundled an older host than the installed tool. | closed | Rebuilt on 2026-10-30: extension 0.2.1 bundles host `0.3.1-net11-preview.4`, the same as the installed tool. |
+| S7 | `JupyterSharp.Kernels.PySharp` is not in the feed; the PySharp plugin still references Abstractions `preview.2`. | open | Pack and align versions. |
+
+## L — Licensing
+
+Decided: MIT, Copyright (c) 2026 Marco Parenzan, on every project. See [LICENSING.md](LICENSING.md).
+
+| # | Point | Status |
+| --- | --- | --- |
+| L1 | Upstream licence of the `cividis` and `twilight` colormaps is not verified. | open |
+| L2 | The Apache-2.0 full text (ColorBrewer, turbo) is referenced by URL, not embedded. | open |
+| L3 | `src/imports/*` snapshots in PlotSharp and MathemaSharp: origin not audited. | open |
+| L4 | OpenCvSharp4 (Apache-2.0) notices are missing in NDSharp.Image. | open |
+| L5 | Old Italian statements that distribution is "blocked for rights" remain in PlotSharp ARCHITECTURE.md and ROADMAP.md. | open |
+| L6 | libtorch, TorchSharp, SkiaSharp, Roslyn, FSharp.Compiler.Service, PowerShell SDK, Power Fx notices for bundled extensions are not collected in one `THIRD-PARTY-NOTICES.md` for the `.vsix`. | open |
+| L7 | AI-generated code: copyright status is uncertain; practical risk is provenance. Attribution of matplotlib-derived parts stays. This is not legal advice. | accepted risk |
+
+## V — Verification not done
+
+| # | Point | Status |
+| --- | --- | --- |
+| V1 | NavierStokes notebook not run in Polyglot Notebooks; its saved outputs are old (anomaly A2). | open |
+| V2 | Generated figures have not been looked at, only checked structurally. | open |
+| V3 | A clean-machine installation test (new profile, SDK only). | open |
+| V4 | Linux and macOS: nothing run. | open |
+
+## Per-project open points
+
+[MathemaSharp](../MathemaSharp/OPENPOINTS.md) · [NDSharp](../NDSharp/OPENPOINTS.md) · [PlotSharp](../PlotSharp/OPENPOINTS.md) ·
+[PySharp](../PySharp/OPENPOINTS.md) · [MatSharp](../MatSharp/OPENPOINTS.md) · [JupyterSharp](../JupyterSharp/OPENPOINTS.md) ·
+[NavierStokes](../Articoli/2026.10%20NavierStokes/OPENPOINTS.md)
+
+## X — Extensions
+
+| # | Point | Status |
+| --- | --- | --- |
+| X1 | The four VS Code extensions (JupyterSharp notebooks, PySharp, MatSharp, ScienceSharp) were built, installed and unit-tested where they have logic, but **none has been clicked through in VS Code**: tree view, status bar, commands, figure panel, highlighting. The command-line argument lists were run against the real tools. | open |
+| X2 | Diagnostics (errors underlined in the editor), IntelliSense and a debugger do not exist for PySharp or MatSharp. | open |
+| X3 | The suite extension compares against the local feed and locally built `.vsix` files; it has no online source (nothing is published). | known |
+| X4 | Extension defaults are this machine's paths (`D:\Dev\Science`, `D:\Dev\NuGetLocalFeed`, `D:\Dev\BuildArtifacts`). Another machine must change the settings. | known |
+| X5 | The suite extension cannot yet show the last gate result per step; it only opens the report file. `dotnet new` project templates are not built (notebook and script templates exist since 0.2.0). | open |
+| X6 | JupyterSharp `preview.4` adds `#r "nuget:"` and top-level `using var`. Tool `preview.4` and extension `0.2.1` are installed on this machine (2026-10-30). | closed |
+| X7 | Native libraries for PySharp: built (see S1). Verified on Windows with a clean NuGet cache: the script installs, the stripped plugin runs `import torch` and `import cv2`; with an empty cache both cells show the explanation. **Not verified: Linux and macOS** (libtorch packages for those platforms are named in the script but never downloaded or run). | partly done |
+
+## C — Clean-up
+
+| # | Point | Status |
+| --- | --- | --- |
+| C1 | The feed was cut from 252 packages (3.7 GB) to 65 (560 MB) on 2026-10-30. 187 files (3.2 GB) are in `BuildArtifacts\trash\feed-20261030-122614`; more in `trash\workspace-20261030-122811`. Empty `trash` yourself once the gate has passed on the slimmed feed. | open — you decide |
+| C2 | The gate was re-run after the feed clean-up and the pin changes: 31 steps plus `skip-report`, all exit 0 (report `BuildArtifacts\ecosystem-validation\20261030-112906`); run again after the `preview.4` and template changes (report `20261030-120909`) and after the native-library work (report `20261030-123623`), both all exit 0 (31 steps); with the NDSharp notebooks added as a step it is 32 steps, all exit 0 (report `20261030-125833`), and again after the notebook pins moved off 2.5.0 and the feed was cleaned (report `20261030-133355`). Do the same after any later clean-up. | closed for 2026-10-30 |
+| C3 | Pins that keep an older version in the feed: only `NDSharp` 2.8.0 (the historical script `MathemaSharp/ops/ReleaseGenericPackages.cs`; repoint it to drop it) and three dependency minimums of other projects' packages (PySharp.Interpreter, RalfAI, ThingRetroEmu). The `NDSharp*` 2.5.0 pins of the notebooks were removed on 2026-10-30 and the five 2.5.0 packages moved to `trash`. | open |
+| C4 | `ops/validation` (gate evidence) and the `.ralfai` undo folders stay inside the repos. Moving them under `BuildArtifacts` means changing the gate's relative paths and the RalfAI tool's settings. | open |
+| C5 | `BuildArtifacts\<Project>\bin,obj` is the largest part of the output root (the PySharp torch natives). `dotnet clean` per project would shrink it; not done. | open |
+| C6 | Packages of other projects in the same feed (CyberQuest, FlowLib, Screen9, ThingMOS, ThingRetroEmu, Ontly, RalfAI, QBSharp) were reduced to their newest version too. If a repo outside the suite pins an older one, move it back from `trash`. | known |

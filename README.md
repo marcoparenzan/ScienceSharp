@@ -1,0 +1,51 @@
+# ScienceSharp
+
+**The Science suite:** a family of native .NET 11 libraries, interpreters and notebook tooling for scientific computing — no
+Python, MATLAB or Octave runtime required.
+
+| Project | What it is | Form |
+| --- | --- | --- |
+| [MathemaSharp](../MathemaSharp) | Generic-Math numeric libraries: core, linear algebra, time series, quantum | NuGet libraries + `mathema` global tool |
+| [NDSharp](../NDSharp) | NumPy-style n-dimensional arrays, DataFrame, plotting, image, wavelets | NuGet libraries + `ndsharp` global tool |
+| [PlotSharp](../PlotSharp) | Shared SVG/HTML charts (contours, fields, lines) used by the others | NuGet library + `plotsharp` global tool |
+| [PySharp](../PySharp) | Python 3 interpreter written in C# | `pysharp` global tool + libraries |
+| [MatSharp](../MatSharp) | MATLAB/Octave interpreter written in C# | `matsharp` global tool + libraries |
+| [JupyterSharp](../JupyterSharp) | Notebook kernel host and runner (C#, F#, PowerShell, Power Fx, PySharp) | `jupytersharp` global tool + VS Code extension |
+| ScienceSharp (this folder) | The suite: installer, shared roadmap, open points, licensing, VS Code suite extension | scripts, docs, VS Code extension `marcoparenzan.sciencesharp` |
+
+Status: **preview, nothing published.** Packages are in the local feed `D:\Dev\NuGetLocalFeed`; the version scheme is
+`x.y.z-net11-preview.n`. The suite targets **.NET 11** only (decision D-F1).
+
+## Documentation
+
+Every project has the same five documents, with the same meaning:
+
+| File | Answers |
+| --- | --- |
+| README.md | What is it, what state is it in, where is everything |
+| USAGE.md | How do I install and use it (installation is always the first section) |
+| ARCHITECTURE.md | How is it built, and why |
+| ROADMAP.md | What is planned, in what order |
+| OPENPOINTS.md | What is undecided, unverified or known to be wrong |
+
+Suite-level documents in this folder: [USAGE.md](USAGE.md) (install the whole suite), [ARCHITECTURE.md](ARCHITECTURE.md)
+(how the projects depend on each other), [ROADMAP.md](ROADMAP.md) (how to complete the suite), [OPENPOINTS.md](OPENPOINTS.md)
+(global open points) and [LICENSING.md](LICENSING.md).
+
+## Quick start
+
+```powershell
+cd D:\Dev\Science\ScienceSharp
+./Install-Suite.ps1 -Download -Tools -VsCode -WhatIf   # see what would happen
+./Install-Suite.ps1 -Download -Tools -VsCode           # do it
+```
+
+## License
+
+MIT, Copyright (c) 2026 Marco Parenzan, for all projects. Third-party notices: [LICENSING.md](LICENSING.md).
+The code was written with the help of generative AI only; see the AI-assistance note in each README.
+
+## Housekeeping
+
+`Clean-Feed.ps1` and `Clean-Workspace.ps1` keep the local feed (`D:\Dev\NuGetLocalFeed`) and the output root (`D:\Dev\BuildArtifacts`) small.
+They show a plan first and move, never delete, into `BuildArtifacts\trash`. See [USAGE.md](USAGE.md#keeping-the-machine-tidy).

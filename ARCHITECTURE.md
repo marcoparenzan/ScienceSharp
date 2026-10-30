@@ -1,0 +1,69 @@
+# ScienceSharp — Architecture
+
+How the suite fits together. Each project's own ARCHITECTURE.md has the internals.
+
+## Layers
+
+```text
+                     ┌───────────────────────────────────────────────┐
+ Tools / editors     │ jupytersharp   pysharp   matsharp   VS Code    │
+                     └───────┬───────────┬─────────┬──────────┬──────┘
+                             │           │         │          │
+ Hosts and languages   JupyterSharp   PySharp    MatSharp   extensions
+ (engines)             (kernel host)  (Python)   (MATLAB)   (planned: PySharp, MatSharp, suite)
+                             │           │         │
+ Array / data layer          └──────┬────┴────┬────┘
+                                 NDSharp (arrays, Frame, Image, Wavelets, Plot)
+                                    │                    │
+ Shared charts                   PlotSharp ◄─────────────┘   (NDSharp.Plot and NavierStokes use it)
+                                    
+ Numerics                        MathemaSharp (Core, LinearAlgebra, TimeSeries, Quantum, NDSharp bridge)
+```
+
+## Dependencies that exist today
+
+| Consumer | Depends on | How |
+| --- | --- | --- |
+| NDSharp.Plot | PlotSharp | package/project reference (contours, field sampling, colour bands) |
+| PySharp.Numpy, .Pandas, .Matplotlib, .Cv2, .Pywt | NDSharp.* | package references; `ScienceUseSourcePlots=true` switches Matplotlib to the source NDSharp.Plot |
+| MatSharp (Lib.NDSharp, Lib.Plot) | NDSharp, NDSharp.Plot | package references |
+| MathemaSharp.NDSharp | NDSharp | bridge package |
+| JupyterSharp.Kernels.PySharp | PySharp libs, JupyterSharp.Kernels.Abstractions | the plugin lives in the PySharp repo |
+| NavierStokes (article) | PlotSharp | project reference |
+
+## Conventions that hold across the suite
+
+- **One target:** `net11.0`. No multi-targeting.
+- **Versions:** `x.y.z-net11-preview.n`, packed to the local feed. A change in content needs a new version, because the NuGet
+  global cache keeps the old one.
+- **Build output:** `D:\Dev\BuildArtifacts`, never inside the repos.
+- **No Python/MATLAB runtime:** PySharp and MatSharp are interpreters written from scratch. Native code only where unavoidable
+  (SkiaSharp, OpenCV, libtorch).
+- **Tools:** every project ships a dotnet global tool with a CLI (`jupytersharp`, `pysharp`, `matsharp`, `ndsharp`, `plotsharp`, `mathema`) and its libraries as NuGet packages. The three newer tools (`ndsharp`, `plotsharp`, `mathema`) share a convention: `--version`, `--help`, `selftest`, and exit codes 0 ok, 1 unknown command, 2 usage or input error.
+- **Plugins:** kernel plugins implement `JupyterSharp.Kernels.Abstractions` and are loaded by assembly identity, so the plugin and
+  the host must reference the same Abstractions version line.
+
+## Where generated files go
+
+```text
+D:\Dev\NuGetLocalFeed          the one local NuGet feed (a source in the user NuGet.Config)
+D:\Dev\BuildArtifacts\
+  <Project>\bin, obj          build output (each repo's Directory.Build.props sets ArtifactsPath)
+  ecosystem-validation\       one timestamped folder per gate run; also migrated-notebooks, security-audit, MathemaSharp\baseline
+  logs\  tmp\  trash\         loose logs · scratch for scripts · quarantine for what a clean-up moved away
+D:\Dev\Science\               source only
+```
+
+Exceptions that stay inside a repo on purpose: the gate's evidence JSON in `MathemaSharp/ops/validation` (the gate reads it by relative
+path) and each VS Code extension's compiled `out\` folder. The `.ralfai` folders are the RalfAI tool's own undo history. The same rules are
+written in the user-level `~\.claude\CLAUDE.md`. The clean-up scripts are `Clean-Feed.ps1` and `Clean-Workspace.ps1` (see USAGE.md).
+
+## How validation works
+
+`MathemaSharp/ops/ValidateEcosystem.cs` is the single gate: build and test every repo, audit packages, build the kernel,
+run all notebooks in JupyterSharp, run the NavierStokes web and CLI checks, and write a JSON report per step. It is the
+only place where the projects are tested together.
+
+## Distribution
+
+Per platform (`win-x64`, `linux-x64`, `osx-arm64`) the VS Code extension packages are 43-46 MB. The big native libraries (libtorch, OpenCV) are not inside: `Install-Natives.ps1` restores them into the NuGet cache, TorchSharp finds libtorch there, and the PySharp plugin's `NativeSupport` gives OpenCvSharp a resolver for the same cache and turns a missing library into a message that names the script. `JupyterSharp/build/package-extension.ps1 -BundleNatives` makes a self-contained package instead. The default build of the plugin (the gate's) still bundles everything. Only Windows has been run. See OPENPOINTS S1 and X7.

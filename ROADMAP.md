@@ -1,0 +1,74 @@
+# ScienceSharp — Suite roadmap
+
+How to complete the suite. Tick boxes only when verified. Project-level plans are in each project's ROADMAP.md; the older
+consolidation plan R01–R16 is in [docs/consolidation/ROADMAP.md](docs/consolidation/ROADMAP.md) and is mapped to the phases below.
+
+## Where the suite stands (2026-10-30)
+
+- All projects target .NET 11; the full gate passes (32 steps plus `skip-report`, all exit 0, report `20261030-125833`). It includes the NDSharp notebooks (step `ndsharp-notebooks`, all 14).
+- Every notebook in the gate runs in JupyterSharp (including PySharp and the NDSharp contour notebook). No gate step uses the
+  old `jupyternet` tool.
+- Global tools exist for every project and are installed on this machine: `jupytersharp`, `pysharp`, `matsharp`, `ndsharp`, `plotsharp`, `mathema`.
+- Four VS Code extensions are built and installed (win32-x64 where platform-specific): JupyterSharp notebooks, PySharp, MatSharp and the ScienceSharp suite extension. None has been clicked through in VS Code; none is published.
+- MIT everywhere (done). Nothing is published. Nothing is committed in this pass.
+
+## Phases
+
+### P0 — Foundations (done)
+
+- [x] .NET 11 only (D-F1). Gate green. R09 NavierStokes certification. R04 licensing resolution (MIT, notices).
+- [x] Notebooks run in JupyterSharp; PySharp kernel plugin renamed and rebuilt on JupyterSharp abstractions.
+- [x] Installer script `Install-Suite.ps1`.
+
+### P1 — Documentation baseline (this pass)
+
+- [x] The same five documents (README, USAGE, ARCHITECTURE, ROADMAP, OPENPOINTS) in every project; USAGE starts with installation.
+- [x] Suite-level documents and LICENSING.md. (Maps to R01.)
+- [ ] Translate the remaining Italian bodies of older documents (PlotSharp, MathemaSharp, parts of PySharp). OPENPOINTS G7.
+
+### P2 — Make every project installable the same way
+
+- [x] CLI for the library projects: `ndsharp`, `plotsharp`, `mathema` (OPENPOINTS G1, done; extensions are G9).
+- [ ] Pack every suite package at a consistent version and put the PySharp kernel plugin and the MatSharp kernel in the feed.
+- [ ] `Install-Suite.ps1` verifies the installation afterwards (each tool answers `--version`, each extension is listed).
+- [ ] A clean-machine test: new user profile, only the SDK installed, run the installer, run the sample of each project. (R12)
+
+### P3 — Close the consolidation plan
+
+- [ ] R01 roadmaps aligned, R02 source→destination matrix, R03 NDSharp perimeter, R05 public contracts, R06 platforms and precision.
+- [ ] R07/R08 NDSharp contours and notebooks, R10 MathemaSharp perimeter, R11 JupyterSharp display/runtime, R13 accessibility, R14 other chart categories.
+- [ ] R15 raster backend on Linux and macOS (D-F2).
+
+### P4 — VS Code extensions for the interpreters
+
+- [x] **PySharp extension** (0.1.0, installed): `.pys` language with Python highlighting, run file, run selection or line, REPL terminal, install package, status bar version. Still open: diagnostics from `pysharp` errors, IntelliSense, debugger, a click-through test in VS Code.
+- [x] **MatSharp extension** (0.1.0, installed): `.msharp` language with MATLAB/Octave highlighting, run file, run file and show figures, run selection or line, REPL terminal, status bar version. Needs `matsharp` `0.1.1-net11-preview.5` (added `--version`). Still open: diagnostics, IntelliSense, debugger, a click-through test in VS Code.
+- [ ] Both register their cell languages with the JupyterSharp notebook extension instead of duplicating notebook support.
+- [ ] Decide whether they are one extension each or part of the suite extension (OPENPOINTS S2).
+
+### P5 — The ScienceSharp suite extension
+
+- [x] Skeleton (0.1.0, installed): activity bar view "Suite status", status bar item `ScienceSharp n/6 tools`, command "Install / Update Suite..." (with a no-change preview).
+- [x] Status view: .NET SDK, local feed, six global tools and four extensions, each installed versus available.
+- [x] Run the ecosystem gate from VS Code and open the latest report (`summary.txt`).
+- [x] Extension pack: JupyterSharp, PySharp and MatSharp extensions.
+- [ ] Last gate result in the status view (today only the report file is opened, step results are not parsed).
+- [x] Templates (0.2.0): "New File from Template...", six templates (4 notebooks, a `.py`, a `.m`), each run before shipping. Still open: `dotnet new` project templates.
+- [ ] A click-through test in VS Code (tree view, status bar and commands were not exercised; the version logic is unit-tested and was run on this machine).
+
+### P6 — Distribution size and platforms
+
+- [x] Native libraries (libtorch, OpenCV) out of the package (2026-10-30): `Install-Natives.ps1` restores them into the NuGet cache, the PySharp plugin finds them there and explains when they are missing, the extension commands and status view cover it. Windows verified from a clean cache. win32-x64 package 153 MB → 43 MB.
+- [ ] Test win-x64, linux-x64 (Ubuntu and Omarchy) and osx-arm64 for real, not only build them. Windows is tested; Linux and macOS are built and never run. Linux/macOS also need `Install-Natives.ps1` checked for the libtorch packages, and have no OpenCV (P-14).
+- [x] Per-platform `.vsix` set produced by one script: `JupyterSharp/build/package-extension.ps1 -Runtime win-x64|linux-x64|osx-arm64` (43-46 MB each; `-BundleNatives` for a self-contained one).
+
+### P7 — Release (only on explicit request)
+
+- [ ] Decide publication (D-F3): nuget.org and the VS Code Marketplace, or private feeds only.
+- [ ] Version policy and breaking-change policy (R16); CI.
+- [ ] Complete the licensing items in OPENPOINTS L1–L5 before the first public package.
+
+## Order of work
+
+P2 → P4 → P5 are the user-visible path to "the suite is complete"; P3 is the quality path and can run in parallel. P6 is
+needed before any public extension. P7 is a decision, not a task.
