@@ -39,6 +39,9 @@ Suite-level documents in this folder: [USAGE.md](USAGE.md) (install the whole su
 (how the projects depend on each other), [ROADMAP.md](ROADMAP.md) (how to complete the suite), [OPENPOINTS.md](OPENPOINTS.md)
 (global open points) and [LICENSING.md](LICENSING.md).
 
+The language common core (one core in MathemaSharp for MatSharp, PySharp, C# and F#: `GenericMath`, scientific
+constants, shared kernels, cross-language tests) is documented in [docs/language-common-core/](docs/language-common-core/README.md).
+
 ## Quick start
 
 ```powershell
