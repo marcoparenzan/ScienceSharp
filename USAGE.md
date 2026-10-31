@@ -11,6 +11,22 @@
 - The packages come from the local NuGet feed `D:\Dev\NuGetLocalFeed` (a source in the machine's NuGet.Config). Nothing is on
   nuget.org yet.
 
+### Common-core development branch
+
+The step-0 array view APIs are source-only. Use project references with sibling
+NDSharp, MatSharp and PySharp checkouts on `agent/core-step0-arrayview-contract`;
+the installed tool/package set is not updated by this work. See
+[contracts, APIs and evidence](docs/language-common-core/README.md).
+
+To repeat the complete source check from MathemaSharp:
+
+```powershell
+dotnet run --file ops/ValidateEcosystem.cs -- --no-images
+```
+
+This keeps graphical checks active without new review screenshots. Source tests
+include 28 dtype byte cases and a real Python transpose round-trip of Mat host storage.
+
 ### One command
 
 ```powershell

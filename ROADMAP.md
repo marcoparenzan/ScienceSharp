@@ -62,10 +62,12 @@ consolidation plan R01–R16 is in [docs/consolidation/ROADMAP.md](docs/consolid
 - [ ] Test win-x64, linux-x64 (Ubuntu and Omarchy) and osx-arm64 for real, not only build them. Windows is tested; Linux and macOS are built and never run. Linux/macOS also need `Install-Natives.ps1` checked for the libtorch packages, and have no OpenCV (P-14).
 - [x] Per-platform `.vsix` set produced by one script: `JupyterSharp/build/package-extension.ps1 -Runtime win-x64|linux-x64|osx-arm64` (43-46 MB each; `-BundleNatives` for a self-contained one).
 
-### P6b — A common core (proposal, 2026-10-31)
+### P6b — A common core (step 0 source implementation, pending review, 2026-10-31)
 
 - [x] Function-by-function design: [COMMON-CORE.md](docs/language-common-core/COMMON-CORE.md); generated inventory as Appendix A, every registered MatSharp and PySharp name described in §5 at the last run.
-- [ ] Decide whether to start; the steps 0–7 and their gates are in COMMON-CORE.md §8 (array view, `GenericMath` and constants, reductions pilot, sets and polynomials, shared services, linear algebra, interop value model, `ReproducibleMath`).
+- [x] Start authorised: typed NDSharp view and optional MatSharp/PySharp host adapters implemented; source suite gate 33/33 after changes (`20261031-082005`, `--no-images`).
+- [ ] Accept step 0 after review: Mat zero-copy perimeter, source deployment references, and missing pre-change full gate explicitly documented in [the status page](docs/language-common-core/README.md).
+- [ ] Steps 1–7 and their gates remain planned in COMMON-CORE.md §8 (`GenericMath` and constants, reductions pilot, sets and polynomials, shared services, linear algebra, interop value model, `ReproducibleMath`).
 
 ### P7 — Release (only on explicit request)
 

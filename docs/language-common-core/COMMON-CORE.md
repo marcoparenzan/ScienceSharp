@@ -441,6 +441,31 @@ Every run of every level is appended to `D:\Dev\BuildArtifacts\logs\test-runs.lo
 
 ## 8. Order of work
 
+### Step 0 source implementation — pending review (2026-10-31)
+
+The NDSharp typed view and two optional host adapters are implemented on
+`agent/core-step0-arrayview-contract`; see [the status and evidence](README.md).
+The scope is shared element storage with snapshot metadata, not arithmetic migration.
+NDArray supports validated signed/zero strides and exact CLR types. Mat export is
+real dense class-double only; import requires whole-buffer column-major storage
+and zero offset. Complex, sparse-flagged and other Mat classes are rejected rather
+than coerced. Rank-one imports are explicitly rows. PySharp accepts ndarray wrappers,
+not scalar coercions. Base/Tag identity is not transferred, and shared writes require
+synchronization and bypass Mat copy-on-write.
+
+The adapters live in MatSharpLib.NDSharp and PySharpLib.Numpy, not MatSharpLib.
+Both optional adapters reference NDSharp source because the new API has not been
+packed. This changes array dependency selection in the default Python kernel too;
+the source-plot switch still selects plotting, not array interop. Test-only MatSharp
+references exist in PySharp.Tests; production Python does not depend on MatSharp.
+
+28 dtype byte checks and a direct Mat API/Python transpose round-trip pass; the full
+post-change gate passes 33/33 with no review images. No pre-change full gate was
+recorded, and no cross-platform/arithmetic equivalence claim is made. Step 0 remains
+pending review of the perimeter and evidence gap; steps 1–7 below are not implemented.
+
+### Planned sequence
+
 | Step | Content | Gate |
 |---|---|---|
 | 0 | `ArrayView<T>` contract in NDSharp, adapters `Mat ↔ view` and `NDArray ↔ view` (no copy for real data) | round-trip tests, MatSharp and PySharp suites unchanged |

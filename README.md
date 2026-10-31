@@ -41,6 +41,9 @@ Suite-level documents in this folder: [USAGE.md](USAGE.md) (install the whole su
 
 The language common core (one core in MathemaSharp for MatSharp, PySharp, C# and F#: `GenericMath`, scientific
 constants, shared kernels, cross-language tests) is documented in [docs/language-common-core/](docs/language-common-core/README.md).
+Step 0 now has typed shared-storage views and optional host adapters, verified by
+33 post-change ecosystem steps. Acceptance remains pending; scalar maths and kernel
+migration have not started. These APIs are source-only, not installed packages.
 
 ## Quick start
 

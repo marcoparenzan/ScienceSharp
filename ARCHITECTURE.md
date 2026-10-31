@@ -2,6 +2,15 @@
 
 How the suite fits together. Each project's own ARCHITECTURE.md has the internals.
 
+## Common-core source branch
+
+Step 0 adds NDSharp `ArrayView<T>` and optional MatSharp/PySharp host adapters.
+Bindings reference sibling NDSharp source until the new API is packaged; MatSharpLib
+remains dependency-free. PySharp.Tests alone references the MatSharp bridge for
+storage round-trip coverage. This branch does not change scalar maths or move builtins.
+See [the exact perimeter and evidence](docs/language-common-core/README.md), including
+Mat layout restrictions, wrapper identity and synchronization requirements.
+
 ## Layers
 
 ```text
