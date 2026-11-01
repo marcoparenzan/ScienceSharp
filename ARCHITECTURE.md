@@ -7,7 +7,17 @@ How the suite fits together. Each project's own ARCHITECTURE.md has the internal
 Step 0 adds NDSharp `ArrayView<T>` and optional MatSharp/PySharp host adapters.
 Bindings reference sibling NDSharp source until the new API is packaged; MatSharpLib
 remains dependency-free. PySharp.Tests alone references the MatSharp bridge for
-storage round-trip coverage. This branch does not change scalar maths or move builtins.
+storage round-trip coverage. Later MathemaSharp branches add 10 scalar function names,
+11 scalar and 11 span signatures, 13 mathematical constants/metadata, a checksummed
+355-row CODATA source, coherent-SI dimension subset and 13 physical definitions.
+F# has a source runner with 624 same-runtime comparison rows; it is not a packaged
+language library. Arithmetic builtins and lane kernels have not been migrated.
+The PySharp cancellation work was adopted by explicit user authorization, reviewed
+against live CPython 3.12.10 and committed as 9765f45; original pending patches and
+untracked files are preserved externally. Consolidation gate 20261101-133722 passed
+33/33. Final source heads and acceptance rerun are recorded in the authorized-final
+reviewer bundle. This remains current-machine source evidence, not a packaged
+clean-machine or cross-platform release proof.
 See [the exact perimeter and evidence](docs/language-common-core/README.md), including
 Mat layout restrictions, wrapper identity and synchronization requirements.
 

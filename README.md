@@ -41,9 +41,15 @@ Suite-level documents in this folder: [USAGE.md](USAGE.md) (install the whole su
 
 The language common core (one core in MathemaSharp for MatSharp, PySharp, C# and F#: `GenericMath`, scientific
 constants, shared kernels, cross-language tests) is documented in [docs/language-common-core/](docs/language-common-core/README.md).
-Step 0 now has typed shared-storage views and optional host adapters, verified by
-33 post-change ecosystem steps. Acceptance remains pending; scalar maths and kernel
-migration have not started. These APIs are source-only, not installed packages.
+The common core has scoped views/adapters, partial scalar/span APIs, generated
+mathematical/physical constant subsets and a C#/F# corpus. Final consolidation passed
+33 ecosystem steps (`20261101-133722`, no images). The formerly uncommitted PySharp
+cancellation patch was reviewed against CPython 3.12.10 and committed as `9765f45`
+under explicit user authorization; its original patch is retained in the reviewer bundle.
+Exact final source heads and the committed-source acceptance rerun are recorded in
+`D:\Dev\BuildArtifacts\handoff\20261101-133221-authorized-final-consolidation`.
+This is a consolidated review milestone, not completion of all common-core steps.
+Kernels and broad builtin migration remain unimplemented; see the linked status page.
 
 ## Quick start
 

@@ -3,7 +3,7 @@
 > **Generated, do not edit.** Regenerate with `ScienceSharp/tools/Builtins-Inventory/Update-BuiltinsInventory.ps1`.
 > This is the appendix of [COMMON-CORE.md](COMMON-CORE.md): the facts (names, name matches, what MathemaSharp and the BCL already provide, and which names §5 of COMMON-CORE does not describe yet). Semantics, differences and the design are in COMMON-CORE.md.
 
-Generated on 2026-10-31 from the running registries: MatSharp's `Interp.Builtins` (core, NDSharp bridge, Plot), PySharp's `dir()` of the builtins and the numeric modules, MathemaSharp's public API by reflection. The match is by name (case and underscores ignored) plus a table of known equivalents (`fix`/`trunc`, `repmat`/`tile`, `asin`/`arcsin`, ...); a match by name does not mean the same behaviour.
+Generated on 2026-11-01 from the running registries: MatSharp's `Interp.Builtins` (core, NDSharp bridge, Plot), PySharp's `dir()` of the builtins and the numeric modules, MathemaSharp's public API by reflection. The match is by name (case and underscores ignored) plus a table of known equivalents (`fix`/`trunc`, `repmat`/`tile`, `asin`/`arcsin`, ...); a match by name does not mean the same behaviour.
 
 ## A.1 Numbers
 
@@ -28,7 +28,7 @@ Generated on 2026-10-31 from the running registries: MatSharp's `Interp.Builtins
 | PySharp `operator` | 31 |
 | PySharp `random` | 10 |
 | PySharp modules not found | `cmath`, `statistics`, `fractions` |
-| MathemaSharp public methods | 155 static, 73 instance |
+| MathemaSharp public methods | 170 static, 88 instance |
 
 ## A.2 Coverage of COMMON-CORE.md §5
 
@@ -582,9 +582,14 @@ Names that appear in the running registries but nowhere in the tables of COMMON-
 
 | Type | Static methods |
 |---|---|
+| `Core.CodataParser` | `Parse` |
 | `Core.Decimal128Interop` | `Parse`, `Format`, `Equal`, `Add`, `Subtract`, `Sum`, `Copy`, `Complex`, `Real`, `Imaginary`, `HermitianDot` |
+| `Core.GenericMath` | `Sqrt`, `Exp`, `Log`, `Floor`, `Ceiling`, `Truncate`, `Round`, `Sin`, `Cos`, `Tan` |
+| `Core.MathematicalConstants` | `Get` |
 | `Core.NumericAlgorithms` | `Sum`, `SumChecked`, `Dot`, `Horner`, `Mean`, `KahanSum`, `Gcd`, `Factorial` |
+| `Core.PhysicalConstants` | `Get` |
 | `Core.Precision` | `NearlyEqual`, `InvoiceTotal`, `DecimalScale` |
+| `Core.SiUnitDimensions` | `Parse`, `TryParse` |
 | `Core.Signals` | `Dft`, `HermitianDot`, `VectorDot`, `Fft`, `Ifft` |
 | `LinearAlgebra.LinearSystemDiagnostics` | `Solve` |
 | `LinearAlgebra.LuFactorization` | `Create` |

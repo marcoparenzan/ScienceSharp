@@ -1,6 +1,10 @@
 # A common core for MatSharp, PySharp, C# and F# in MathemaSharp
 
-Status: proposal, 2026-10-31. Nothing in this document is implemented yet.
+Status: design with partial implementation, consolidated for review on 2026-11-01.
+Step 0 is scoped; scalar/span and mathematical/physical catalog portions of steps 1/1b
+are implemented and tested. Steps 2–7 remain unimplemented by this work. The current
+implementation, deviations and evidence are in [README.md](README.md); the remaining
+sections are the full design, not claims that every listed API already exists.
 This document matches the builtins **by function**: what each one computes, how MatSharp (MATLAB/Octave semantics) and PySharp (Python/NumPy semantics) differ, and which single shared implementation could serve both.
 
 **Appendix A**, [BUILTINS-COMPARISON.md](BUILTINS-COMPARISON.md), is generated from the running registries by `ScienceSharp/tools/Builtins-Inventory/Update-BuiltinsInventory.ps1`: the full name lists, the name matches, what MathemaSharp and the BCL already implement, and the names that §5 does not describe yet (none at the last run). Regenerate it after adding builtins to MatSharp or PySharp; a name listed in its section A.2 needs a row in §5.
@@ -107,7 +111,7 @@ public static partial class GenericMath
 }
 ```
 
-**F#** calls the same methods directly: F# 7 and later understand static abstract interface constraints, so `GenericMath.Sin (Decimal128.Parse "0.5")` and `GenericMath.Round(2.5, RoundingMode.HalfToEven)` work without wrappers. An optional `MathemaSharp.FSharp` package adds idiomatic lowercase `inline` functions and units of measure for the physical constants (§3.4). It would be the first F# project of the suite.
+**F#** calls the same methods directly: F# 7 and later understand static abstract interface constraints, so `GenericMath.Sin (Decimal128.Parse "0.5")` and `GenericMath.Round(2.5, RoundingMode.HalfToEven)` work without wrappers. An optional `MathemaSharp.FSharp` package adds idiomatic lowercase `inline` functions and units of measure for the physical constants (§3.4). A source-only F# runner is now implemented and verifies constants plus Sin/Cos/Tan/Sqrt/Exp/Log on the current runtime. The idiomatic package, units of measure and the complete function surface remain planned; the rounding examples here are not yet exercised by that runner.
 
 The scalar layer (about 110 functions) is the precondition for the kernels in §5: a kernel written over `T` calls `GenericMath`, never `Math`.
 
@@ -129,7 +133,7 @@ A constant is a fact about mathematics or nature, not about a programming langua
 | `Unit` | SI unit as text and as a vector of exponents of the seven base units (m, kg, s, A, K, mol, cd), so dimensions can be checked |
 | `Source` | `CODATA 2022` (or `SI 2019`, or `mathematics`), with the date of the table |
 
-For any floating type `T`, `Value<T>()` is the decimal string **correctly rounded** to `T`. This is the precise meaning of "absolute": the stored value is exact, and each type gets the nearest representable number, so every language that uses the same `T` gets the same bits. A side effect worth showing in the articles: the exact SI constants are decimal numbers, so `h = 6.62607015e-34` is **exact in `Decimal32/64/128`** and only approximated in `double`.
+For any floating type `T`, `Value<T>()` is the decimal string **correctly rounded** to `T`. This is the precise meaning of "absolute": the stored value is exact, and each type gets the nearest representable number, so every language that uses the same `T` gets the same bits. Exact SI definitions have terminating decimal values, but representability depends on the type's precision and range. A runtime probe on 2026-11-01 confirmed that `h = 6.62607015e-34` rounds in Decimal32 and is preserved in Decimal64/128; binary floating types may also approximate or underflow/overflow. Exact source status is not a claim of exact typed representation. See the implementation/evidence snapshot in [README.md](README.md).
 
 ### 3.3 The contents
 
@@ -462,7 +466,10 @@ references exist in PySharp.Tests; production Python does not depend on MatSharp
 28 dtype byte checks and a direct Mat API/Python transpose round-trip pass; the full
 post-change gate passes 33/33 with no review images. No pre-change full gate was
 recorded, and no cross-platform/arithmetic equivalence claim is made. Step 0 remains
-pending review of the perimeter and evidence gap; steps 1–7 below are not implemented.
+pending review of the perimeter and evidence gap. Subsequent steps 1/1b now have
+partial scalar/span, constant/catalog and F# implementations; steps 2–7 remain
+unimplemented by this work. The current scope, remaining work and working-tree
+provenance are documented in [README.md](README.md), updated 2026-11-01.
 
 ### Planned sequence
 

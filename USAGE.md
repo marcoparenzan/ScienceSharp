@@ -13,10 +13,14 @@
 
 ### Common-core development branch
 
-The step-0 array view APIs are source-only. Use project references with sibling
-NDSharp, MatSharp and PySharp checkouts on `agent/core-step0-arrayview-contract`;
-the installed tool/package set is not updated by this work. See
-[contracts, APIs and evidence](docs/language-common-core/README.md).
+The common-core APIs are source-only. Use the sibling source checkouts; exact final
+heads and acceptance evidence are in
+`D:\Dev\BuildArtifacts\handoff\20261101-133221-authorized-final-consolidation`.
+The installed package/tool set is not updated. PySharp cancellation changes are now
+reviewed and committed as 9765f45, not an implicit uncommitted prerequisite. The bundle
+records source-specific dependencies and remaining work; this is not a clean-machine
+package or cross-platform proof.
+See [contracts, APIs, evidence and remaining work](docs/language-common-core/README.md).
 
 To repeat the complete source check from MathemaSharp:
 

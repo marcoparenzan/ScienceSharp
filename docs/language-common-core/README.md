@@ -1,6 +1,104 @@
 # Language common core
 
-One common core in MathemaSharp for the suite's languages — MatSharp, PySharp, C# and F# — so that the same question gets the same answer in every language, and each piece of maths is written, tested and optimised once. Status: step 0 has a scoped source implementation and a successful post-change ecosystem gate; reviewer acceptance is pending (ScienceSharp OPENPOINTS G15, ROADMAP P6b). Steps 1–7 remain proposals.
+One common core in MathemaSharp for the suite's languages — MatSharp, PySharp, C# and F# — so that the same question gets the same answer in every language, and each piece of maths is written, tested and optimised once. Status: **partial implementation, consolidated for review (2026-11-01)**. Step 0 has a scoped implementation; steps 1 and 1b are partly implemented; steps 2–7 have not been implemented by this work. This is a review delivery, not a completed common core or a release.
+
+## Consolidated review entry point — 2026-11-01
+
+Consolidation gate passed **33/33** with `--no-images`:
+`D:\Dev\BuildArtifacts\ecosystem-validation\20261101-133722`.
+Final source heads, patches, test logs and the committed-source acceptance rerun are
+in `D:\Dev\BuildArtifacts\handoff\20261101-133221-authorized-final-consolidation`,
+starting with `REPORT.md` and `SOURCE-AFTER.json`.
+
+**Provenance resolved:** after being informed of overlapping uncommitted work, the
+user explicitly confirmed continuation to final delivery. Existing pending changes
+were backed up, reviewed and consolidated on separate local branches; their original
+authorship is not claimed by the consolidator. PySharp cancellation support is now
+committed as `9765f45`, reviewed against live CPython **3.12.10**, with **1546 passed /
+13 skipped**. The original pending patches and untracked files are retained in the
+bundle. There is no longer an implicit uncommitted cancellation prerequisite.
+
+The earlier read-only review `2026-11-01-common-core-final-review.md` and failing gate
+`20261101-120319` remain historical evidence, not overwritten or waived. Final
+acceptance is current-machine source verification, not a fresh-machine package,
+public release or cross-platform reproducibility proof.
+
+### Implemented and verified
+
+| Area | What exists | Evidence / exact scope |
+|---|---|---|
+| Typed views | NDSharp `ArrayView<T>` and NDArray adapters; optional MatSharp/PySharp host adapters | 28 dtype byte-preservation cases; real Mat/Python host round-trip; Mat import is whole-buffer column-major real dense double only |
+| Scalar facade | `Round` (two overloads), `Floor`, `Ceiling`, `Truncate`, `Sin`, `Cos`, `Tan`, `Sqrt`, `Exp`, `Log` | 10 function names, 11 scalar signatures; six IEEE formats, plus BCL decimal for rounding; BCL fast profile |
+| Span facade | The same currently implemented scalar families | 11 span overloads; scalar bit parity, in-place and pre-write overlap/length checks; warmed-double allocation tests for tested families |
+| Mathematical constants | All 13 values listed in COMMON-CORE §3.3 | 100-digit generated values stable at 160/200 mpmath digits; 78 format references |
+| Mathematical metadata | Immutable catalog, symbols, source, unit vectors, lookup and typed value conversion | 13 dimensionless records; measured uncertainty zero is not finite-decimal approximation error |
+| CODATA source | Checksummed NIST CODATA 2022 import | 355 source records, 81 exact markers, 62 printed truncated values; raw source retained externally |
+| Unit dimensions | Coherent SI products and integer powers | 293 CODATA rows recognized, 62 explicitly unsupported; no scale or non-SI conversion |
+| Physical catalog | 7 exact SI definitions, 3 measured values (G/alpha/mu0), 3 regenerated formulas (R/F/hbar) | 13 entries, not all 355 source rows; finite/nonzero representability required; source uncertainty retained |
+| Independent accuracy samples | Sqrt/Exp/Log for binary64 | 40 references via Python decimal at 100/200 digits; measured max 0 ULP on recorded runtime; sample acceptance 1 ULP, not a universal bound |
+| F# integration | Separate net11 runner and C# process test | 624 matching rows: 78 mathematical values, 468 scalar calls, 78 physical values/errors; both languages use the common algorithms |
+| MatSharp engine state | Warning routing, implicit timer origin, command-window format | Per-engine during synchronous Run execution; direct runtime fallbacks remain shared; same-engine concurrency not supported |
+
+Current suites in the successful gate: MathemaSharp solution **541 passed** (Core
+234 and one C#/F# integration test), NDSharp core **473 passed**, MatSharp **175
+passed**, PySharp current working tree **1546 passed / 13 skipped**. These are separate
+suite counts, not a sum of all ecosystem tests. Warnings and skips are not waived.
+
+### Remaining work, mapped to the original plan
+
+| Step | State | Work still required before acceptance |
+|---|---|---|
+| 0 | Scoped implementation, review pending | Accept/revise Mat layout and class restrictions, wrapper identity and source dependency strategy; acknowledge missing pre-change full-gate evidence |
+| 1 | Partial | Remaining scalar surface (about 110 planned functions), Mod/conversion/NaN policies, complex call shapes, full per-type independent reference corpus and actual language adapters |
+| 1b | Partial | Remaining CODATA measured and derived records, non-SI/prefix/scale support, edition/variant policy, independent physical rounding/uncertainty checks, F# package and units of measure |
+| 2 | Not started | Shared reductions/scans/lane kernels; switch both adapters, preserve Octave/PySharp baselines, benchmark |
+| 3 | Not started | Sorting/sets/polynomials/interpolation kernel migration and adapter conformance |
+| 4 | Not started | Shared formatter, regex dialect and reproducible RNG services with real language comparisons |
+| 5 | Not started by this work | Unify factorizations/canonical signs and FFT on shared kernels; existing libraries are not evidence of this migration being complete |
+| 6 | Not started | Shared cells/structs/lists/dicts value exchange and cross-kernel notebook proof |
+| 7 | Not started | ReproducibleMath implementation, source licensing review and Windows/Linux zero-ULP evidence |
+
+No Python/MATLAB arithmetic builtin was switched to GenericMath by these tranches.
+Source libraries and installed preview packages remain separate. No public package,
+global tool or extension publication/installation was performed by this work.
+
+### Decisions worth discussing
+
+1. Can the narrow Mat zero-copy import contract stand, or must arbitrary layouts
+   have an explicit copying adapter and class/complex model?
+2. Should mathematical/physical definitions share one metadata type and dimension
+   representation, instead of the current separately scoped models?
+3. Is strict physical value/uncertainty underflow rejection the right default, or
+   should it become an explicit conversion policy?
+4. Which currently duplicated reductions should be the first end-to-end pilot,
+   rather than indefinitely expanding scalar wrappers before adapter adoption?
+5. How should source references and the SDK-coupled F# runner become reproducible
+   package dependencies? No clean-machine release proof exists yet.
+6. What independent accuracy and cross-platform acceptance thresholds are required?
+   BCL forwarding, same-runtime bit equality and correctly rounded math are distinct.
+
+**Precision correction verified at runtime:** the exact SI Planck value rounds in
+Decimal32, but is preserved in Decimal64/128. Exact source status never guarantees
+exact representation in every type. The probe and numbers are in the reviewer bundle.
+
+### Practical review commands
+
+From `MathemaSharp`:
+
+```powershell
+dotnet build src/MathemaSharp.slnx -c Release
+dotnet test src/MathemaSharp.slnx -c Release
+dotnet test src/tests/CommonCore.Language.Tests -c Release
+dotnet run --file ops/ValidateEcosystem.cs -- --no-images
+```
+
+Generator prerequisites and commands are in MathemaSharp/USAGE.md. Generated data
+must not be hand-edited. The builtin inventory was regenerated twice against the
+current snapshot with identical output; Appendix A.2 reports no uncovered registered
+names. Name coverage does not mean implementation sharing or numerical parity.
+
+The step-0 section below is historical implementation evidence; the snapshot above
+is the current delivery status.
 
 ## Step 0 — implemented perimeter (2026-10-31)
 
@@ -35,8 +133,8 @@ copy. These are host interop APIs, not migrated arithmetic builtins.
 
 Before closing step 0, review its explicit Mat perimeter, source deployment choice
 and missing pre-change full-gate evidence. Packaging and cross-platform checks are
-not implied by the passing source gate. No scalar layer or reductions migration
-has started.
+not implied by that step-0 gate. The later scalar/constants/F# work is summarized
+above; reductions migration has still not started.
 
 | Document | Content |
 |---|---|
