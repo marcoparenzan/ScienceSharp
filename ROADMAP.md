@@ -71,7 +71,8 @@ consolidation plan R01–R16 is in [docs/consolidation/ROADMAP.md](docs/consolid
 - [x] Authorized consolidation gate 33/33 (`20261101-133722`, `--no-images`); original pending patches retained in the reviewer bundle.
 - [x] PySharp cancellation changes reviewed against CPython 3.12.10 and committed as 9765f45 under explicit user authorization. Exact final source heads and acceptance rerun are in `BuildArtifacts/handoff/20261101-133221-authorized-final-consolidation`; current-machine source verification is not clean-machine package acceptance.
 - [ ] Complete steps 1/1b: remaining scalar/complex/policy surface, full independent per-type accuracy, full physical/edition/unit catalog and F# package/units of measure.
-- [ ] Steps 2–7 remain unimplemented by this work: reductions/scans pilot, sorting/polynomials, shared services, unified factorizations/FFT, variable exchange and ReproducibleMath.
+- [x] Step 2 pilot (2026-11-02): `MathemaSharp.Kernels`, reductions and scans for the MatSharp bridge and the PySharp numpy binding; see the common-core README. Partial: rest of §5.3, MatSharpLib itself not switched (MatSharp M-14).
+- [ ] Steps 3–7 remain unimplemented by this work: sorting/polynomials, shared services, unified factorizations/FFT, variable exchange and ReproducibleMath.
 - [ ] Discuss the design choices and acceptance boundaries listed in the [final status page](docs/language-common-core/README.md).
 
 ### P7 — Release (only on explicit request)

@@ -1,6 +1,6 @@
 # Language common core
 
-One common core in MathemaSharp for the suite's languages — MatSharp, PySharp, C# and F# — so that the same question gets the same answer in every language, and each piece of maths is written, tested and optimised once. Status: **partial implementation, consolidated for review (2026-11-01)**. Step 0 has a scoped implementation; steps 1 and 1b are partly implemented; steps 2–7 have not been implemented by this work. This is a review delivery, not a completed common core or a release.
+One common core in MathemaSharp for the suite's languages — MatSharp, PySharp, C# and F# — so that the same question gets the same answer in every language, and each piece of maths is written, tested and optimised once. Status: **partial implementation, consolidated for review (2026-11-01)**. Step 0 has a scoped implementation; steps 1 and 1b are partly implemented; step 2 has a pilot (reductions and scans, 2026-11-02); steps 3–7 have not been implemented by this work. This is a review delivery, not a completed common core or a release.
 
 ## Consolidated review entry point — 2026-11-01
 
@@ -51,7 +51,7 @@ suite counts, not a sum of all ecosystem tests. Warnings and skips are not waive
 | 0 | Scoped implementation, review pending | Accept/revise Mat layout and class restrictions, wrapper identity and source dependency strategy; acknowledge missing pre-change full-gate evidence |
 | 1 | Partial | Remaining scalar surface (about 110 planned functions), Mod/conversion/NaN policies, complex call shapes, full per-type independent reference corpus and actual language adapters |
 | 1b | Partial | Remaining CODATA measured and derived records, non-SI/prefix/scale support, edition/variant policy, independent physical rounding/uncertainty checks, F# package and units of measure |
-| 2 | Not started | Shared reductions/scans/lane kernels; switch both adapters, preserve Octave/PySharp baselines, benchmark |
+| 2 | Pilot done, partial | Remaining §5.3 functions (mode, quantile, covariance/correlation, gradient, trapezoid, histogram, selection-based median, integer element types, complex ordering, `nan*`, multi-axis); MatSharp kernels reach only the bridged engine because MatSharpLib must stay dependency-free (decision needed); PySharp covers float64 contiguous one-axis calls only; no comparison with CPython/NumPy |
 | 3 | Not started | Sorting/sets/polynomials/interpolation kernel migration and adapter conformance |
 | 4 | Not started | Shared formatter, regex dialect and reproducible RNG services with real language comparisons |
 | 5 | Not started by this work | Unify factorizations/canonical signs and FFT on shared kernels; existing libraries are not evidence of this migration being complete |
@@ -99,6 +99,22 @@ names. Name coverage does not mean implementation sharing or numerical parity.
 
 The step-0 section below is historical implementation evidence; the snapshot above
 is the current delivery status.
+
+## Step 2 — reductions and scans pilot (2026-11-02)
+
+New library `MathemaSharp.Kernels` (BCL only): `Lane(Length, Inner, Outer)` over a contiguous buffer, `NanPolicy`, `SumMethod` (Sequential, Compensated,
+Pairwise = `numpy.add.reduce`), `VarianceMethod` (Welford, TwoPass = NumPy); `Reductions` (Sum, SumOfSquares, Product, Mean, Variance, StandardDeviation, Range,
+Min, Max with indices, Median, Any, All, CountNonZero) and `Scans` (Scan: sum, product, max, min, forward or reverse; Difference). 38 unit tests.
+
+| Adapter | What is routed | Defaults it chooses | Evidence |
+|---|---|---|---|
+| MatSharp, `MatSharpLib.NDSharp/ReductionFunctions.cs` (bridge `0.1.1-net11-preview.5`) | plain real-double calls of sum prod mean median range var std max min cumsum cumprod cummax cummin diff; everything else, and every call with more than one output except `[m,i]=max/min`, goes to the previous builtin | MATLAB: NaN propagates in sum/prod/mean/median, is omitted by min/max/cummax/cummin; N−1 or N for var/std, one element gives 0; 1-based indices | `MatSharpLib.Tests` 175 → 301 passed (119 expressions compared with and without the bridge); `OctaveDiff` 515/525 same, same ten differing lines; Octave embedded tests with the bridge registered, block by block against the unbridged run: see the hand-off report |
+| PySharp, `PySharpLib.Numpy/NumpyReductions.cs` (`2.5.1-net11-preview.3`) | float64, C-contiguous, non-empty, axis `None` or one axis, no `dtype=`/`out=`: sum prod max min mean std var cumsum cumprod | NumPy: NaN propagates, `ddof=0`, pairwise sum, two-pass variance | `PySharp.Tests` 1546 → 1634 passed, 13 skipped; 88 expressions bit-identical to NDSharp with the kernel path off and on |
+
+* **Deviation from the plan** ("both adapters switched"): the default `MatEngine` still uses the original builtins; MatSharpLib may not reference the kernels (AGENT-RULES 3.3). Decision needed: keep it so, copy the lane kernels into MatSharpLib, or add an optional hook (MatSharp OPENPOINTS M-14).
+* **Behaviour change:** `median([realmax realmax])` is `realmax` (it was `Inf`: the sum overflowed); the median of values of opposite sign near `realmax` is 0.
+* NDSharp is unchanged. Benchmarks: `MathemaSharp/src/benchmarks/MathemaSharp.Benchmarks/ReductionBenchmarks.cs`; results in the hand-off report.
+* Branches `agent/core-step2-reductions-20261102` in MathemaSharp, MatSharp and PySharp (PySharp: local, not pushed). Nothing packed, installed or published.
 
 ## Step 0 — implemented perimeter (2026-10-31)
 

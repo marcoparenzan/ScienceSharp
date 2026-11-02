@@ -2,7 +2,7 @@
 
 Status: design with partial implementation, consolidated for review on 2026-11-01.
 Step 0 is scoped; scalar/span and mathematical/physical catalog portions of steps 1/1b
-are implemented and tested. Steps 2–7 remain unimplemented by this work. The current
+are implemented and tested; step 2 (reductions and scans) has a pilot with MatSharp and PySharp adapters. Steps 3–7 remain unimplemented by this work. The current
 implementation, deviations and evidence are in [README.md](README.md); the remaining
 sections are the full design, not claims that every listed API already exists.
 This document matches the builtins **by function**: what each one computes, how MatSharp (MATLAB/Octave semantics) and PySharp (Python/NumPy semantics) differ, and which single shared implementation could serve both.
@@ -467,7 +467,8 @@ references exist in PySharp.Tests; production Python does not depend on MatSharp
 post-change gate passes 33/33 with no review images. No pre-change full gate was
 recorded, and no cross-platform/arithmetic equivalence claim is made. Step 0 remains
 pending review of the perimeter and evidence gap. Subsequent steps 1/1b now have
-partial scalar/span, constant/catalog and F# implementations; steps 2–7 remain
+partial scalar/span, constant/catalog and F# implementations; step 2 has a pilot
+(`MathemaSharp.Kernels`, MatSharp bridge and PySharp numpy adapters, 2026-11-02); steps 3–7 remain
 unimplemented by this work. The current scope, remaining work and working-tree
 provenance are documented in [README.md](README.md), updated 2026-11-01.
 
