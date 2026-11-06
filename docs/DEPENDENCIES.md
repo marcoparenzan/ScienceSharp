@@ -27,7 +27,7 @@ flowchart TD
 |---|---|---|
 | PlotSharp | MathemaSharp.Geometry (BCL-only contour mathematics) | NDSharp (`NDSharp.Plot`), the Navier-Stokes article |
 | JupyterSharp | nothing | PySharp, MatSharp, NDSharp (each implements its own kernel plugin: `PySharp.JupyterSharp.Kernel`, `MatSharp.JupyterSharp.Kernel`, `NDSharp.JupyterSharp.Kernel`; JupyterSharp only loads them) |
-| NDSharp | PlotSharp (only `NDSharp.Plot`), MathemaSharp (`MathemaSharp.Kernels` and, since 2026-11-06, `MathemaSharp.LinearAlgebra` from the core: `numpy.linalg` runs on `DenseLinearAlgebra`/`GeneralEigen`; `NDSharp.Mathema` adds the typed bridge) | MatSharp, PySharp |
+| NDSharp | PlotSharp (only `NDSharp.Plot`), MathemaSharp (`MathemaSharp.Geometry` from NDSharp.Plot for camera projection and depth ordering; `MathemaSharp.Kernels` and, since 2026-11-06, `MathemaSharp.LinearAlgebra` from the core: `numpy.linalg` runs on `DenseLinearAlgebra`/`GeneralEigen`; `NDSharp.Mathema` adds the typed bridge) | MatSharp, PySharp |
 | MathemaSharp | nothing (it must not depend on NDSharp: the bridge `MathemaSharp.NDSharp` became `NDSharp.Mathema` in the NDSharp repository on 2026-11-06, and the benchmarks no longer use NDSharp) | NDSharp, MatSharp, PySharp, the Navier-Stokes article |
 | MatSharp | NDSharp, MathemaSharp | — |
 | PySharp | NDSharp, MathemaSharp, JupyterSharp | — |
@@ -53,6 +53,7 @@ flowchart LR
         NDM["NDSharp.Mathema (bridge)"]
         NDPlot --> ND
         NDPlot --> PS
+        NDPlot --> MG
         NDFrame --> ND
         NDImage --> ND
         NDWav --> ND

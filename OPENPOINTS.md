@@ -92,3 +92,6 @@ Decided: MIT, Copyright (c) 2026 Marco Parenzan, on every project. See [LICENSIN
 
 ### Geometry phase 4 distribution follow-up
 PlotSharp now references MathemaSharp.Geometry from source. Source fingerprint and tests pass; prebuilt-feed consumers, package distribution and full ecosystem gate are not yet verified. No publication.
+
+### Geometry source delivery
+Contour and camera migrations verified by identical fingerprints and source suites. NDSharp.Plot now directly references Geometry. Packaging/prebuilt consumer loading/full ecosystem gate remain pending; no publication.
