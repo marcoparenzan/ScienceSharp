@@ -25,8 +25,8 @@ flowchart TD
 | Repository | Depends on | Depended on by |
 |---|---|---|
 | PlotSharp | nothing | NDSharp (`NDSharp.Plot`) |
-| JupyterSharp | nothing | PySharp (the `JupyterSharp.Kernels.PySharp` plugin references `JupyterSharp.Kernels.Abstractions`) |
-| NDSharp | PlotSharp (only `NDSharp.Plot`), MathemaSharp (`MathemaSharp.Kernels` from the core, `MathemaSharp.LinearAlgebra` from `NDSharp.Mathema`) | MatSharp, PySharp |
+| JupyterSharp | nothing | PySharp, MatSharp, NDSharp (each implements its own kernel plugin: `PySharp.JupyterSharp.Kernel`, `MatSharp.JupyterSharp.Kernel`, `NDSharp.JupyterSharp.Kernel`; JupyterSharp only loads them) |
+| NDSharp | PlotSharp (only `NDSharp.Plot`), MathemaSharp (`MathemaSharp.Kernels` and, since 2026-11-06, `MathemaSharp.LinearAlgebra` from the core: `numpy.linalg` runs on `DenseLinearAlgebra`/`GeneralEigen`; `NDSharp.Mathema` adds the typed bridge) | MatSharp, PySharp |
 | MathemaSharp | nothing (it must not depend on NDSharp: the bridge `MathemaSharp.NDSharp` became `NDSharp.Mathema` in the NDSharp repository on 2026-11-06, and the benchmarks no longer use NDSharp) | NDSharp, MatSharp, PySharp |
 | MatSharp | NDSharp, MathemaSharp | — |
 | PySharp | NDSharp, MathemaSharp, JupyterSharp | — |
@@ -92,7 +92,7 @@ flowchart LR
         PPd[PySharpLib.Pandas]
         PPw[PySharpLib.Pywt]
         PTo[PySharpLib.Torch]
-        PK[JupyterSharp.Kernels.PySharp]
+        PK[PySharp.JupyterSharp.Kernel]
         PN --> PL
         PN --> ND
         PCv --> PN
@@ -127,7 +127,7 @@ The suite has a **base stream** and an **optional kernels stream**. Everything i
 |---|---|---|
 | Base | `MatSharpLib` → `MathemaSharp.Core`, `MathemaSharp.LinearAlgebra`; `NDSharp` → `MathemaSharp.Kernels`; `PySharpLib.Numpy` → `NDSharp`; the front-end tools | `MatSharpLib` has exactly the two BCL-only references and never the kernels. `NDSharp` may reference the BCL-only `MathemaSharp.Kernels` (decision 2026-11-06). Nothing references JupyterSharp. |
 | Kernels (optional for MatSharp) | `MatSharpLib.Kernels` (`MatSharp.Kernels`) → `MatSharpLib` + `MathemaSharp.Kernels` | Plugs the lane kernels into the MATLAB reductions through a hook; MatSharp gives the same results without it. |
-| Jupyter (optional) | `JupyterSharp.Kernels.PySharp` → `JupyterSharp.Kernels.Abstractions` | No library of the base stream references JupyterSharp. |
+| Jupyter (optional) | `PySharp.JupyterSharp.Kernel` → `JupyterSharp.Kernels.Abstractions`; `MatSharp.JupyterSharp.Kernel` → `JupyterSharp.Kernels.Abstractions`, `MatSharpLib`, `MatSharpLib.NDSharp`, `MatSharpLib.Kernels`, `MatSharpLib.Plot`; `NDSharp.JupyterSharp.Kernel` → `JupyterSharp.Kernels.CSharp` (it wraps the C# kernel), `NDSharp`, `NDSharp.Mathema`, `NDSharp.Frame/Plot/Image/Wavelets` | No library of the base stream references JupyterSharp. The rule is `<Library>.JupyterSharp.Kernel`: the library implements the plugin, JupyterSharp does not carry any library kernel (the old name `JupyterSharp.Kernels.PySharp` is gone). Kernel ids: `pysharp`, `matsharp`, `ndsharp`. |
 
 How the kernels reach each front end:
 

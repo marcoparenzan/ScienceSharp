@@ -33,7 +33,7 @@ file holds the cross-cutting ones and links to the rest. Status: **open**, **dec
 | S4 | The Ontly and RalfAI kernel plugins (other repos) still reference the old JupyterNet package, so the host cannot load them. | open | Migrate, or leave them out of the suite. |
 | S5 | Extension was installed for win32-x64 but not exercised: no notebook was opened in VS Code with it. | open | Needs one manual check. |
 | S6 | The packaged notebook extension bundled an older host than the installed tool. | closed | Rebuilt on 2026-10-30: extension 0.2.1 bundles host `0.3.1-net11-preview.4`, the same as the installed tool. |
-| S7 | `JupyterSharp.Kernels.PySharp` is not in the feed; the PySharp plugin still references Abstractions `preview.2`. | open | Pack and align versions. |
+| S7 | `PySharp.JupyterSharp.Kernel` is not in the feed; the PySharp plugin still references Abstractions `preview.2`. | open | Pack and align versions. |
 
 ## L — Licensing
 

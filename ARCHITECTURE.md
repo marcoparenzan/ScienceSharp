@@ -47,7 +47,7 @@ Mat layout restrictions, wrapper identity and synchronization requirements.
 | PySharp.Numpy, .Pandas, .Matplotlib, .Cv2, .Pywt | NDSharp.* | package references; `ScienceUseSourcePlots=true` switches Matplotlib to the source NDSharp.Plot |
 | MatSharp (Lib.NDSharp, Lib.Plot) | NDSharp, NDSharp.Plot | package references |
 | NDSharp.Mathema | NDSharp | bridge package |
-| JupyterSharp.Kernels.PySharp | PySharp libs, JupyterSharp.Kernels.Abstractions | the plugin lives in the PySharp repo |
+| PySharp.JupyterSharp.Kernel | PySharp libs, JupyterSharp.Kernels.Abstractions | the plugin lives in the PySharp repo |
 | NavierStokes (article) | PlotSharp | project reference |
 
 ## Conventions that hold across the suite
