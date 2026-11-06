@@ -14,8 +14,7 @@ flowchart TD
     Jup[JupyterSharp]
 
     ND --> Plot
-    Math --> ND
-    ND -. "kernels only" .-> Math
+    ND --> Math
     Mat --> ND
     Mat --> Math
     Py --> ND
@@ -27,8 +26,8 @@ flowchart TD
 |---|---|---|
 | PlotSharp | nothing | NDSharp (`NDSharp.Plot`) |
 | JupyterSharp | nothing | PySharp (the `JupyterSharp.Kernels.PySharp` plugin references `JupyterSharp.Kernels.Abstractions`) |
-| NDSharp | PlotSharp (only `NDSharp.Plot`), MathemaSharp (only `MathemaSharp.Kernels`, since 2026-11-06) | MathemaSharp, MatSharp, PySharp |
-| MathemaSharp | NDSharp (only `MathemaSharp.NDSharp` and the benchmarks) | NDSharp (the kernels), MatSharp, PySharp |
+| NDSharp | PlotSharp (only `NDSharp.Plot`), MathemaSharp (`MathemaSharp.Kernels` from the core, `MathemaSharp.LinearAlgebra` from `NDSharp.Mathema`) | MatSharp, PySharp |
+| MathemaSharp | nothing (it must not depend on NDSharp: the bridge `MathemaSharp.NDSharp` became `NDSharp.Mathema` in the NDSharp repository on 2026-11-06, and the benchmarks no longer use NDSharp) | NDSharp, MatSharp, PySharp |
 | MatSharp | NDSharp, MathemaSharp | — |
 | PySharp | NDSharp, MathemaSharp, JupyterSharp | — |
 
@@ -48,11 +47,14 @@ flowchart LR
         NDFrame[NDSharp.Frame]
         NDImage[NDSharp.Image]
         NDWav[NDSharp.Wavelets]
+        NDM["NDSharp.Mathema (bridge)"]
         NDPlot --> ND
         NDPlot --> PS
         NDFrame --> ND
         NDImage --> ND
         NDWav --> ND
+        NDM --> ND
+        NDM --> MLA
     end
 
     ND --> MK
@@ -62,12 +64,9 @@ flowchart LR
         MLA[MathemaSharp.LinearAlgebra]
         MTS[MathemaSharp.TimeSeries]
         MQ[MathemaSharp.Quantum]
-        MND[MathemaSharp.NDSharp]
         MTS --> MC
         MTS --> MLA
         MQ --> MC
-        MND --> MLA
-        MND --> ND
     end
 
     subgraph MatSharp

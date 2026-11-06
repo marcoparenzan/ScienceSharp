@@ -4,7 +4,7 @@
 #:project ../../../MathemaSharp/src/libs/MathemaSharp.LinearAlgebra/MathemaSharp.LinearAlgebra.csproj
 #:project ../../../MathemaSharp/src/libs/MathemaSharp.TimeSeries/MathemaSharp.TimeSeries.csproj
 #:project ../../../MathemaSharp/src/libs/MathemaSharp.Quantum/MathemaSharp.Quantum.csproj
-#:project ../../../MathemaSharp/src/libs/MathemaSharp.NDSharp/MathemaSharp.NDSharp.csproj
+#:project ../../../NDSharp/src/NDSharp.Mathema/NDSharp.Mathema.csproj
 // Lists MathemaSharp's public methods by reflection: library|type|method (instance methods prefixed with a dot).
 //   dotnet run --file ListMathemaSharp.cs -- <output folder>
 using System.Reflection;
