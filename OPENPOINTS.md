@@ -89,3 +89,6 @@ Decided: MIT, Copyright (c) 2026 Marco Parenzan, on every project. See [LICENSIN
 | C4 | `ops/validation` (gate evidence) and the `.ralfai` undo folders stay inside the repos. Moving them under `BuildArtifacts` means changing the gate's relative paths and the RalfAI tool's settings. | open |
 | C5 | `BuildArtifacts\<Project>\bin,obj` is the largest part of the output root (the PySharp torch natives). `dotnet clean` per project would shrink it; not done. | open |
 | C6 | Packages of other projects in the same feed (CyberQuest, FlowLib, Screen9, ThingMOS, ThingRetroEmu, Ontly, RalfAI, QBSharp) were reduced to their newest version too. If a repo outside the suite pins an older one, move it back from `trash`. | known |
+
+### Geometry phase 4 distribution follow-up
+PlotSharp now references MathemaSharp.Geometry from source. Source fingerprint and tests pass; prebuilt-feed consumers, package distribution and full ecosystem gate are not yet verified. No publication.

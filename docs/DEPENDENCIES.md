@@ -13,6 +13,7 @@ flowchart TD
     Py[PySharp]
     Jup[JupyterSharp]
 
+    Plot --> Math
     ND --> Plot
     ND --> Math
     Mat --> ND
@@ -24,7 +25,7 @@ flowchart TD
 
 | Repository | Depends on | Depended on by |
 |---|---|---|
-| PlotSharp | nothing | NDSharp (`NDSharp.Plot`), the Navier-Stokes article |
+| PlotSharp | MathemaSharp.Geometry (BCL-only contour mathematics) | NDSharp (`NDSharp.Plot`), the Navier-Stokes article |
 | JupyterSharp | nothing | PySharp, MatSharp, NDSharp (each implements its own kernel plugin: `PySharp.JupyterSharp.Kernel`, `MatSharp.JupyterSharp.Kernel`, `NDSharp.JupyterSharp.Kernel`; JupyterSharp only loads them) |
 | NDSharp | PlotSharp (only `NDSharp.Plot`), MathemaSharp (`MathemaSharp.Kernels` and, since 2026-11-06, `MathemaSharp.LinearAlgebra` from the core: `numpy.linalg` runs on `DenseLinearAlgebra`/`GeneralEigen`; `NDSharp.Mathema` adds the typed bridge) | MatSharp, PySharp |
 | MathemaSharp | nothing (it must not depend on NDSharp: the bridge `MathemaSharp.NDSharp` became `NDSharp.Mathema` in the NDSharp repository on 2026-11-06, and the benchmarks no longer use NDSharp) | NDSharp, MatSharp, PySharp, the Navier-Stokes article |
@@ -40,6 +41,7 @@ There is no cycle between repositories.
 flowchart LR
     subgraph PlotSharp
         PS[PlotSharp]
+        PS --> MG
     end
 
     subgraph NDSharp
@@ -60,6 +62,7 @@ flowchart LR
 
     ND --> MK
     subgraph MathemaSharp
+        MG[MathemaSharp.Geometry]
         MK[MathemaSharp.Kernels]
         MC[MathemaSharp.Core]
         MLA[MathemaSharp.LinearAlgebra]
@@ -118,7 +121,7 @@ Not drawn, to keep the picture readable: `MathemaSharp.Cli` and `MathemaSharp.La
 
 ## 3. Roots: projects that reference nothing in the suite
 
-`PlotSharp`, `NDSharp`, `MathemaSharp.Core`, `MathemaSharp.LinearAlgebra`, `MathemaSharp.Kernels`, `MatSharpLib`, `PySharpLib`, `JupyterSharp.Kernels.Abstractions`, `JupyterSharp.Protocol`.
+`MathemaSharp.Geometry`, `NDSharp`, `MathemaSharp.Core`, `MathemaSharp.LinearAlgebra`, `MathemaSharp.Kernels`, `MatSharpLib`, `PySharpLib`, `JupyterSharp.Kernels.Abstractions`, `JupyterSharp.Protocol`.
 
 ## 4. Two streams of dependencies
 
