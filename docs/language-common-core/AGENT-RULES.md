@@ -47,7 +47,7 @@ These come from Marco's standing instructions. Breaking any of them fails the re
    - kernels and `GenericMath` take the semantic choices (rounding mode, ddof, NaN policy, overflow policy) as explicit parameters; language defaults live only in the MatSharp and PySharp adapters;
    - each generic function asks for the weakest constraint that makes sense (`INumberBase<T>`, `IFloatingPointIeee754<T>`, ...);
    - no `Math.PI`, no hand-typed constants: use `MathConstants<T>` (when it exists) or the BCL `T.Pi`;
-   - **MatSharpLib stays dependency-free**: no package or project reference may be added to it;
+   - **MatSharpLib may reference only `MathemaSharp.Core` and `MathemaSharp.LinearAlgebra`** (both BCL only), nothing else, and never `MathemaSharp.Kernels`, JupyterSharp or any package; the kernels reach MatSharp only through the optional `MatSharpLib.Kernels` package, which MatSharp must work without, and reach numpy through `NDSharp`, which may reference `MathemaSharp.Kernels` (decision M-14, 2026-11-06);
    - every public member has XML documentation stating its contract (definition, domain, special values, accuracy).
    If you have to deviate from COMMON-CORE.md, do it in the open: state the deviation in the report and update the document in the same branch.
 4. **Never invent facts.** Physical constants come from the NIST CODATA file through a generator, never typed by hand. A claim about MATLAB, Octave, NumPy or .NET behaviour you have not checked by running it is marked *not verified*, in the code comment or document and in the report.
@@ -184,7 +184,7 @@ Stop, write the report with `Result: stopped`, and leave the branch as it is, wh
 
 - the task is ambiguous and the choice would change behaviour seen by users;
 - a gate regresses and you cannot find the cause within the task;
-- the change would need a rule in §2 to be broken (a new dependency in MatSharpLib, a retarget, a change to PySharp the task did not ask for);
+- the change would need a rule in §2 to be broken (a new dependency in MatSharpLib beyond Core and LinearAlgebra, a kernels reference in `MatSharpLib`, a retarget, a change to PySharp the task did not ask for);
 - you are about to delete, overwrite or publish something not created by you in this task.
 
 Stopping with a clear report is a good result. Guessing is not.
@@ -195,7 +195,7 @@ So you know what will be checked, here is the review process. Make each step pas
 
 1. `INDEX.md`, the plan, the journal and the report exist; the branches and commits exist with the stated base and head; every plan step marked `done` has its journal entry and its commit; the journal agrees with the commits and with `test-runs.log` (same runs, same numbers, same order).
 2. `git diff <base>..<head>` matches "What changed": no unlisted files, no stray reformatting, no `bin`/`obj`/logs/`.nupkg` committed.
-3. The §2 rules: `net11.0` only, no new dependency in MatSharpLib, English, MIT headers, versions bumped for every package whose content changed.
+3. The §2 rules: `net11.0` only, no dependency in MatSharpLib beyond Core and LinearAlgebra, no kernels reference in `MatSharpLib`, English, MIT headers, versions bumped for every package whose content changed.
 4. The tests are run again from the branch head; the numbers must match the report and `test-runs.log`, and must be at or above the baseline.
 5. Tests that were changed are read one by one, with special attention to removed asserts, wider tolerances and new expected values.
 6. The generators are run again: their output must be identical to what was committed, and Appendix A section A.2 must say none.

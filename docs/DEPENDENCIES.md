@@ -54,6 +54,7 @@ flowchart LR
         NDWav --> ND
     end
 
+    ND --> MK
     subgraph MathemaSharp
         MK[MathemaSharp.Kernels]
         MC[MathemaSharp.Core]
@@ -71,11 +72,14 @@ flowchart LR
     subgraph MatSharp
         ML[MatSharpLib]
         MLB["MatSharpLib.NDSharp (bridge)"]
+        MLK["MatSharpLib.Kernels (optional)"]
         MLP[MatSharpLib.Plot]
+        ML --> MC
+        ML --> MLA
         MLB --> ML
         MLB --> ND
-        MLB --> MLA
-        MLB --> MK
+        MLK --> ML
+        MLK --> MK
         MLP --> ML
         MLP --> NDPlot
     end
@@ -91,7 +95,6 @@ flowchart LR
         PK[JupyterSharp.Kernels.PySharp]
         PN --> PL
         PN --> ND
-        PN --> MK
         PCv --> PN
         PCv --> NDImage
         PMp --> PN
@@ -116,28 +119,35 @@ Not drawn, to keep the picture readable: `MathemaSharp.Cli` and `MathemaSharp.La
 
 `PlotSharp`, `NDSharp`, `MathemaSharp.Core`, `MathemaSharp.LinearAlgebra`, `MathemaSharp.Kernels`, `MatSharpLib`, `PySharpLib`, `JupyterSharp.Kernels.Abstractions`, `JupyterSharp.Protocol`.
 
-## 4. Where the step-2 work sits
+## 4. Two streams of dependencies
 
-| Link | Direction | Status |
+The suite has a **base stream** and an **optional kernels stream**. Everything in the base stream builds, runs and is tested without the other.
+
+| Stream | Packages | Rule |
 |---|---|---|
-| `MatSharpLib.NDSharp` → `MathemaSharp.Kernels` | bridge uses the kernels | done |
-| `PySharpLib.Numpy` → `MathemaSharp.Kernels` | numpy binding uses the kernels | done |
-| `MatSharpLib` → `MathemaSharp.Kernels` | **the interpreter itself** | **not done, see below** |
-| `MathemaSharp.Core` → `MathemaSharp.Kernels` | COMMON-CORE §4 says Core references it | not done (no need yet) |
-| `MathemaSharp.Kernels` → anything | must stay empty (BCL only) | respected |
+| Base | `MatSharpLib` → `MathemaSharp.Core`, `MathemaSharp.LinearAlgebra`; `NDSharp` → `MathemaSharp.Kernels`; `PySharpLib.Numpy` → `NDSharp`; the front-end tools | `MatSharpLib` has exactly the two BCL-only references and never the kernels. `NDSharp` may reference the BCL-only `MathemaSharp.Kernels` (decision 2026-11-06). Nothing references JupyterSharp. |
+| Kernels (optional for MatSharp) | `MatSharpLib.Kernels` (`MatSharp.Kernels`) → `MatSharpLib` + `MathemaSharp.Kernels` | Plugs the lane kernels into the MATLAB reductions through a hook; MatSharp gives the same results without it. |
+| Jupyter (optional) | `JupyterSharp.Kernels.PySharp` → `JupyterSharp.Kernels.Abstractions` | No library of the base stream references JupyterSharp. |
 
-## 5. The point that was misunderstood
+How the kernels reach each front end:
 
-Two sentences in the suite documents say different things about `MatSharpLib`:
+* MatSharp: `MatSharpLib.Kernels.ReductionFunctions.Register(engine)` wraps the reduction builtins of the engine; whatever it does not take (other classes, `'omitnan'`, several dimensions, ...) goes to the builtin it wrapped. The `matsharp` tool calls it last. An engine that does not call it keeps its own builtins.
+* NumPy (PySharp): `NDSharp` itself runs `sum prod max min mean var std cumsum cumprod` on the kernels (`KernelPath`) for every real dtype except float16, over any axes and layout; its general engine keeps float16, complex, the temporal dtypes and the other functions. The two were compared bit by bit (39 tests). `PySharpLib.Numpy` just calls NDSharp. There is no separate PySharp kernels package any more.
 
-* `AGENT-RULES.md` §3: "**MatSharpLib stays dependency-free**: no package or project reference may be added to it."
-* `COMMON-CORE.md` §4: "MatSharpLib is zero-dependency on purpose. The kernels therefore live in a package **without dependencies of its own** (`MathemaSharp.Kernels`, BCL only); `MathemaSharp.Core` **and the front ends reference it**."
+| Link | Status |
+|---|---|
+| `MatSharpLib` → `MathemaSharp.Core`, `MathemaSharp.LinearAlgebra` | done (the typed `\` solver and `mathema_solve` moved from the NDSharp bridge into the default engine) |
+| `MatSharpLib.Kernels` → `MathemaSharp.Kernels` | done (moved out of the NDSharp bridge) |
+| `NDSharp` → `MathemaSharp.Kernels` | done (2026-11-06): the nine reductions and scans, all real dtypes but float16; replaces the short-lived `PySharpLib.Numpy.Kernels` package and hook |
+| `MatSharpLib` → `MathemaSharp.Kernels` | **forbidden** |
+| `MathemaSharp.Core` → `MathemaSharp.Kernels` | not done, and not wanted now: Core stays a root |
+| `MathemaSharp.Kernels` → anything | must stay empty (BCL only); respected |
 
-The second sentence reads as the reason the kernels are BCL-only: so that `MatSharpLib` *can* reference them and still have nothing but the BCL underneath. I applied the first sentence literally, concluded that `MatSharpLib` could not reference the kernels, and built the MatSharp adapter in the optional bridge instead. If the intent was the second reading, that choice was unnecessary: the default `MatEngine` could use the kernels directly, with no copy and no hook, and `MatSharpLib` would still have no dependency that brings anything beyond the BCL.
+## 5. The decision (M-14), closed 2026-11-06
 
-Decision for M-14 (MatSharp OPENPOINTS), updated:
+Two sentences in the documents had said different things about `MatSharpLib`: "stays dependency-free" (AGENT-RULES §3) and "zero-dependency on purpose, so the kernels live in a package without dependencies" (COMMON-CORE §4). Marco decided:
 
-1. **`MatSharpLib` references `MathemaSharp.Kernels`** (BCL-only project). Simplest; matches COMMON-CORE §4; the rule in AGENT-RULES would be reworded to "no dependency except `MathemaSharp.Kernels`". The bridge adapter then moves into `MatSharpLib` and the default engine uses the kernels.
-2. Leave as it is (kernels only in the bridge).
-3. Copy the kernels into `MatSharpLib`.
-4. An optional hook filled by the bridge.
+1. `MatSharpLib` depends on `MathemaSharp.Core` and `MathemaSharp.LinearAlgebra` (both BCL only). Those two are the only references it may have.
+2. The kernels go in a separate stream (section 4). MatSharp and Jupyter must work without them. Later the same day Marco allowed `NDSharp` to depend on `MathemaSharp` ("if needed"), so NDSharp references the kernels directly and the optional PySharp package was removed.
+
+AGENT-RULES §3, §6 and §7 and COMMON-CORE §4 were reworded to match.

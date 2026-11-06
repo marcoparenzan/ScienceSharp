@@ -180,7 +180,7 @@ Three decisions carry the whole design:
 2. **Lane kernels.** Every reduction, scan, sort or set operation along a dimension is the same loop over "lanes" (length, stride, count), which is what MatSharp's `Lane(Len, Inner, Outer)` helper already does. The kernel never knows whether the language said `dim=1` or `axis=0`.
 3. **Options instead of language flags.** Where MATLAB and NumPy differ, the kernel takes an explicit option (`Ddof`, `NanPolicy`, `RoundingMode`, `SortStability`, `IndexBase`), and each adapter passes its language's default. No kernel has a "MATLAB mode".
 
-**Dependencies.** MatSharpLib is zero-dependency on purpose. The kernels therefore live in a package without dependencies of its own (`MathemaSharp.Kernels`, BCL only); `MathemaSharp.Core` and the front ends reference it.
+**Dependencies.** Two streams (decision M-14, 2026-11-06). Base: `MatSharpLib` references `MathemaSharp.Core` and `MathemaSharp.LinearAlgebra` (BCL only) and nothing else. Optional: the kernels live in a package without dependencies of its own (`MathemaSharp.Kernels`, BCL only) and reach MatSharp only through the optional `MatSharpLib.Kernels` (a hook; MatSharp works the same without it) and numpy through `NDSharp`, which references them for its fast path (allowed by Marco on 2026-11-06). Nothing needs Jupyter. See `docs/DEPENDENCIES.md`.
 
 ## 5. Function by function
 
@@ -433,7 +433,7 @@ Every run of every level is appended to `D:\Dev\BuildArtifacts\logs\test-runs.lo
 
 1. **Silent change of meaning.** The rows marked with a difference above (`round`, `std/var`, `min/max` with NaN, `mod`, integer conversion, `norm`, `reshape` order, `a:b` vs `arange`) are where a shared kernel with the wrong default changes results without an error. Mitigation: every kernel takes the option explicitly, with no default; adapters are the only place where defaults live, and both conformance suites (Octave for MatSharp, NumPy for PySharp) gate each move.
 2. **Complex storage.** MatSharp stores real and imaginary parts in two arrays, NumPy/NDSharp interleave them (`Complex<T>`). Zero-copy interop for complex arrays needs one of the two to change, or a strided view that can address split storage.
-3. **Zero-dependency MatSharpLib.** Solved by a dependency-free kernels package, but it is one more package to version (`x.y.z-net11-preview.n`) and to keep in the local feed.
+3. **MatSharpLib limited to Core and LinearAlgebra.** Solved by a dependency-free kernels package reached through optional adapter packages; that is two more packages to version (`x.y.z-net11-preview.n`) and to keep in the local feed (`MathemaSharp.Kernels`, `MatSharp.Kernels`), one hook to keep in step with the kernel API, and every NDSharp consumer now restores `MathemaSharp.Kernels`.
 4. **Decimal accuracy.** Generic code compiles for `Decimal128` but its `Sin`, `Exp`, `Log` are not yet measured. No accuracy claim until the mpmath inventory exists.
 5. **Performance.** A generic kernel is as fast as a hand-written one only when the JIT specialises it (value-type `T`). Each family needs a benchmark (MathemaSharp has a benchmarks project) before and after.
 6. **Scope.** About 390 MatSharp names and 560 PySharp names. Without an order, the work never ends; with the order in §8 each step is small and testable.
