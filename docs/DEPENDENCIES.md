@@ -133,7 +133,7 @@ The suite has a **base stream** and an **optional kernels stream**. Everything i
 How the kernels reach each front end:
 
 * MatSharp: `MatSharpLib.Kernels.ReductionFunctions.Register(engine)` wraps the reduction builtins of the engine; whatever it does not take (other classes, `'omitnan'`, several dimensions, ...) goes to the builtin it wrapped. The `matsharp` tool calls it last. An engine that does not call it keeps its own builtins.
-* NumPy (PySharp): `NDSharp` itself runs `sum prod max min mean var std cumsum cumprod` on the kernels (`KernelPath`) for every real dtype including float16, over any axes and layout, with `any`, `all`, `count_nonzero`, `argmax`, `argmin`, `diff`, `median`, `percentile`, `gradient`, `trapezoid`, `histogram`, `matmul`/`dot`, `cov`/`corrcoef` and the whole `nan*` family; its general engine remains as the test oracle and for complex and the temporal dtypes. The two were compared bit by bit (39 tests). `PySharpLib.Numpy` just calls NDSharp. There is no separate PySharp kernels package any more.
+* NumPy (PySharp): `NDSharp` itself runs `sum prod max min mean var std cumsum cumprod` on the kernels (`KernelPath`) for every real dtype including float16, over any axes and layout, with `any`, `all`, `count_nonzero`, `argmax`, `argmin`, `diff`, `median`, `percentile`, `gradient`, `trapezoid`, `histogram`, `matmul`/`dot`, `cov`/`corrcoef`, `sort`/`argsort`/`unique`/`searchsorted` and the whole `nan*` family; its general engine remains as the test oracle and for complex and the temporal dtypes. The two were compared bit by bit (39 tests). `PySharpLib.Numpy` just calls NDSharp. There is no separate PySharp kernels package any more.
 
 | Link | Status |
 |---|---|
