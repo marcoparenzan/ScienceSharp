@@ -98,6 +98,7 @@ flowchart LR
         PPw[PySharpLib.Pywt]
         PTo[PySharpLib.Torch]
         PK[PySharp.JupyterSharp.Kernel]
+        PL --> MC
         PN --> PL
         PN --> ND
         PCv --> PN
@@ -122,7 +123,7 @@ Not drawn, to keep the picture readable: `MathemaSharp.Cli` and `MathemaSharp.La
 
 ## 3. Roots: projects that reference nothing in the suite
 
-`MathemaSharp.Geometry`, `NDSharp`, `MathemaSharp.Core`, `MathemaSharp.LinearAlgebra`, `MathemaSharp.Kernels`, `MatSharpLib`, `PySharpLib`, `JupyterSharp.Kernels.Abstractions`, `JupyterSharp.Protocol`.
+`MathemaSharp.Core`, `MathemaSharp.Geometry`, `MathemaSharp.LinearAlgebra`, `MathemaSharp.Kernels`, `JupyterSharp.Kernels.Abstractions`, `JupyterSharp.Protocol` (read from the `.csproj` files on 2026-11-07; `PySharpLib` stopped being a root when it started referencing `MathemaSharp.Core`).
 
 ## 4. Two streams of dependencies
 
