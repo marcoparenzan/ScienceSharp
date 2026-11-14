@@ -78,6 +78,22 @@ List<Shape> Icon(string name, bool dark)
             s.Add(PathShape("M43 39V53L56 46Z", fill: Accent));
             s.Add(PathShape(Poly((43, 77), (82, 77)) + Poly((43, 87), (68, 87)), stroke: White, sw: 4));
             break;
+        case "codesharp": // a shared language contract: code brackets converging on one node
+            s.Add(PathShape(Poly((48, 38), (30, 64), (48, 90)), stroke: White, sw: 5));
+            s.Add(PathShape(Poly((80, 38), (98, 64), (80, 90)), stroke: White, sw: 5));
+            s.Add(PathShape(Poly((52, 48), (64, 64), (52, 80)) + Poly((76, 48), (64, 64), (76, 80)), stroke: White, sw: 4.5));
+            s.Add(Dot(64, 64, 7.5, Accent));
+            break;
+        case "flowsharp": // a directed flow graph
+            s.Add(PathShape(Poly((34, 42), (62, 42), (62, 64), (91, 64)) + Poly((62, 64), (62, 88), (91, 88)), stroke: White, sw: 4.5));
+            s.Add(PathShape("M84 56L96 64L84 72", stroke: Accent, sw: 5));
+            s.Add(Dot(34, 42, 7, White)); s.Add(Dot(62, 42, 6, White)); s.Add(Dot(62, 64, 6, White)); s.Add(Dot(62, 88, 6, White)); s.Add(Dot(91, 88, 7, White));
+            break;
+        case "qbsharp": // a compact Q monogram for the BASIC interpreter
+            s.Add(PathShape(Ellipse(62, 61, 30, 30, 0), stroke: White, sw: 5));
+            s.Add(PathShape(Poly((65, 67), (94, 96)), stroke: Accent, sw: 6));
+            s.Add(Dot(62, 61, 5.5, White));
+            break;
         default: throw new ArgumentException(name);
     }
     return s;
@@ -87,7 +103,8 @@ List<Shape> Icon(string name, bool dark)
 var projects = new (string File, string Prefix)[]
 {
     ("sciencesharp", "Science"), ("mathemasharp", "Màthema"), ("ndsharp", "ND"), ("plotsharp", "Plot"),
-    ("matsharp", "Mat"), ("pysharp", "Py"), ("jupytersharp", "Jupyter"),
+    ("matsharp", "Mat"), ("pysharp", "Py"), ("jupytersharp", "Jupyter"), ("codesharp", "Code"),
+    ("flowsharp", "Flow"), ("qbsharp", "QB"),
 };
 
 using var typeface = SKTypeface.FromFile(fontFile) ?? throw new FileNotFoundException(fontFile);
@@ -192,6 +209,9 @@ var taglines = new Dictionary<string, string>
     ["matsharp"] = "A MATLAB/Octave interpreter in C#",
     ["pysharp"] = "A Python interpreter in C#",
     ["jupytersharp"] = "Jupyter notebooks for .NET 11",
+    ["codesharp"] = "One language contract for the ScienceSharp suite",
+    ["flowsharp"] = "Composable flows and automation for .NET 11",
+    ["qbsharp"] = "A modern BASIC interpreter for .NET 11",
 };
 Directory.CreateDirectory(Path.Combine(outDir, "social"));
 foreach (var (file, prefix) in projects)

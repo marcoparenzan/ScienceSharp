@@ -1,6 +1,6 @@
 # ScienceSharp — Logos
 
-One consistent set for the suite and its six projects. Everything is generated from one program, [Generate-Logos.cs](Generate-Logos.cs), so the set
+One consistent set for the suite and its projects. Everything is generated from one program, [Generate-Logos.cs](Generate-Logos.cs), so the set
 cannot drift: change a colour or a stroke there and every logo follows.
 
 ![All logos, on a light and a dark background](overview.png)
@@ -14,6 +14,9 @@ cannot drift: change a colour or a stroke there and every logo follows.
 | MatSharp | `matsharp` | a matrix in brackets | the MATLAB/Octave interpreter |
 | PySharp | `pysharp` | a `>_` prompt | the Python interpreter |
 | JupyterSharp | `jupytersharp` | notebook cells with a run triangle | notebooks |
+| CodeSharp | `codesharp` | code brackets converging on a node | the shared language contract |
+| FlowSharp | `flowsharp` | a directed graph | flow-based automation |
+| QBSharp | `qbsharp` | a `Q` monogram | the BASIC interpreter |
 
 ## Files
 
