@@ -85,3 +85,18 @@ consolidation plan R01–R16 is in [docs/consolidation/ROADMAP.md](docs/consolid
 
 P2 → P4 → P5 are the user-visible path to "the suite is complete"; P3 is the quality path and can run in parallel. P6 is
 needed before any public extension. P7 is a decision, not a task.
+
+## New projects (2026-11-14)
+
+- [x] **QBSharp**: imported from Screen9 as its own repository (git, `Directory.Build.props`, net11, MIT). Screen9 consumed as package 1.0.0; the Screen9 script bindings are in `QBSharp.Screen9Bindings`. 725 tests pass. Packages `QBSharp.Core`, `QBSharp.Cli`, `QBSharp.CodeSharp` at `0.7.0-net11-preview.2` in the local feed.
+- [x] **FlowSharp**: renamed from FlowerSharp (projects, namespaces, `FLOWSHARP_CONFIG`, `D:\Configurations\FlowSharp`). Own git repository. 421 tests pass.
+- [x] **CodeSharp**: common language contract (`ILanguage`, `ILanguageSession`, diagnostics, registry), `0.1.0-net11-preview.1`. Proven on QBSharp only.
+- [ ] CodeSharp adapters for MatSharp and PySharp; then **CSSharp** (Roslyn scripting), **FSSharp** (FSharp.Compiler.Service) and **PSSharp** / PowerShellSharp (PowerShell SDK), starting from the engines in `JupyterSharp.Kernels.CSharp/FSharp/PowerShell`. See `CodeSharp/ROADMAP.md`.
+- [ ] Add QBSharp, FlowSharp and CodeSharp to `Install-Suite.ps1`, the gate and `SUITE-STATE.md` (not done in this pass).
+
+## .NET 11 sweep (2026-11-14)
+
+- [x] Updated to 11.0.0: `Microsoft.Data.Sqlite` (PySharp.Sqlite3, now `2.5.1-net11-preview.2`), `System.Security.Cryptography.Pkcs` (PySharp.Pyodbc `2.5.1-net11-preview.3`, JupyterSharp.Kernels.PowerShell), `System.Security.Cryptography.Xml` (JupyterSharp.Kernels.PowerShell `0.3.1-net11-preview.7`), `Microsoft.AspNetCore.Mvc.Testing` (PySharp tests), `Microsoft.Extensions.Hosting` in MathemaSharp's central package list. QBSharp: all Microsoft.Extensions 11.0.0. All tests green (PySharp 1700, JupyterSharp 73, MathemaSharp 10 assemblies, QBSharp 725, FlowSharp 421).
+- Not changed on purpose: `Npgsql 10.0.3` (latest stable; no 11 release), `Screen9` (net10 package, outside this workspace, to be done with the Screen9 reorganisation), and the `src/imports/*` snapshots in PlotSharp and MathemaSharp (provenance copies with SHA manifest, not built).
+
+- [x] CodeSharp adapters for MatSharp and PySharp (MatSharp.CodeSharp, PySharp.CodeSharp, 0.1.0-net11-preview.1): contract unchanged; MatSharp 331 and PySharp 1709 tests pass. Next: CSSharp, FSSharp, PSSharp.

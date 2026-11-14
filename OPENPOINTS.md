@@ -95,3 +95,16 @@ PlotSharp now references MathemaSharp.Geometry from source. Source fingerprint a
 
 ### Geometry source delivery
 Contour and camera migrations verified by identical fingerprints and source suites. NDSharp.Plot now directly references Geometry. Packaging/prebuilt consumer loading/full ecosystem gate remain pending; no publication.
+
+## N — New projects (QBSharp, FlowSharp, CodeSharp)
+
+| # | Point | Status | Notes |
+| --- | --- | --- | --- |
+| N1 | Screen9 is still a net10 package (1.0.0) that QBSharp consumes. | open | To be ported when Screen9 is reorganised. QBSharp.QBasic still uses Screen9 types directly (devices, sprite codec). |
+| N2 | `D:\Configurations\FlowerSharp` was renamed to `D:\Configurations\FlowSharp` (the tests read the demo flow from there). | known | If another tool still points at the old path, update it. |
+| N3 | The old FlowerSharp build output was moved to `BuildArtifacts\trash\FlowerSharp-old-output`. FlowSharp history in `.ralfai`/`undo` still says FlowerSharp on purpose. | known | |
+| N4 | FlowSharp still references `QBSharp.Core 0.7.0-net11-preview.1`; QBSharp is at preview.2. | open | Core is unchanged between the two; update the reference when convenient. |
+| N5 | CodeSharp contract is checked against one implementation (QBSharp). | open | See `CodeSharp/OPENPOINTS.md`. |
+| N6 | Not in the gate, installer or `SUITE-STATE.md` yet. | open | |
+| N7 | Remaining net10 items: Screen9 (outside the workspace) and the `src/imports` snapshots (PlotSharp, MathemaSharp). Npgsql has no 11.x release. | known | See ROADMAP, .NET 11 sweep. |
+
