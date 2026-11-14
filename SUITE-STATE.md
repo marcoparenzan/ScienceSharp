@@ -80,3 +80,24 @@ The ScienceSharp row is the commit before the one that adds this file. MathemaSh
 # 3. from MathemaSharp:
 dotnet run --file ops/ValidateEcosystem.cs -- --no-images     # about 13 minutes
 ```
+
+## Update 2026-11-14: QBSharp, FlowSharp, CodeSharp, adapters, .NET 11 sweep
+
+Read from git and GitHub on 2026-11-14 (the table above is the 2026-10-30 state and is left as it was; several repos have moved on since, for example NDSharp, PlotSharp and MathemaSharp are now public). `dirty` was 0 for every repo before the two commits that add this section and the gate steps.
+
+| Repo | Branch | HEAD | Commits | GitHub |
+| --- | --- | --- | --- | --- |
+| JupyterSharp | `main` | `2b8c608` PowerShell kernel: System.Security.Cryptography.Pkcs/Xml 11.0.0, preview.7 | 40 | marcoparenzan/JupyterSharp (**public**) |
+| PySharp | `main` | `fe50147` Add PySharp.CodeSharp: CodeSharp language adapter with contract tests | 144 | marcoparenzan/PySharp (**public**) |
+| NDSharp | `main` | `4dfe9a2` Delegate 3D projection and painter order to Geometry | 26 | marcoparenzan/NDSharp (**public**) |
+| PlotSharp | `main` | `3152134` Tests: use the generic Navier-Stokes article API | 18 | marcoparenzan/PlotSharp (**public**) |
+| MatSharp | `main` | `f5c7b3d` Add MatSharp.CodeSharp: CodeSharp language adapter with contract tests | 30 | marcoparenzan/MatSharp (**private**) |
+| MathemaSharp | `main` | `1f8ad8d` Central package list: Microsoft.Extensions.Hosting 11.0.0 (+ gate steps, next commit) | 117 | marcoparenzan/MathemaSharp (**public**) |
+| ScienceSharp | `main` | `69a907d` Roadmap and open points (+ this section, next commit) | 45 | marcoparenzan/ScienceSharp (**private**) |
+| QBSharp | `main` | `8239b8b` Add QBSharp.CodeSharp: CodeSharp language adapter with contract tests | 3 | marcoparenzan/QBSharp (**private**) |
+| FlowSharp | `main` | `c9d50f8` FlowSharp: rename from FlowerSharp, .NET 11, QBSharp.Core net11 preview | 1 | marcoparenzan/FlowSharp (**private**) |
+| CodeSharp | `main` | `cf025ad` Document what the MatSharp, PySharp and QBSharp adapters showed about the contract | 2 | marcoparenzan/CodeSharp (**private**) |
+
+New packages in the local feed: `CodeSharp 0.1.0-net11-preview.1`; `QBSharp.Core`, `QBSharp.Cli` (tool `qbs`), `QBSharp.CodeSharp` at `0.7.0-net11-preview.2`; `MatSharp.CodeSharp` and `PySharp.CodeSharp` at `0.1.0-net11-preview.1`; `PySharp.Sqlite3 2.5.1-net11-preview.2`, `PySharp.Pyodbc 2.5.1-net11-preview.3`, `JupyterSharp.Kernels.PowerShell 0.3.1-net11-preview.7`. `Install-Suite.ps1` now includes the QBSharp, FlowSharp and CodeSharp prefixes and the `qbs` tool (dry run checked with `-WhatIf`; nothing installed).
+
+Verification: the ecosystem gate (`MathemaSharp/ops/ValidateEcosystem.cs`) has four new steps, `codesharp-test`, `qbsharp-test`, `flowsharp-test` and `matsharp-codesharp-adapter`. Each was run on its own with the gate's arguments and exited 0 (CodeSharp 10, QBSharp 725, FlowSharp 421 in four assemblies, MatSharp adapter 8). **The full gate was not re-run** after adding them; the last full run is still the one of 2026-10-30. The PySharp adapter is covered by the existing `pysharp-trx` step.

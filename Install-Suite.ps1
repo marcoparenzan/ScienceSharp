@@ -2,13 +2,13 @@
 <#
 .SYNOPSIS
     Downloads, installs and registers the whole Science suite (NDSharp, PlotSharp, MatSharp, MathemaSharp,
-    PySharp, JupyterSharp) from one place.
+    PySharp, JupyterSharp, QBSharp, FlowSharp, CodeSharp) from one place.
 
 .DESCRIPTION
     Three independent stages; pick them with switches (default: -Download only, nothing is installed).
 
       -Download   Copies/downloads the newest version of every suite package into -Destination as .nupkg files.
-      -Tools      Installs the suite's command-line tools as global dotnet tools (jupytersharp, pysharp, matsharp, ndsharp, plotsharp, mathema).
+      -Tools      Installs the suite's command-line tools as global dotnet tools (jupytersharp, pysharp, matsharp, ndsharp, plotsharp, mathema, qbs).
       -VsCode     Installs the suite's VS Code extensions (.vsix): JupyterSharp notebooks, PySharp, MatSharp and the ScienceSharp suite extension. Missing .vsix files are skipped with a warning.
 
     -Source is either a folder (a local NuGet feed, the default) or a NuGet v3 index URL such as
@@ -39,9 +39,9 @@ if (-not ($Download -or $Tools -or $VsCode)) { $Download = $true }
 
 # --- The suite manifest ---------------------------------------------------------------------------------------
 # A package belongs to the suite when its id matches one of these prefixes. JupyterNet.* (the old name) is not part of it.
-$suitePrefixes = 'NDSharp', 'PlotSharp', 'MatSharp', 'MathemaSharp', 'PySharp', 'JupyterSharp'
+$suitePrefixes = 'NDSharp', 'PlotSharp', 'MatSharp', 'MathemaSharp', 'PySharp', 'JupyterSharp', 'QBSharp', 'FlowSharp', 'CodeSharp'
 # Command-line tools: package id -> command.
-$suiteTools = [ordered]@{ 'JupyterSharp.Cli' = 'jupytersharp'; 'PySharp' = 'pysharp'; 'MatSharp' = 'matsharp'; 'NDSharp.Cli' = 'ndsharp'; 'PlotSharp.Cli' = 'plotsharp'; 'MathemaSharp.Cli' = 'mathema' }
+$suiteTools = [ordered]@{ 'JupyterSharp.Cli' = 'jupytersharp'; 'PySharp' = 'pysharp'; 'MatSharp' = 'matsharp'; 'NDSharp.Cli' = 'ndsharp'; 'PlotSharp.Cli' = 'plotsharp'; 'MathemaSharp.Cli' = 'mathema'; 'QBSharp.Cli' = 'qbs' }
 
 function Test-InSuite([string]$id) { foreach ($p in $suitePrefixes) { if ($id -eq $p -or $id.StartsWith("$p.", 'OrdinalIgnoreCase')) { return $true } }; $false }
 
