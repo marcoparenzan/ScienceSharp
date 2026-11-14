@@ -1,7 +1,7 @@
 # ScienceSharp for VS Code
 
-The Science suite in one place. It shows which suite tools and VS Code extensions are installed, which are out of date, installs or updates
-them, and runs the ecosystem gate. MIT.
+The Science suite in one place: MathemaSharp, NDSharp, PlotSharp, PySharp, MatSharp, JupyterSharp, QBSharp, CodeSharp and FlowSharp.
+It shows which suite tools and VS Code extensions are installed, which are out of date, installs or updates them, and runs the ecosystem gate. MIT.
 
 It is an extension pack: installing it also offers the JupyterSharp notebook, PySharp and MatSharp extensions.
 
@@ -14,11 +14,11 @@ An activity bar icon opens **Suite status**:
 | .NET SDK | `dotnet --version` | .NET 11 is required |
 | Local feed | the feed folder | number of packages |
 | Native libraries: libtorch, TorchSharp, OpenCV runtime | `Install-Natives.ps1 -Check` | the versions in that script |
-| Global tools: `jupytersharp`, `pysharp`, `matsharp`, `ndsharp`, `plotsharp`, `mathema` | `dotnet tool list --global` | newest package in the feed folder |
+| Global tools: `jupytersharp`, `pysharp`, `matsharp`, `ndsharp`, `plotsharp`, `mathema`, `qbs` | `dotnet tool list --global` | newest package in the feed folder |
 | VS Code extensions: JupyterSharp notebooks, PySharp, MatSharp, ScienceSharp | the extension host | newest `.vsix` built in each project's `vscode-extension` folder |
 
 A check mark means up to date, an arrow means an update is available (`installed → available`), a red cross means not installed. The status bar
-shows `ScienceSharp n/6 tools` and a warning sign when something is missing or old.
+shows `ScienceSharp n/7 tools` and a warning sign when something is missing or old.
 
 | Command | Does |
 | --- | --- |

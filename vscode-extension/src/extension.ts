@@ -12,7 +12,7 @@ const reportsFolder = () => config().get<string>("reportsFolder", "D:\\Dev\\Buil
 const powershell = () => config().get<string>("powershell", "pwsh") || "pwsh";
 const installerScript = () => path.join(scienceFolder(), "ScienceSharp", "Install-Suite.ps1");
 
-/** The six global tools: command, NuGet package id, project folder. */
+/** The seven global tools: command and NuGet package id. */
 const TOOLS = [
     { command: "jupytersharp", id: "JupyterSharp.Cli" },
     { command: "pysharp", id: "PySharp" },
@@ -20,6 +20,7 @@ const TOOLS = [
     { command: "ndsharp", id: "NDSharp.Cli" },
     { command: "plotsharp", id: "PlotSharp.Cli" },
     { command: "mathema", id: "MathemaSharp.Cli" },
+    { command: "qbs", id: "QBSharp.Cli" },
 ];
 
 /** The VS Code extensions of the suite and where their .vsix files are built. */
@@ -170,7 +171,7 @@ async function install(preview: boolean): Promise<void> {
     const picks = await vscode.window.showQuickPick(
         [
             { label: "Download packages", description: "-Download: copy the newest suite packages into ScienceSharp\\packages", flag: "-Download", picked: false },
-            { label: "Install / update global tools", description: "-Tools: jupytersharp, pysharp, matsharp, ndsharp, plotsharp, mathema", flag: "-Tools", picked: true },
+            { label: "Install / update global tools", description: "-Tools: jupytersharp, pysharp, matsharp, ndsharp, plotsharp, mathema, qbs", flag: "-Tools", picked: true },
             { label: "Install VS Code extensions", description: "-VsCode: JupyterSharp, PySharp, MatSharp, ScienceSharp from their .vsix files", flag: "-VsCode", picked: true },
         ],
         { canPickMany: true, title: preview ? "Preview: what would Install-Suite.ps1 do?" : "Install / update the suite", placeHolder: "Choose the stages to run" });

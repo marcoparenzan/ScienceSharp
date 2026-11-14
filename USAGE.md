@@ -40,8 +40,8 @@ cd D:\Dev\Science\ScienceSharp
 
 | Switch | Does |
 | --- | --- |
-| `-Download` | Copies the newest version of every suite package (36 today) into `-Destination` (default `ScienceSharp\packages`). |
-| `-Tools` | Installs or updates the six global tools: `jupytersharp`, `pysharp`, `matsharp`, `ndsharp`, `plotsharp`, `mathema`. |
+| `-Download` | Copies the newest version of every package from all nine suite project prefixes into `-Destination` (default `ScienceSharp\packages`). |
+| `-Tools` | Installs or updates the seven global tools: `jupytersharp`, `pysharp`, `matsharp`, `ndsharp`, `plotsharp`, `mathema`, `qbs`. |
 | `-VsCode` | Installs the suite's VS Code extensions from `.vsix` files. |
 | `-Source` | A folder feed (default) or a NuGet v3 index URL. |
 | `-WhatIf` | Shows what would be done and changes nothing. |
@@ -58,8 +58,10 @@ With no switch it only downloads. Nothing is installed globally unless `-Tools` 
 | `ndsharp` | `NDSharp.Cli` | Describe, show and convert CSV tables (JSON, CSV out) |
 | `plotsharp` | `PlotSharp.Cli` | Render a CSV to an SVG line or scatter chart |
 | `mathema` | `MathemaSharp.Cli` | Statistics, autocorrelation, differences and reference forecasts on a CSV column |
+| `qbs` | `QBSharp.Cli` | Run BASIC programs, use the REPL and open the console editor |
 
-The libraries behind the tools are also NuGet packages; reference them with `dotnet add package <Id> --source D:\Dev\NuGetLocalFeed --prerelease`.
+The libraries behind the tools are also NuGet packages. The downloaded suite set additionally includes CodeSharp's language contract,
+the CodeSharp adapters and FlowSharp packages. Reference one with `dotnet add package <Id> --source D:\Dev\NuGetLocalFeed --prerelease`.
 
 Check the installation:
 

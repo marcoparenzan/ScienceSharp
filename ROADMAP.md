@@ -3,12 +3,13 @@
 How to complete the suite. Tick boxes only when verified. Project-level plans are in each project's ROADMAP.md; the older
 consolidation plan R01–R16 is in [docs/consolidation/ROADMAP.md](docs/consolidation/ROADMAP.md) and is mapped to the phases below.
 
-## Where the suite stands (2026-10-30)
+## Where the suite stands (updated 2026-11-14)
 
 - All projects target .NET 11; the full gate passes (32 steps plus `skip-report`, all exit 0, report `20261030-125833`). It includes the NDSharp notebooks (step `ndsharp-notebooks`, all 14).
 - Every notebook in the gate runs in JupyterSharp (including PySharp and the NDSharp contour notebook). No gate step uses the
   old `jupyternet` tool.
-- Global tools exist for every project and are installed on this machine: `jupytersharp`, `pysharp`, `matsharp`, `ndsharp`, `plotsharp`, `mathema`.
+- Seven global tools are included by the installer: `jupytersharp`, `pysharp`, `matsharp`, `ndsharp`, `plotsharp`, `mathema`, `qbs`.
+- QBSharp, FlowSharp and CodeSharp are suite projects. Their individual gate steps pass; the complete gate has not been rerun since they were added.
 - Four VS Code extensions are built and installed (win32-x64 where platform-specific): JupyterSharp notebooks, PySharp, MatSharp and the ScienceSharp suite extension. None has been clicked through in VS Code; none is published.
 - MIT everywhere (done). Nothing is published. Nothing is committed in this pass.
 
@@ -48,8 +49,8 @@ consolidation plan R01–R16 is in [docs/consolidation/ROADMAP.md](docs/consolid
 
 ### P5 — The ScienceSharp suite extension
 
-- [x] Skeleton (0.1.0, installed): activity bar view "Suite status", status bar item `ScienceSharp n/6 tools`, command "Install / Update Suite..." (with a no-change preview).
-- [x] Status view: .NET SDK, local feed, six global tools and four extensions, each installed versus available.
+- [x] Skeleton (0.1.0, installed): activity bar view "Suite status", status bar item `ScienceSharp n/7 tools`, command "Install / Update Suite..." (with a no-change preview).
+- [x] Status view: .NET SDK, local feed, seven global tools and four extensions, each installed versus available.
 - [x] Run the ecosystem gate from VS Code and open the latest report (`summary.txt`).
 - [x] Extension pack: JupyterSharp, PySharp and MatSharp extensions.
 - [ ] Last gate result in the status view (today only the report file is opened, step results are not parsed).
@@ -91,8 +92,8 @@ needed before any public extension. P7 is a decision, not a task.
 - [x] **QBSharp**: imported from Screen9 as its own repository (git, `Directory.Build.props`, net11, MIT). Screen9 consumed as package 1.0.0; the Screen9 script bindings are in `QBSharp.Screen9Bindings`. 725 tests pass. Packages `QBSharp.Core`, `QBSharp.Cli`, `QBSharp.CodeSharp` at `0.7.0-net11-preview.2` in the local feed.
 - [x] **FlowSharp**: renamed from FlowerSharp (projects, namespaces, `FLOWSHARP_CONFIG`, `D:\Configurations\FlowSharp`). Own git repository. 421 tests pass.
 - [x] **CodeSharp**: common language contract (`ILanguage`, `ILanguageSession`, diagnostics, registry), `0.1.0-net11-preview.1`. Proven on QBSharp only.
-- [ ] CodeSharp adapters for MatSharp and PySharp; then **CSSharp** (Roslyn scripting), **FSSharp** (FSharp.Compiler.Service) and **PSSharp** / PowerShellSharp (PowerShell SDK), starting from the engines in `JupyterSharp.Kernels.CSharp/FSharp/PowerShell`. See `CodeSharp/ROADMAP.md`.
-- [ ] Add QBSharp, FlowSharp and CodeSharp to `Install-Suite.ps1`, the gate and `SUITE-STATE.md` (not done in this pass).
+- [x] CodeSharp adapters for QBSharp, MatSharp and PySharp. Next: **CSSharp** (Roslyn scripting), **FSSharp** (FSharp.Compiler.Service) and **PSSharp** / PowerShellSharp (PowerShell SDK), starting from the engines in `JupyterSharp.Kernels.CSharp/FSharp/PowerShell`. See `CodeSharp/ROADMAP.md`.
+- [x] Add QBSharp, FlowSharp and CodeSharp to `Install-Suite.ps1`, the gate and `SUITE-STATE.md`; their individual gate steps pass, but the full expanded gate still needs a rerun.
 
 ## .NET 11 sweep (2026-11-14)
 

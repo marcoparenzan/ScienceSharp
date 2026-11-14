@@ -14,7 +14,7 @@ open an issue on the repository. Anything that should not be here will be fixed 
 ## Decision
 
 **MIT, Copyright (c) 2026 Marco Parenzan, on every project** (MathemaSharp, NDSharp, PlotSharp, PySharp, MatSharp,
-JupyterSharp, ScienceSharp, NavierStokes). Every repo has a `LICENSE` file and the packages declare
+JupyterSharp, QBSharp, CodeSharp, FlowSharp, ScienceSharp, NavierStokes). Every repo has a `LICENSE` file and the packages declare
 `PackageLicenseExpression` MIT with the author.
 
 The code was written with generative AI only; no third-party contributors were reported.

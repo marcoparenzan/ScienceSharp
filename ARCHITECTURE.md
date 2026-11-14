@@ -24,19 +24,17 @@ Mat layout restrictions, wrapper identity and synchronization requirements.
 ## Layers
 
 ```text
-                     ┌───────────────────────────────────────────────┐
- Tools / editors     │ jupytersharp   pysharp   matsharp   VS Code    │
-                     └───────┬───────────┬─────────┬──────────┬──────┘
-                             │           │         │          │
- Hosts and languages   JupyterSharp   PySharp    MatSharp   extensions
- (engines)             (kernel host)  (Python)   (MATLAB)   (planned: PySharp, MatSharp, suite)
-                             │           │         │
- Array / data layer          └──────┬────┴────┬────┘
-                                 NDSharp (arrays, Frame, Image, Wavelets, Plot)
-                                    │                    │
- Shared charts                   PlotSharp ◄─────────────┘   (NDSharp.Plot and NavierStokes use it)
-                                    
- Numerics                        MathemaSharp (Core, LinearAlgebra, TimeSeries, Quantum, NDSharp bridge)
+ Tools / editors      jupytersharp   pysharp   matsharp   qbs   FlowSharp host   VS Code
+                            │           │          │       │          │
+ Hosts / languages     JupyterSharp   PySharp   MatSharp  QBSharp ◄── FlowSharp
+                            │           └──────────┼───────┘
+ Language contract         │                 CodeSharp
+                            │
+ Array / data layer        └────────────── NDSharp (arrays, Frame, Image, Wavelets, Plot)
+                                                  │
+ Shared charts                                PlotSharp
+                                                  │
+ Numerics              MathemaSharp (Core, LinearAlgebra, TimeSeries, Quantum, NDSharp bridge)
 ```
 
 ## Dependencies that exist today
@@ -48,6 +46,8 @@ Mat layout restrictions, wrapper identity and synchronization requirements.
 | MatSharp (Lib.NDSharp, Lib.Plot) | NDSharp, NDSharp.Plot | package references |
 | NDSharp.Mathema | NDSharp | bridge package |
 | PySharp.JupyterSharp.Kernel | PySharp libs, JupyterSharp.Kernels.Abstractions | the plugin lives in the PySharp repo |
+| QBSharp.CodeSharp, PySharp.CodeSharp, MatSharp.CodeSharp | CodeSharp and the corresponding interpreter | adapters expose each language through the common contract |
+| FlowSharp.Scripting.QBSharp | FlowSharp.Core, QBSharp.Core | package reference embeds BASIC scripts in flows |
 | NavierStokes (article) | PlotSharp | project reference |
 
 ## Conventions that hold across the suite
@@ -58,7 +58,7 @@ Mat layout restrictions, wrapper identity and synchronization requirements.
 - **Build output:** `D:\Dev\BuildArtifacts`, never inside the repos.
 - **No Python/MATLAB runtime:** PySharp and MatSharp are interpreters written from scratch. Native code only where unavoidable
   (SkiaSharp, OpenCV, libtorch).
-- **Tools:** every project ships a dotnet global tool with a CLI (`jupytersharp`, `pysharp`, `matsharp`, `ndsharp`, `plotsharp`, `mathema`) and its libraries as NuGet packages. The three newer tools (`ndsharp`, `plotsharp`, `mathema`) share a convention: `--version`, `--help`, `selftest`, and exit codes 0 ok, 1 unknown command, 2 usage or input error.
+- **Tools:** the suite ships seven dotnet global tools (`jupytersharp`, `pysharp`, `matsharp`, `ndsharp`, `plotsharp`, `mathema`, `qbs`) plus the FlowSharp host. CodeSharp is a library contract rather than an executable. The data-oriented tools (`ndsharp`, `plotsharp`, `mathema`) share a convention: `--version`, `--help`, `selftest`, and exit codes 0 ok, 1 unknown command, 2 usage or input error.
 - **Plugins:** kernel plugins implement `JupyterSharp.Kernels.Abstractions` and are loaded by assembly identity, so the plugin and
   the host must reference the same Abstractions version line.
 

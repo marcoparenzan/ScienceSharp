@@ -7,8 +7,8 @@
 
 # ScienceSharp
 
-**The Science suite:** a family of native .NET 11 libraries, interpreters and notebook tooling for scientific computing — no
-Python, MATLAB or Octave runtime required.
+**The Science suite:** a family of native .NET 11 libraries, interpreters, language contracts, flow automation and notebook tooling
+for scientific computing — no Python, MATLAB or Octave runtime required.
 
 | Project | What it is | Form |
 | --- | --- | --- |
@@ -18,6 +18,9 @@ Python, MATLAB or Octave runtime required.
 | [PySharp](../PySharp) | Python 3 interpreter written in C# | `pysharp` global tool + libraries |
 | [MatSharp](../MatSharp) | MATLAB/Octave interpreter written in C# | `matsharp` global tool + libraries |
 | [JupyterSharp](../JupyterSharp) | Notebook kernel host and runner (C#, F#, PowerShell, Power Fx, PySharp) | `jupytersharp` global tool + VS Code extension |
+| [QBSharp](../QBSharp) | Embeddable modern BASIC interpreter and console editor | `qbs` global tool + libraries |
+| [CodeSharp](../CodeSharp) | Common contract for language engines and sessions | NuGet library + adapters in QBSharp, PySharp and MatSharp |
+| [FlowSharp](../FlowSharp) | Headless YAML flow engine with pluggable connectors and QBSharp scripting | libraries + host application |
 | ScienceSharp (this folder) | The suite: installer, shared roadmap, open points, licensing, VS Code suite extension | scripts, docs, VS Code extension `marcoparenzan.sciencesharp` |
 
 Status: **preview, nothing published.** Packages are in the local feed `D:\Dev\NuGetLocalFeed`; the version scheme is
