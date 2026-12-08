@@ -104,6 +104,6 @@ Verification: the ecosystem gate (`MathemaSharp/ops/ValidateEcosystem.cs`) has f
 
 ## Update 2026-12-08: QBSharp moved into Screen9
 
-QBSharp is no longer developed in `D:/Dev/Science/QBSharp`; it lives in `D:/Dev/2026/MarcoSoft/Screen9` (`src/QBSharp.*`, branch `qbsharp-back-net11`, not pushed
-when this was written), on .NET 11, with a `Math` library on `MathemaSharp.Core`. The gate step `qbsharp-test` points there (not run since the move).
+QBSharp is no longer developed in `D:/Dev/Science/QBSharp`; it lives in `D:/Dev/2026/MarcoSoft/Screen9` (`src/QBSharp.*`, merged into `main`), on
+.NET 11, with a `Math` library on `MathemaSharp.Core`. The gate step `qbsharp-test` points there (not run since the move).
 The QBSharp rows above describe the old repository. Tests in Screen9: QBSharp 738 passed, 4 failed (the same four failed before the move).
