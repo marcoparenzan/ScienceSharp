@@ -101,3 +101,9 @@ Read from git and GitHub on 2026-11-14 (the table above is the 2026-10-30 state 
 New packages in the local feed: `CodeSharp 0.1.0-net11-preview.1`; `QBSharp.Core`, `QBSharp.Cli` (tool `qbs`), `QBSharp.CodeSharp` at `0.7.0-net11-preview.2`; `MatSharp.CodeSharp` and `PySharp.CodeSharp` at `0.1.0-net11-preview.1`; `PySharp.Sqlite3 2.5.1-net11-preview.2`, `PySharp.Pyodbc 2.5.1-net11-preview.3`, `JupyterSharp.Kernels.PowerShell 0.3.1-net11-preview.7`. `Install-Suite.ps1` now includes the QBSharp, FlowSharp and CodeSharp prefixes and the `qbs` tool (dry run checked with `-WhatIf`; nothing installed).
 
 Verification: the ecosystem gate (`MathemaSharp/ops/ValidateEcosystem.cs`) has four new steps, `codesharp-test`, `qbsharp-test`, `flowsharp-test` and `matsharp-codesharp-adapter`. Each was run on its own with the gate's arguments and exited 0 (CodeSharp 10, QBSharp 725, FlowSharp 421 in four assemblies, MatSharp adapter 8). **The full gate was not re-run** after adding them; the last full run is still the one of 2026-10-30. The PySharp adapter is covered by the existing `pysharp-trx` step.
+
+## Update 2026-12-08: QBSharp moved into Screen9
+
+QBSharp is no longer developed in `D:/Dev/Science/QBSharp`; it lives in `D:/Dev/2026/MarcoSoft/Screen9` (`src/QBSharp.*`, branch `qbsharp-back-net11`, not pushed
+when this was written), on .NET 11, with a `Math` library on `MathemaSharp.Core`. The gate step `qbsharp-test` points there (not run since the move).
+The QBSharp rows above describe the old repository. Tests in Screen9: QBSharp 738 passed, 4 failed (the same four failed before the move).
