@@ -107,3 +107,5 @@ Verification: the ecosystem gate (`MathemaSharp/ops/ValidateEcosystem.cs`) has f
 QBSharp is no longer developed in `D:/Dev/Science/QBSharp`; it lives in `D:/Dev/2026/MarcoSoft/Screen9` (`src/QBSharp.*`, merged into `main`), on
 .NET 11, with a `Math` library on `MathemaSharp.Core`. The gate step `qbsharp-test` points there (not run since the move).
 The QBSharp rows above describe the old repository. Tests in Screen9: QBSharp 738 passed, 4 failed (the same four failed before the move).
+
+**2026-12-09:** the standalone QBSharp repository was deleted (GitHub `marcoparenzan/QBSharp` and, once VS Code releases it, `D:/Dev/Science/QBSharp`). QBSharp lives only in Screen9. A bundle with its full history (5 commits) is in `D:/Dev/BuildArtifacts/trash/QBSharp-repo-20261209`. The `QBSharp.*` package ids and the `qbs` tool are unchanged.
