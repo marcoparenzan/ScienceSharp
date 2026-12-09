@@ -18,7 +18,7 @@ for scientific computing — no Python, MATLAB or Octave runtime required.
 | [PySharp](../PySharp) | Python 3 interpreter written in C# | `pysharp` global tool + libraries |
 | [MatSharp](../MatSharp) | MATLAB/Octave interpreter written in C# | `matsharp` global tool + libraries |
 | [JupyterSharp](../JupyterSharp) | Notebook kernel host and runner (C#, F#, PowerShell, Power Fx, PySharp) | `jupytersharp` global tool + VS Code extension |
-| [QBSharp](../../2026/MarcoSoft/Screen9) (inside the Screen9 repository, `src/QBSharp.*`) | Embeddable modern BASIC interpreter and console editor | `qbs` global tool + libraries |
+| [Screen9](../../2026/MarcoSoft/Screen9) | Cell and pixel canvas engine, with the QBSharp modern BASIC interpreter and console editor (part of Screen9, `src/QBSharp.*`) | `qbs` global tool + libraries, web site |
 | [CodeSharp](../CodeSharp) | Common contract for language engines and sessions | NuGet library + adapters in QBSharp, PySharp and MatSharp |
 | [FlowSharp](../FlowSharp) | Headless YAML flow engine with pluggable connectors and QBSharp scripting | libraries + host application |
 | ScienceSharp (this folder) | The suite: installer, shared roadmap, open points, licensing, VS Code suite extension | scripts, docs, VS Code extension `marcoparenzan.sciencesharp` |
