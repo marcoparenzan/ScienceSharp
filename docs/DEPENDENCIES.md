@@ -35,6 +35,8 @@ flowchart TD
 
 There is no cycle between repositories.
 
+Added 2026-12-12: `MathemaSharp.Learning` references `MathemaSharp.Kernels` and `MathemaSharp.LinearAlgebra`; `MathemaSharp.Neural` references `MathemaSharp.Kernels`. No other repository references them yet; they are not in the diagrams below.
+
 ## 2. Between projects
 
 ```mermaid
