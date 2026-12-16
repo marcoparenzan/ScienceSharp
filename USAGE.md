@@ -11,6 +11,20 @@
 - The packages come from the local NuGet feed `D:\Dev\NuGetLocalFeed` (a source in the machine's NuGet.Config). Nothing is on
   nuget.org yet.
 
+### Notebook kernels (PySharp, MatSharp, NDSharp)
+
+`jupytersharp` ships the C#, F#, PowerShell and Power Fx kernels. The other three are NuGet packages, installed with:
+
+```powershell
+./Install-Kernels.ps1 -Register          # all three, into %LOCALAPPDATA%\Programs\JupyterSharp\kernels
+jupytersharp kernels                     # in a new terminal
+```
+
+`-Kernels pysharp` installs one only; `-Source` takes another folder or a NuGet v3 index; `-ExternalNatives` leaves libtorch and OpenCV out
+(see `Install-Natives.ps1`). Without `-Register` the script prints the folders to put in `JUPYTERSHARP_KERNEL_PATHS`. The plugins load into one
+process, so run the script again for all of them after a package update: it gives every folder the same version of each shared package.
+Checked on Windows only; the PySharp folder is about 1.3 GB with the natives.
+
 ### Common-core development branch
 
 The common-core APIs are source-only. Use the sibling source checkouts; exact final
