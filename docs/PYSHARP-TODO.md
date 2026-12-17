@@ -71,3 +71,9 @@ Not tried: .NET objects given by the host, pickled data, the add-on modules othe
 files in the host's search folders, very deep recursion, memory use.
 
 **To do:** a review by someone who tries to break the limits, covering at least the points not tried.
+
+## Found after the review (2026-12-17)
+
+The ecosystem gate, which runs the tests in Release, ended with a stack overflow: `except RecursionError` did not catch
+the error of the new stack guard, and recursive `try` blocks could end the process. Fixed in PySharp.Interpreter
+2.6.1-net11-preview.9 (tool 2.5.1-net11-preview.15), with tests. This is one more reason for the review above.

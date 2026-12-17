@@ -80,7 +80,7 @@ Decided: MIT, Copyright (c) 2026 Marco Parenzan, on every project. See [LICENSIN
 | X8 | The global tool `jupytersharp.cli` was updated from `preview.4` to `0.3.1-net11-preview.5` from the local feed (2026-10-30) and ran a notebook successfully. The installed extension 0.2.3 still bundles host `preview.4`. | closed |
 | X7 | Native libraries for PySharp: built (see S1). Verified on Windows with a clean NuGet cache: the script installs, the stripped plugin runs `import torch` and `import cv2`; with an empty cache both cells show the explanation. **Not verified: Linux and macOS** (libtorch packages for those platforms are named in the script but never downloaded or run). | partly done |
 | X9 | Limits for hosted scripts (access to the computer, time for each call): done in MatSharp and PySharp. Request and state in [docs/SCRIPT-LIMITS.md](docs/SCRIPT-LIMITS.md). | done 2026-12-17 |
-| X10 | PySharp after the script limits: a .NET null in `contextvars.Token.MISSING` reaches the host as `NullReferenceException`; contract for internal errors; second review of the limits. See [docs/PYSHARP-TODO.md](docs/PYSHARP-TODO.md). | open (2026-12-17) |
+| X10 | PySharp after the script limits: a .NET null in `contextvars.Token.MISSING` reaches the host as `NullReferenceException`; contract for internal errors; second review of the limits. See [docs/PYSHARP-TODO.md](docs/PYSHARP-TODO.md). | done (2026-12-17): the three items; deep-exception crash fixed afterwards. An independent review of the limits is still not done. |
 
 ## C — Clean-up
 
