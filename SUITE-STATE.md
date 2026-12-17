@@ -109,3 +109,11 @@ QBSharp is no longer developed in `D:/Dev/Science/QBSharp`; it lives in `D:/Dev/
 The QBSharp rows above describe the old repository. Tests in Screen9: QBSharp 738 passed, 4 failed (the same four failed before the move).
 
 **2026-12-09:** QBSharp is part of Screen9, not a project of its own: the standalone QBSharp repository was deleted (GitHub `marcoparenzan/QBSharp` and, once VS Code releases it, `D:/Dev/Science/QBSharp`). QBSharp lives only in Screen9. A bundle with its full history (5 commits) is in `D:/Dev/BuildArtifacts/trash/QBSharp-repo-20261209`. The `QBSharp.*` package ids and the `qbs` tool are unchanged.
+
+## Update 2026-12-17: publication, generic FFT, notebook kernels
+
+- Packages are on `https://nuget.marcoparenzan.com/v3/index.json` since 2026-12-13; "nothing is on nuget.org" above still holds.
+- `MathemaSharp.Arrays 0.1.0-net11-preview.2` (generic FFT) and `NDSharp 2.8.1-net11-preview.5` (NumPy 2 dtypes).
+- JupyterSharp `0.3.1-net11-preview.6` (PowerShell kernel `preview.8`) and the three kernel plugins packed; `Install-Kernels.ps1`.
+- FlowSharp moved to the latest adapters; `QBSharp.Core` and `QBSharp.CodeSharp 0.7.0-net11-preview.3` packed from Screen9 (742 QBSharp tests pass).
+- Leftovers moved to `D:\Dev\BuildArtifacts\trash\science-cleanup-20261217-004154`: the old `Science\QBSharp` folder and the one-off scripts in `Science\ops`.

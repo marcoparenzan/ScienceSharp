@@ -8,8 +8,8 @@
 - **VS Code** with the `code` command on PATH, for the extensions.
 - **Windows x64** is the only tested platform. Linux x64 (Ubuntu, Omarchy: any glibc x86_64 distro) and macOS arm64 are
   built but untested; there is no Intel Mac or 32-bit build.
-- The packages come from the local NuGet feed `D:\Dev\NuGetLocalFeed` (a source in the machine's NuGet.Config). Nothing is on
-  nuget.org yet.
+- On the author's machine the packages come from the local NuGet feed `D:\Dev\NuGetLocalFeed` (a source in NuGet.Config). Elsewhere use
+  `https://nuget.marcoparenzan.com/v3/index.json`. Nothing is on nuget.org.
 
 ### Notebook kernels (PySharp, MatSharp, NDSharp)
 

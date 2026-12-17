@@ -23,7 +23,7 @@ for scientific computing — no Python, MATLAB or Octave runtime required.
 | [FlowSharp](../FlowSharp) | Headless YAML flow engine with pluggable connectors and QBSharp scripting | libraries + host application |
 | ScienceSharp (this folder) | The suite: installer, shared roadmap, open points, licensing, VS Code suite extension | scripts, docs, VS Code extension `marcoparenzan.sciencesharp` |
 
-Status: **preview, nothing published.** Packages are in the local feed `D:\Dev\NuGetLocalFeed`; the version scheme is
+Status: **preview.** Packages are published on the author's feed `https://nuget.marcoparenzan.com/v3/index.json` (not on nuget.org) and in the local feed `D:\Dev\NuGetLocalFeed`; the version scheme is
 `x.y.z-net11-preview.n`. The suite targets **.NET 11** only (decision D-F1).
 
 ## Documentation

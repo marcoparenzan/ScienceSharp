@@ -3,15 +3,14 @@
 How to complete the suite. Tick boxes only when verified. Project-level plans are in each project's ROADMAP.md; the older
 consolidation plan R01–R16 is in [docs/consolidation/ROADMAP.md](docs/consolidation/ROADMAP.md) and is mapped to the phases below.
 
-## Where the suite stands (updated 2026-11-14)
+## Where the suite stands (updated 2026-12-17)
 
-- All projects target .NET 11; the full gate passes (32 steps plus `skip-report`, all exit 0, report `20261030-125833`). It includes the NDSharp notebooks (step `ndsharp-notebooks`, all 14).
-- Every notebook in the gate runs in JupyterSharp (including PySharp and the NDSharp contour notebook). No gate step uses the
-  old `jupyternet` tool.
-- Seven global tools are included by the installer: `jupytersharp`, `pysharp`, `matsharp`, `ndsharp`, `plotsharp`, `mathema`, `qbs`.
-- QBSharp, FlowSharp and CodeSharp are suite projects. Their individual gate steps pass; the complete gate has not been rerun since they were added.
-- Four VS Code extensions are built and installed (win32-x64 where platform-specific): JupyterSharp notebooks, PySharp, MatSharp and the ScienceSharp suite extension. None has been clicked through in VS Code; none is published.
-- MIT everywhere (done). Nothing is published. Nothing is committed in this pass.
+- All projects target .NET 11 only. MIT on every project. The full ecosystem gate passes on 2026-12-17 (report `20261216-235837`).
+- **Published on the author's own NuGet feed**, `https://nuget.marcoparenzan.com/v3/index.json` (first on 2026-12-13). Nothing is on nuget.org or the VS Code Marketplace.
+- The suite repositories are on GitHub. CodeSharp is private; the others, FlowSharp included, are public.
+- QBSharp is part of [Screen9](../../2026/MarcoSoft/Screen9) (`src/QBSharp.*`), not a project of its own. FlowSharp and CodeSharp are suite projects.
+- Every notebook runs in JupyterSharp. The PySharp, MatSharp and NDSharp kernels install from a feed with `Install-Kernels.ps1`.
+- Four VS Code extensions are built (win32-x64 where platform-specific). None has been clicked through in VS Code.
 
 ## Phases
 
@@ -30,7 +29,8 @@ consolidation plan R01–R16 is in [docs/consolidation/ROADMAP.md](docs/consolid
 ### P2 — Make every project installable the same way
 
 - [x] CLI for the library projects: `ndsharp`, `plotsharp`, `mathema` (OPENPOINTS G1, done; extensions are G9).
-- [ ] Pack every suite package at a consistent version and put the PySharp kernel plugin and the MatSharp kernel in the feed.
+- [x] The PySharp, MatSharp and NDSharp kernel plugins are packages and install with `Install-Kernels.ps1` (2026-12-17).
+- [ ] Pack every suite package at a consistent version (the installer unifies the versions inside the plugin folders).
 - [ ] `Install-Suite.ps1` verifies the installation afterwards (each tool answers `--version`, each extension is listed).
 - [ ] A clean-machine test: new user profile, only the SDK installed, run the installer, run the sample of each project. (R12)
 
@@ -78,9 +78,10 @@ consolidation plan R01–R16 is in [docs/consolidation/ROADMAP.md](docs/consolid
 
 ### P7 — Release (only on explicit request)
 
-- [ ] Decide publication (D-F3): nuget.org and the VS Code Marketplace, or private feeds only.
+- [x] Publication (D-F3): the author's own feed (2026-12-13).
+- [ ] Decide on nuget.org and the VS Code Marketplace.
 - [ ] Version policy and breaking-change policy (R16); CI.
-- [ ] Complete the licensing items in OPENPOINTS L1–L5 before the first public package.
+- [ ] Complete the licensing items in OPENPOINTS L1–L6: still open although the packages are on the public feed.
 
 ## Order of work
 
@@ -89,7 +90,7 @@ needed before any public extension. P7 is a decision, not a task.
 
 ## New projects (2026-11-14)
 
-- [x] **QBSharp**: imported from Screen9 as its own repository (git, `Directory.Build.props`, net11, MIT). Screen9 consumed as package 1.0.0; the Screen9 script bindings are in `QBSharp.Screen9Bindings`. 725 tests pass. Packages `QBSharp.Core`, `QBSharp.Cli`, `QBSharp.CodeSharp` at `0.7.0-net11-preview.2` in the local feed.
+- [x] **QBSharp** (history: moved back into Screen9 on 2026-12-09, repository deleted): imported from Screen9 as its own repository (git, `Directory.Build.props`, net11, MIT). Screen9 consumed as package 1.0.0; the Screen9 script bindings are in `QBSharp.Screen9Bindings`. 725 tests pass. Packages `QBSharp.Core`, `QBSharp.Cli`, `QBSharp.CodeSharp` at `0.7.0-net11-preview.2` in the local feed.
 - [x] **FlowSharp**: renamed from FlowerSharp (projects, namespaces, `FLOWSHARP_CONFIG`, `D:\Configurations\FlowSharp`). Own git repository. 421 tests pass.
 - [x] **CodeSharp**: common language contract (`ILanguage`, `ILanguageSession`, diagnostics, registry), `0.1.0-net11-preview.1`. Proven on QBSharp only.
 - [x] CodeSharp adapters for QBSharp, MatSharp and PySharp. Next: **CSSharp** (Roslyn scripting), **FSSharp** (FSharp.Compiler.Service) and **PSSharp** / PowerShellSharp (PowerShell SDK), starting from the engines in `JupyterSharp.Kernels.CSharp/FSharp/PowerShell`. See `CodeSharp/ROADMAP.md`.
