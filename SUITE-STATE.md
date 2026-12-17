@@ -119,4 +119,4 @@ The QBSharp rows above describe the old repository. Tests in Screen9: QBSharp 73
 - Leftovers moved to `D:\Dev\BuildArtifacts\trash\science-cleanup-20261217-004154`: the old `Science\QBSharp` folder and the one-off scripts in `Science\ops`.
 - L10: the five tool packages with third-party binaries carry `THIRD-PARTY-NOTICES.md` (`notices/ThirdPartyNotices.targets`).
 - Superseded suite versions were removed from both feeds (moved to `D:\Dev\BuildArtifacts\trash\old-packages-20261217`). The libraries that depended on them got a new preview number, so the newest versions depend only on newest versions. `MathemaSharp.NDSharp` (renamed to `NDSharp.Mathema`) left the local feed. One old version stays: `QBSharp.Core 0.7.0-alpha.4.1`, a dependency of `CyberQuest.Engine`.
-- Script limits (`AllowHostAccess`, `CallTimeLimit`): in MatSharp and published; PySharp to be decided. See `docs/SCRIPT-LIMITS.md`.
+- Script limits (`AllowHostAccess`, `CallTimeLimit`): in MatSharp and published; PySharp too (a list of allowed modules). See `docs/SCRIPT-LIMITS.md`.

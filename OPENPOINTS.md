@@ -79,7 +79,7 @@ Decided: MIT, Copyright (c) 2026 Marco Parenzan, on every project. See [LICENSIN
 | X6 | JupyterSharp `preview.4` adds `#r "nuget:"` and top-level `using var`. Tool `preview.4` and extension `0.2.1` are installed on this machine (2026-10-30). | closed |
 | X8 | The global tool `jupytersharp.cli` was updated from `preview.4` to `0.3.1-net11-preview.5` from the local feed (2026-10-30) and ran a notebook successfully. The installed extension 0.2.3 still bundles host `preview.4`. | closed |
 | X7 | Native libraries for PySharp: built (see S1). Verified on Windows with a clean NuGet cache: the script installs, the stripped plugin runs `import torch` and `import cv2`; with an empty cache both cells show the explanation. **Not verified: Linux and macOS** (libtorch packages for those platforms are named in the script but never downloaded or run). | partly done |
-| X9 | Limits for hosted scripts (access to the computer, time for each call): done in MatSharp and published, not in PySharp. Request and state in [docs/SCRIPT-LIMITS.md](docs/SCRIPT-LIMITS.md). | open (2026-12-17) |
+| X9 | Limits for hosted scripts (access to the computer, time for each call): done in MatSharp and PySharp. Request and state in [docs/SCRIPT-LIMITS.md](docs/SCRIPT-LIMITS.md). | done 2026-12-17 |
 
 ## C — Clean-up
 

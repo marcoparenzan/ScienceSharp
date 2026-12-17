@@ -13,7 +13,7 @@ the interpreters, so that every host gets it the same way.
 | Project | Runs scripts of others | State |
 | --- | --- | --- |
 | MatSharp | yes | done in the working copy, see below |
-| PySharp | yes | nothing done; the larger job |
+| PySharp | yes | done |
 | CodeSharp (C# scripts) | yes | cannot be restricted inside the process; say so in its documents |
 | FlowSharp | runs script steps | takes what the engines offer; to be checked |
 | MathemaSharp, NDSharp, PlotSharp | no: libraries called by scripts | functions they register for a script must obey the host's setting |
@@ -43,12 +43,17 @@ Known: a `for` over more steps than a 32 bit integer holds runs no iteration, wi
 
 `IndustrialSimExperiments` uses preview.11 in its working copy (not committed).
 
+## What PySharp has
+
+Done on 2026-12-17: `PySharp.Interpreter` `2.6.1-net11-preview.7` and the packages built on it. The model is a list of
+allowed modules (`Interp.AllowedModules`), not a list of refused functions. How to use it: PySharp `USAGE.md`; tests:
+`src/PySharp.Tests/ExecutionLimitsTests.cs`. Without host access: only listed modules and `.py` files of the host
+folders, no `open`, no file or database functions in the add-on modules, no `__subclasses__`, no .NET reflection types.
+Tested, not reviewed by a second person.
+
 ## To do
 
-1. PySharp: nothing done. It has `os`, `open`, `subprocess`, `socket`, `http`, `urllib`, `ssl`, `ctypes`, `clr`,
-   `shutil`, `tempfile`, `importlib` and packages with native code. A list of refused functions is easy to get around;
-   proposed: the host lists the modules it allows, `open` is refused, and imports from disk are off unless the host
-   allows the folder. To be decided.
+Nothing from this request. Possible later: a second review of the PySharp limits by someone who tries to break them.
 
 ## What no setting here gives
 
