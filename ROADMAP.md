@@ -81,7 +81,8 @@ consolidation plan R01–R16 is in [docs/consolidation/ROADMAP.md](docs/consolid
 - [x] Publication (D-F3): the author's own feed (2026-12-13).
 - [ ] Decide on nuget.org and the VS Code Marketplace.
 - [ ] Version policy and breaking-change policy (R16); CI.
-- [ ] Complete the licensing items in OPENPOINTS L1–L6: still open although the packages are on the public feed.
+- [x] Licensing items L1–L6 and L8 (2026-12-17).
+- [ ] L10: notices in the tool packages.
 
 ## Order of work
 

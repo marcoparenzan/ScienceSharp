@@ -37,19 +37,20 @@ file holds the cross-cutting ones and links to the rest. Status: **open**, **dec
 
 ## L — Licensing
 
-Decided: MIT, Copyright (c) 2026 Marco Parenzan, on every project. See [LICENSING.md](LICENSING.md). The packages are on the author's public feed since 2026-12-13 while L1–L6 are still open.
+Decided: MIT, Copyright (c) 2026 Marco Parenzan, on every project. See [LICENSING.md](LICENSING.md).
 
 | # | Point | Status |
 | --- | --- | --- |
-| L1 | Upstream licence of the `cividis` and `twilight` colormaps is not verified. | open |
-| L2 | The Apache-2.0 full text (ColorBrewer, turbo) is referenced by URL, not embedded. | open |
-| L3 | `src/imports/*` snapshots in PlotSharp and MathemaSharp: origin not audited. | open |
-| L4 | OpenCvSharp4 (Apache-2.0) notices are missing in NDSharp.Image. | open |
+| L1 | Licence of `cividis` (Battelle, BSD-style) and `twilight` (via matplotlib) in the notice of `NDSharp.Plot`. | closed 2026-12-17 |
+| L2 | Apache-2.0 full text in the notice. | closed 2026-12-17 |
+| L3 | `src/imports/*` snapshots removed from PlotSharp and MathemaSharp. | closed 2026-12-17 |
+| L4 | Notices in `NDSharp.Image` and `PySharp.Cv2`. | closed 2026-12-17 |
 | L5 | Old statements that distribution is "blocked for rights" in PlotSharp ARCHITECTURE.md and ROADMAP.md (licences paragraph, P02, B01, distribution row) were rewritten on 2026-10-30 to match the MIT decision of 2026-10-29: the code is the author's own; only the font notices and the audit of the `src/imports` snapshots (L3) remain. | closed |
-| L6 | libtorch, TorchSharp, SkiaSharp, Roslyn, FSharp.Compiler.Service, PowerShell SDK, Power Fx notices for bundled extensions are not collected in one `THIRD-PARTY-NOTICES.md` for the `.vsix`. | open |
+| L6 | `THIRD-PARTY-NOTICES.md` generated into the JupyterSharp `.vsix`; the other three extensions hold only own code. | closed 2026-12-17 |
 | L7 | AI-generated code: copyright status is uncertain; practical risk is provenance. Attribution of matplotlib-derived parts stays. This is not legal advice. | accepted risk |
-| L8 | **Third-party reference images in MathemaSharp** were removed from the repository and its history on 2026-10-30 (40 files: one credited to Greg Coquillo, the rest of unknown provenance, with their row crops). The text that was written around them stays: `refs/timeseries/**/README.md`, `ATLANTE.md`, `PERSONAGGI.md` and `LINEAR-ALGEBRA.md` describe and transcribe those infographics, so they may be derivative of them. Review those documents before MathemaSharp is made public. | open |
-| L9 | A licensing statement of intent was added to every README and to LICENSING.md (development exercise, non-commercial, reviewed with GenAI, owners welcome to object). It is not legal advice and does not close L1 to L8. | known |
+| L8 | Texts that followed or quoted third-party infographics rewritten; the story character taken from them replaced. The old versions remain in the public git history. | closed 2026-12-17 |
+| L9 | Statement of intent in the READMEs and LICENSING.md, shortened and with a working link. | known |
+| L10 | The global tool packages (`JupyterSharp.Cli`, `JupyterSharp.Host`, `PySharp`, `MatSharp` and the other CLIs) contain third-party binaries and no notice file. Found on 2026-12-17. | open |
 
 ## V — Verification not done
 

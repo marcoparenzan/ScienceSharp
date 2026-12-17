@@ -5,11 +5,10 @@ English resolution in section 7).
 
 ## Statement of intent
 
-This is a development exercise, not a commercial effort and not a way to take anything from anyone. The aim is to show that .NET and C# can do the same kind of
-scientific work as Python, in the hope that someone will try it. The licensing of the code and of the third-party material it adapts or credits was reviewed with
-the help of generative AI, with the aim of the greatest respect for the rights of the owners. That review is **not legal advice**, and it is not finished: the open
-items are listed in OPENPOINTS.md (L1 to L7) and below. The author is available to discuss any licensing question; if you own material used in these projects,
-open an issue on the repository. Anything that should not be here will be fixed or removed.
+This is a personal, non-commercial development exercise: it explores how far .NET and C# can go in the scientific work usually done in
+Python. The code is MIT-licensed and was written with generative AI. Third-party material keeps its own licence: the list, and the points
+still open, are here and in [OPENPOINTS.md](OPENPOINTS.md). This is not legal advice. If something here is yours and should not be, please open an
+issue: it will be fixed or removed.
 
 ## Decision
 
@@ -24,29 +23,29 @@ The code was written with generative AI only; no third-party contributors were r
 | Component | Licence | Where | State |
 | --- | --- | --- | --- |
 | matplotlib-derived behaviour and colormaps | matplotlib License (PSF-style): keep copyright, licence text and a summary of changes | NDSharp.Plot | Done: full text and summary in `NDSharp/src/NDSharp.Plot/THIRD-PARTY-NOTICES.md`, packed in the package |
-| ColorBrewer maps | Apache-style | NDSharp.Plot | Text in the notice; Apache-2.0 full text by URL (L2) |
+| ColorBrewer maps | Apache-style | NDSharp.Plot | Done: Apache-2.0 full text in the notice |
 | `gist_gray` and related maps (Yorick/Gist) | BSD-style, entire notice required | NDSharp.Plot | Done in the notice |
 | Wistia | MIT | NDSharp.Plot | Done |
 | viridis, plasma, magma, inferno | CC0 (BIDS) | NDSharp.Plot | Done |
-| turbo | Apache-2.0 (Google LLC) | NDSharp.Plot | Done, URL only (L2) |
-| cividis, twilight | not verified | NDSharp.Plot | **Open (L1)** |
+| turbo | Apache-2.0 (Google LLC) | NDSharp.Plot | Done |
+| cividis | BSD-style (Battelle Memorial Institute) | NDSharp.Plot | Done: text in the notice |
+| twilight | as distributed by matplotlib (its own repository has no licence file) | NDSharp.Plot | Done: attributed in the notice |
 | DejaVu fonts | DejaVu licence | NDSharp.Plot | Packed as `LICENSE_DEJAVU` |
 | SkiaSharp | MIT | NDSharp.Plot | Dependency |
-| OpenCvSharp4 / OpenCV | Apache-2.0 | NDSharp.Image, PySharp.Cv2 | Notices missing (L4) |
-| TorchSharp / libtorch | MIT / BSD-style | PySharp.Torch | Not collected in a notice file (L6) |
-| Roslyn, FSharp.Compiler.Service, PowerShell SDK, Power Fx | MIT | JupyterSharp | Not collected for the `.vsix` (L6) |
-| Third-party reference images (infographics, one credited to Greg Coquillo) | not the author's; rights not established | MathemaSharp `refs/` and two root files | **Removed on 2026-10-30** from the repository and its history; kept outside any repo. Text derived from them: review (L8) |
-| `src/imports/*` snapshots | unknown | PlotSharp, MathemaSharp | **Not audited (L3)** |
+| OpenCvSharp4 / OpenCV | Apache-2.0 | NDSharp.Image, PySharp.Cv2 | Done: notice in both packages, which declare the dependency and bundle no binaries |
+| TorchSharp / libtorch | MIT / BSD-style | PySharp.Torch | Dependency of PySharp.Torch; listed in the notices of the VS Code extension. Tool packages: see L10 |
+| Roslyn, FSharp.Compiler.Service, PowerShell SDK, Power Fx | MIT | JupyterSharp | In the notices of the JupyterSharp `.vsix`. Tool packages: see L10 |
+| Infographics once used as reference material | not the author's | MathemaSharp | Images removed on 2026-10-30; texts that followed or quoted them rewritten on 2026-12-17 (L8). Earlier versions are in the git history |
 
 ## Rules going forward
 
 1. A file derived from another project keeps that project's notice and gets a line in the project's `THIRD-PARTY-NOTICES.md`.
 2. A new dependency is added to the table above in the same change.
-3. A package that bundles native code carries a notice file for it.
-4. Nothing is published until L1–L6 are closed or accepted in writing.
-5. A decision to publish (D-F3) is the author's.
+3. A package that bundles third-party code carries a notice file for it. `JupyterSharp/build/New-ThirdPartyNotices.ps1` writes it from what a
+   published folder really holds.
+4. Publication happens on the author's decision. Open points are listed in OPENPOINTS.md.
 
-## Before the first public package
+## History
 
-Close L1 (verify cividis/twilight), L3 (audit imports), L4 and L6 (collect notices), add the Apache-2.0 text (L2), and rewrite the
-outdated "blocked" statements (L5). See [OPENPOINTS.md](OPENPOINTS.md).
+The packages have been on the author's public feed since 2026-12-13, while some points were still open. L1 to L6 and L8 were closed on
+2026-12-17 (the notices of L1, L2 and L4 are in the package versions published from that day; earlier versions on the feed are unchanged).
