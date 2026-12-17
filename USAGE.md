@@ -137,7 +137,7 @@ Two scripts keep them small. Both print a plan first and change nothing without 
 
 | Script | Does |
 | --- | --- |
-| `Clean-Feed.ps1` | Keeps the newest version of every package in the feed, every version a project, script or notebook still pins (the notebooks pin `NDSharp*` 2.5.0), and the dependency minimums of the kept packages. Moves the rest, and every `JupyterNet.*` / `Numbers.*` (old names) package, to `BuildArtifacts\trash\feed-<time>`. |
+| `Clean-Feed.ps1` | Keeps the newest version of every package in the feed, every version a project, script or notebook still pins, and the dependency minimums of the kept packages. Moves the rest, and every `JupyterNet.*` / `Numbers.*` (old names) package, to `BuildArtifacts\trash\feed-<time>`. |
 | `Clean-Workspace.ps1` | Keeps the newest 5 timestamped report folders of each gate family (`-Keep N`), moves older ones to `trash`; moves loose logs into `logs\`; moves stray `artifacts\` package folders in the repos to `trash`; removes NuGet-cache copies of suite versions that are no longer in the feed. |
 
 ```powershell

@@ -50,7 +50,7 @@ Decided: MIT, Copyright (c) 2026 Marco Parenzan, on every project. See [LICENSIN
 | L7 | AI-generated code: copyright status is uncertain; practical risk is provenance. Attribution of matplotlib-derived parts stays. This is not legal advice. | accepted risk |
 | L8 | Texts that followed or quoted third-party infographics rewritten; the story character taken from them replaced. The old versions remain in the public git history. | closed 2026-12-17 |
 | L9 | Statement of intent in the READMEs and LICENSING.md, shortened and with a working link. | known |
-| L10 | The global tool packages (`JupyterSharp.Cli`, `JupyterSharp.Host`, `PySharp`, `MatSharp` and the other CLIs) contain third-party binaries and no notice file. Found on 2026-12-17. | open |
+| L10 | The global tool packages with third-party binaries (`JupyterSharp.Cli`, `JupyterSharp.Host`, `PySharp`, `MatSharp`, `QBSharp.Cli`) now pack `THIRD-PARTY-NOTICES.md`, written by `notices/ThirdPartyNotices.targets`. `NDSharp.Cli`, `PlotSharp.Cli` and `MathemaSharp.Cli` carry none. | done 2026-12-17 |
 
 ## V — Verification not done
 

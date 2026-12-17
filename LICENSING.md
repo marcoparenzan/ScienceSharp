@@ -33,19 +33,19 @@ The code was written with generative AI only; no third-party contributors were r
 | DejaVu fonts | DejaVu licence | NDSharp.Plot | Packed as `LICENSE_DEJAVU` |
 | SkiaSharp | MIT | NDSharp.Plot | Dependency |
 | OpenCvSharp4 / OpenCV | Apache-2.0 | NDSharp.Image, PySharp.Cv2 | Done: notice in both packages, which declare the dependency and bundle no binaries |
-| TorchSharp / libtorch | MIT / BSD-style | PySharp.Torch | Dependency of PySharp.Torch; listed in the notices of the VS Code extension. Tool packages: see L10 |
-| Roslyn, FSharp.Compiler.Service, PowerShell SDK, Power Fx | MIT | JupyterSharp | In the notices of the JupyterSharp `.vsix`. Tool packages: see L10 |
+| TorchSharp / libtorch | MIT / BSD-style | PySharp.Torch | Dependency of PySharp.Torch; listed in the notices of the VS Code extension and of the tool packages that carry it |
+| Roslyn, FSharp.Compiler.Service, PowerShell SDK, Power Fx | MIT | JupyterSharp | In the notices of the JupyterSharp `.vsix` and tool packages |
 | Infographics once used as reference material | not the author's | MathemaSharp | Images removed on 2026-10-30; texts that followed or quoted them rewritten on 2026-12-17 (L8). Earlier versions are in the git history |
 
 ## Rules going forward
 
 1. A file derived from another project keeps that project's notice and gets a line in the project's `THIRD-PARTY-NOTICES.md`.
 2. A new dependency is added to the table above in the same change.
-3. A package that bundles third-party code carries a notice file for it. `JupyterSharp/build/New-ThirdPartyNotices.ps1` writes it from what a
-   published folder really holds.
+3. A package that bundles third-party code carries a notice file for it. `ScienceSharp/notices/New-ThirdPartyNotices.ps1` writes it from what a
+   published folder really holds; a .NET tool imports `notices/ThirdPartyNotices.targets`, which runs it at pack time.
 4. Publication happens on the author's decision. Open points are listed in OPENPOINTS.md.
 
 ## History
 
 The packages have been on the author's public feed since 2026-12-13, while some points were still open. L1 to L6 and L8 were closed on
-2026-12-17 (the notices of L1, L2 and L4 are in the package versions published from that day; earlier versions on the feed are unchanged).
+2026-12-17 (the notices of L1, L2 and L4 are in the package versions published from that day; earlier versions were removed from both feeds the same day). L10, the notices of the tool packages, was closed on 2026-12-17.

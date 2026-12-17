@@ -117,3 +117,5 @@ The QBSharp rows above describe the old repository. Tests in Screen9: QBSharp 73
 - JupyterSharp `0.3.1-net11-preview.6` (PowerShell kernel `preview.8`) and the three kernel plugins packed; `Install-Kernels.ps1`.
 - FlowSharp moved to the latest adapters; `QBSharp.Core` and `QBSharp.CodeSharp 0.7.0-net11-preview.3` packed from Screen9 (742 QBSharp tests pass).
 - Leftovers moved to `D:\Dev\BuildArtifacts\trash\science-cleanup-20261217-004154`: the old `Science\QBSharp` folder and the one-off scripts in `Science\ops`.
+- L10: the five tool packages with third-party binaries carry `THIRD-PARTY-NOTICES.md` (`notices/ThirdPartyNotices.targets`).
+- Superseded suite versions were removed from both feeds (moved to `D:\Dev\BuildArtifacts\trash\old-packages-20261217`). The libraries that depended on them got a new preview number, so the newest versions depend only on newest versions. `MathemaSharp.NDSharp` (renamed to `NDSharp.Mathema`) left the local feed. One old version stays: `QBSharp.Core 0.7.0-alpha.4.1`, a dependency of `CyberQuest.Engine`.

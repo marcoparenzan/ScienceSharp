@@ -1,0 +1,21 @@
+<Project>
+  <!--
+    Imported by every .NET tool that carries third-party binaries. Before the package is assembled it writes
+    THIRD-PARTY-NOTICES.md from the *.deps.json files of the build output (bundled plugins included) and packs it at the
+    root of the package. The pack fails when a licence cannot be reported, and the Import itself fails when this file is
+    missing: a tool is never packed without its notices.
+  -->
+  <Target Name="AddThirdPartyNotices" BeforeTargets="_GetPackageFiles" DependsOnTargets="$(_ThirdPartyNoticesDependsOn)">
+    <PropertyGroup>
+      <_NoticesFile>$([System.IO.Path]::GetFullPath('$(IntermediateOutputPath)THIRD-PARTY-NOTICES.md', '$(MSBuildProjectDirectory)'))</_NoticesFile>
+      <_NoticesInput>$([System.IO.Path]::GetFullPath('$(OutDir).', '$(MSBuildProjectDirectory)'))</_NoticesInput>
+    </PropertyGroup>
+    <Exec Command="pwsh -NoProfile -File &quot;$(MSBuildThisFileDirectory)New-ThirdPartyNotices.ps1&quot; -PublishDir &quot;$(_NoticesInput)&quot; -OutFile &quot;$(_NoticesFile)&quot;" />
+    <ItemGroup>
+      <None Include="$(_NoticesFile)" Pack="true" PackagePath="\" />
+    </ItemGroup>
+  </Target>
+  <PropertyGroup>
+    <_ThirdPartyNoticesDependsOn Condition="'$(NoBuild)' != 'true'">Build</_ThirdPartyNoticesDependsOn>
+  </PropertyGroup>
+</Project>
